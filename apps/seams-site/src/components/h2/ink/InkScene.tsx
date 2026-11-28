@@ -1,6 +1,6 @@
 import React from 'react';
 import { createNoise, prepareStroke, strokeBounds, type PreparedStroke } from './brush';
-import type { InkMotion, InkPart, InkScene as InkSceneData } from './scenes';
+import type { InkKey, InkMotion, InkPart, InkScene as InkSceneData } from './scenes';
 import '@/styles/h2-ink.css';
 
 /* Paints one scene once it is in view, stroke by stroke, then leaves it to CSS:
@@ -116,6 +116,59 @@ function paint(
   return () => cancelAnimationFrame(frame);
 }
 
+/* each list of keys has one set of keyframes, however many parts follow it */
+const keyNames = new WeakMap<readonly InkKey[], string>();
+let keyCount = 0;
+
+function keyName(keys: readonly InkKey[]): string {
+  let name = keyNames.get(keys);
+  if (!name) {
+    keyCount += 1;
+    name = `h2-ink-keys-${keyCount}`;
+    keyNames.set(keys, name);
+  }
+  return name;
+}
+
+const short = (value: number): string => String(Math.round(value * 100) / 100);
+
+function keyframes(keys: readonly InkKey[]): string {
+  const steps = keys.map(
+    (key) =>
+      `${short(key.at * 100)}%{transform:translate(${short(key.x ?? 0)}px,${short(key.y ?? 0)}px) rotate(${short(key.turn ?? 0)}deg) scale(${short(key.scale ?? 1)})}`,
+  );
+  return `@keyframes ${keyName(keys)}{${steps.join('')}}`;
+}
+
+/* the keyframes of every keyed motion in a scene */
+function sceneKeyframes(scene: InkSceneData): string {
+  const lists = new Set<readonly InkKey[]>();
+  for (const part of scene.parts) {
+    for (const motion of part.motions ?? []) {
+      if (motion.kind === 'keys') lists.add(motion.keys);
+    }
+  }
+  return [...lists].map(keyframes).join('\n');
+}
+
+/* the class and the style that make an element follow one motion */
+export function motionProps(
+  motion: InkMotion,
+  origin: readonly [number, number] = motion.origin ?? [0, 0],
+): { className: string; style: React.CSSProperties } {
+  return {
+    className: `h2-ink__move h2-ink__move--${motion.kind}`,
+    style: {
+      transformOrigin: `${origin[0]}px ${origin[1]}px`,
+      ...(motion.kind === 'keys'
+        ? { '--ink-keys': keyName(motion.keys) }
+        : { '--ink-a': motion.amount }),
+      animationDuration: `${motion.seconds}s`,
+      animationDelay: `${motion.delay ?? 0}s`,
+    } as React.CSSProperties,
+  };
+}
+
 function Moved({
   motions,
   children,
@@ -124,21 +177,7 @@ function Moved({
   children: React.ReactNode;
 }): React.JSX.Element {
   return motions.reduceRight<React.ReactNode>(
-    (inner, motion) => (
-      <div
-        className={`h2-ink__move h2-ink__move--${motion.kind}`}
-        style={
-          {
-            transformOrigin: `${motion.origin?.[0] ?? 0}px ${motion.origin?.[1] ?? 0}px`,
-            '--ink-a': motion.amount,
-            animationDuration: `${motion.seconds}s`,
-            animationDelay: `${motion.delay ?? 0}s`,
-          } as React.CSSProperties
-        }
-      >
-        {inner}
-      </div>
-    ),
+    (inner, motion) => <div {...motionProps(motion)}>{inner}</div>,
     children,
   ) as React.JSX.Element;
 }
@@ -211,6 +250,8 @@ export function InkDrawing({
     };
   }, [scene, drawn]);
 
+  const keyed = React.useMemo(() => sceneKeyframes(scene), [scene]);
+
   return (
     <div
       ref={rootRef}
@@ -218,6 +259,7 @@ export function InkDrawing({
       style={{ aspectRatio: `${scene.width} / ${scene.height}` }}
       aria-hidden
     >
+      {keyed ? <style>{keyed}</style> : null}
       <div
         ref={stageRef}
         className="h2-ink__stage"

@@ -56,6 +56,13 @@
   animation-name: h2-ink-breathe;
 }
 
+/* a keyed motion runs through its own keyframes, one way and at an even pace */
+.h2-ink__move--keys {
+  animation-name: var(--ink-keys);
+  animation-direction: normal;
+  animation-timing-function: linear;
+}
+
 .h2-ink__move--rise {
   animation-name: h2-ink-rise;
   animation-direction: normal;
