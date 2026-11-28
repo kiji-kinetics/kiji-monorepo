@@ -2,13 +2,37 @@ import type { InkColor, InkPoint, InkStroke } from './brush';
 
 /* The site's drawings, in the style of a croissant that flies itself over wheat. */
 
-export type InkMotion = {
+/* a motion that goes to and fro by one amount */
+export type InkSwing = {
   readonly kind: 'sway' | 'bob' | 'drift' | 'flap' | 'fold' | 'breathe' | 'rise' | 'fall';
   readonly amount: string;
   readonly seconds: number;
   readonly delay?: number;
   readonly origin?: readonly [number, number];
 };
+
+/* where a part is at one moment of a keyed motion */
+export type InkKey = {
+  /* the share of the loop, 0 to 1 */
+  readonly at: number;
+  readonly x?: number;
+  readonly y?: number;
+  /* degrees, clockwise, about the origin of the motion */
+  readonly turn?: number;
+  readonly scale?: number;
+};
+
+/* a motion that passes through its keys in a straight line, once in each loop.
+   Parts that share one list of keys move as one, such as a rider and its carrier. */
+export type InkKeyed = {
+  readonly kind: 'keys';
+  readonly keys: readonly InkKey[];
+  readonly seconds: number;
+  readonly delay?: number;
+  readonly origin?: readonly [number, number];
+};
+
+export type InkMotion = InkSwing | InkKeyed;
 
 export type InkPart = {
   readonly id: string;

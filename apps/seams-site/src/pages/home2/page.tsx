@@ -1,13 +1,8 @@
 import React from 'react';
 import { EcosystemField } from '@/components/h2/EcosystemField';
 import { InkDrawing } from '@/components/h2/ink/InkScene';
-import {
-  goatScene,
-  keyScene,
-  stalkScene,
-  whiskGoatScene,
-  wireScene,
-} from '@/components/h2/ink/scenes';
+import { heroGoatScene } from '@/components/h2/ink/heroGoatScene';
+import { keyScene, stalkScene, whiskGoatScene, wireScene } from '@/components/h2/ink/scenes';
 import NavbarCompact from '@/components/Navbar/NavbarCompact';
 import { ProductTour } from '@/components/h2/ProductTour';
 import { useSiteRouter } from '@/app/router/useSiteRouter';
@@ -44,7 +39,7 @@ function HomeHeroCurrent(): React.JSX.Element {
         aria-labelledby="h2-home-title"
       >
         <div className="h2-shell">
-          <InkDrawing scene={goatScene} className="h2-ink--hero" drawn />
+          <InkDrawing scene={heroGoatScene} className="h2-ink--hero" drawn />
           <div className="h2-hero-simple__copy">
             <h1 id="h2-home-title" className="h2-display h2-hero-simple__title">
               <span>{copy.homeHero.title}</span>{' '}

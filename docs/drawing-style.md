@@ -17,6 +17,7 @@ All paths are in `apps/seams-site/src/`.
 | `components/h2/ink/brush.ts`             | The bristle brush: `InkStroke`, `prepareStroke` and the colors                                                     |
 | `components/h2/ink/InkScene.tsx`         | `InkDrawing`: one canvas for each part, the draw-in timeline and the CSS motions                                   |
 | `components/h2/ink/scenes.ts`            | The shared helpers and most scenes: the hero goat, the banners and the cobot                                       |
+| `components/h2/ink/heroGoatScene.ts`     | The home page hero: the goat of `goatScene` with legs that bend, a half bow and a hoof lift                        |
 | `components/h2/ink/wheatFieldScene.ts`   | The integrations wheat field, which times its own stalks                                                           |
 | `components/h2/ink/bakeryRobotScenes.ts` | The oven arm and the rack runner                                                                                   |
 | `components/h2/ink/butterflyScenes.ts`   | The butterflies: the palmier that flies out of the oven, and two spares, a still robot hand and a gift box         |
@@ -25,12 +26,12 @@ All paths are in `apps/seams-site/src/`.
 | `components/h2/EcosystemField.tsx`       | The SVG layer of tool logos and gold grains over the wheat field                                                   |
 | `styles/h2-ink.css`                      | The motion keyframes, the resting state and reduced motion                                                         |
 
-| Page                      | Drawings                                                                                                     |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Home (`pages/home2`)      | Hero `goatScene` (drawn on load), `wireScene`, the wheat field, `stalkScene`, `keyScene`, `palmierOvenScene` |
-| Satyr (`pages/ecommerce`) | `windScene`, `rackRunnerScene`, `cobotScene`, `ovenArmScene`, `pillowGoatScene`                              |
-| Company                   | `parcelSparrowScene`, `cupSparrowScene`                                                                      |
-| Not found                 | `flourGoatScene`                                                                                             |
+| Page                      | Drawings                                                                                                         |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Home (`pages/home2`)      | Hero `heroGoatScene` (drawn on load), `wireScene`, the wheat field, `stalkScene`, `keyScene`, `palmierOvenScene` |
+| Satyr (`pages/ecommerce`) | `windScene`, `rackRunnerScene`, `cobotScene`, `ovenArmScene`, `pillowGoatScene`                                  |
+| Company                   | `parcelSparrowScene`, `cupSparrowScene`                                                                          |
+| Not found                 | `flourGoatScene`                                                                                                 |
 
 ## Aesthetics
 
@@ -109,6 +110,9 @@ These directions were tried and refused. Do not propose them again.
 - Robot faces with ringed eyes, pupils or a mouth. Give a robot plain dot eyes.
 - Plain egg or capsule robot bodies. A one-piece robot body needs a clear
   character: pointed ears, a pale face window and a wide seat on stumpy feet.
+- A white goat with a dry outline, black socks and a black muzzle. The goat stays
+  a mass of ink.
+- A goat that jumps, bows to the ground or kicks. The goat moves a little.
 
 ## The brush
 
@@ -170,6 +174,10 @@ so a finished drawing costs no script.
 
 - Each motion has `amount`, `seconds`, an optional `delay` and an optional
   `origin` in scene units.
+- A `keys` motion has no `amount`. It has a list of `keys`: the place, the turn and
+  the scale of the part at each share of the loop. Use it for a motion with poses,
+  such as a jump, that a to-and-fro motion cannot make. Parts that share one list
+  of keys move as one.
 - Motions nest. The first motion in the list is the outermost. A part that rides
   on another part lists the carrier's motions first, then its own: the rider on
   the cobot arm uses `[AT_SHOULDER, AT_ELBOW]` and then its own sway.

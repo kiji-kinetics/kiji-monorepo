@@ -2,7 +2,7 @@ import React from 'react';
 import { useSiteCopy } from '@/i18n/browser';
 import { fill } from '@/i18n/siteCopy';
 import { ECOSYSTEM_LOGO_MARKS } from './ecosystemLogoTiles';
-import { InkDrawing } from './ink/InkScene';
+import { InkDrawing, motionProps } from './ink/InkScene';
 import type { InkMotion } from './ink/scenes';
 import {
   narrowField,
@@ -42,21 +42,7 @@ function Swayed({
   children: React.ReactNode;
 }): React.JSX.Element {
   return motions.reduceRight<React.ReactNode>(
-    (inner, motion) => (
-      <g
-        className="h2-ink__move h2-ink__move--sway"
-        style={
-          {
-            transformOrigin: `${base[0]}px ${base[1]}px`,
-            '--ink-a': motion.amount,
-            animationDuration: `${motion.seconds}s`,
-            animationDelay: `${motion.delay ?? 0}s`,
-          } as React.CSSProperties
-        }
-      >
-        {inner}
-      </g>
-    ),
+    (inner, motion) => <g {...motionProps(motion, base)}>{inner}</g>,
     children,
   ) as React.JSX.Element;
 }
