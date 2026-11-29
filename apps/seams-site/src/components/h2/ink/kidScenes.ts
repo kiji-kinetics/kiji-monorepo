@@ -3,7 +3,7 @@ import { blob, goatScene, type InkMotion, type InkPart, type InkScene } from './
 
 /* The kid: the goat at the kite line as a baby. Its head is big for its body, its body
    is short and its legs are a little too long. Its mouth holds the line at the same
-   point as the goat of `goatScene`. Only the front page concept uses it. */
+   point as the goat of `goatScene`. The home page hero uses it. */
 
 type Pt = readonly [number, number];
 

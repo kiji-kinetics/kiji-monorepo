@@ -17,24 +17,24 @@ All paths are in `apps/seams-site/src/`.
 | `components/h2/ink/brush.ts`             | The bristle brush: `InkStroke`, `prepareStroke` and the colors                                                     |
 | `components/h2/ink/InkScene.tsx`         | `InkDrawing`: one canvas for each part, the draw-in timeline and the CSS motions                                   |
 | `components/h2/ink/scenes.ts`            | The shared helpers and most scenes: the hero goat, the banners and the cobot                                       |
-| `components/h2/ink/heroGoatScene.ts`     | The home page hero: the goat of `goatScene` with legs that bend, a half bow and a hoof lift                        |
+| `components/h2/ink/heroGoatScene.ts`     | A spare hero: the goat of `goatScene` with legs that bend, a half bow and a hoof lift                              |
 | `components/h2/ink/wheatFieldScene.ts`   | The integrations wheat field, which times its own stalks                                                           |
 | `components/h2/ink/bakeryRobotScenes.ts` | The oven arm and the rack runner                                                                                   |
 | `components/h2/ink/butterflyScenes.ts`   | The butterflies: the palmier that flies out of the oven, and two spares, a still robot hand and a gift box         |
 | `components/h2/ink/conceptScenes.ts`     | Spare drawings that no page uses yet                                                                               |
-| `components/h2/ink/kidScenes.ts`         | The kid: the goat of the hero as a baby, for the front page concept                                                |
+| `components/h2/ink/kidScenes.ts`         | The kid: the goat of `goatScene` as a baby, for the home page hero                                                 |
 | `components/h2/ink/magpie.ts`            | The magpie in three poses that move: it bows, leans or dances                                                      |
-| `components/h2/ink/magpieScenes.ts`      | The front page concept hero: the kid at the kite line, and the magpie that pecks at a crumb                        |
+| `components/h2/ink/magpieScenes.ts`      | The home page hero: the kid at the kite line, and the magpie that pecks at a crumb and hops                        |
 | `components/h2/ink/tileSignScenes.ts`    | The ink tiles: a rounded square of ink with the sign cut out, and a pastel copy with the sign in ink for the hover |
 | `components/h2/EcosystemField.tsx`       | The SVG layer of tool logos and gold grains over the wheat field                                                   |
 | `styles/h2-ink.css`                      | The motion keyframes, the resting state and reduced motion                                                         |
 
-| Page                      | Drawings                                                                                                         |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Home (`pages/home2`)      | Hero `heroGoatScene` (drawn on load), `wireScene`, the wheat field, `stalkScene`, `keyScene`, `palmierOvenScene` |
-| Satyr (`pages/ecommerce`) | `windScene`, `rackRunnerScene`, `cobotScene`, `ovenArmScene`, `pillowGoatScene`                                  |
-| Company                   | `parcelSparrowScene`, `cupSparrowScene`                                                                          |
-| Not found                 | `flourGoatScene`                                                                                                 |
+| Page                      | Drawings                                                                                                          |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Home (`pages/home2`)      | Hero `kidMagpieScene` (drawn on load), `wireScene`, the wheat field, `stalkScene`, `keyScene`, `palmierOvenScene` |
+| Satyr (`pages/ecommerce`) | `windScene`, `rackRunnerScene`, `cobotScene`, `ovenArmScene`, `pillowGoatScene`                                   |
+| Company                   | `parcelSparrowScene`, `cupSparrowScene`                                                                           |
+| Not found                 | `flourGoatScene`                                                                                                  |
 
 ## Aesthetics
 
@@ -74,7 +74,7 @@ Keep gold to a few marks in each drawing. Gold is what the eye finds first.
   loaves, brioches, cups, steam, flour sacks, order slips and bakery robots.
 - The baby goat is the main character. Reuse its parts from `goatScene` (the
   parts with ids that start with `kid-`) and scale them. Do not draw a new goat. The
-  kid of `kidScenes.ts` is the one other goat, and only the front page concept uses it.
+  kid of `kidScenes.ts` is the one other goat, and only the home page hero uses it.
   For a goat that walks with something in its mouth, reuse the walking kid of
   `whiskGoatScene` (parts `far-legs`, `tail`, `kid` and `ear`); its mouth is at
   `kidAt(250, 408)`. Mirror its x values to turn it around.
@@ -82,7 +82,9 @@ Keep gold to a few marks in each drawing. Gold is what the eye finds first.
   no pupil, the beak is `ash` and all the rest is ink. Its white is one patch on the
   nape and one bar on the wing. Each tail and wing feather is one fat stroke. It blinks
   with a lid that rests unseen inside the black body. Reuse `bowing`, `leaning` and
-  `dancing` from `magpie.ts` with `poseAt`. Do not draw a second magpie.
+  `dancing` from `magpie.ts` with `poseAt`. Do not draw a second magpie. It may hop,
+  with small low hops, and twitch its head: a quick turn of 2 to 3 degrees, then a still
+  pause. The crumb stays where it is.
 - Sparrows give life to a still object: one perches on a wire, an oven or a rack,
   or rides on a robot arm.
 - Robots are dark machine masses with `machineJoint` joints and a gold band. Keep
