@@ -9,7 +9,8 @@ import {
   type InkScene,
 } from './scenes';
 
-/* The home page hero: the baby goat at the kite line, with legs that bend. Its hind
+/* A spare hero: the baby goat at the kite line, with legs that bend. The home page
+   hero was this goat until the kid and the magpie took its place. Its hind
    legs have a stifle that points forward and a hock that points back, as on a
    real goat. Its motion is small: it dips its chest in half a bow, and it lifts
    a front hoof and puts it down. Its hooves stay on the ground while they carry

@@ -2,7 +2,7 @@ import type { InkColor, InkPoint, InkStroke } from './brush';
 import { roundBlob, type InkKey, type InkKeyed, type InkPart } from './scenes';
 
 /* The magpie: one bird in three poses that move. It leans, it bows to a crumb and it
-   dances. The front page concept uses the bow; the other two are spare. A body is
+   dances. The home page hero uses the bow; the other two are spare. A body is
    filled along its own outline, so the edge stays the drawn curve and the bristles
    follow the form. */
 
@@ -331,7 +331,8 @@ type Beat = {
   readonly x?: number;
   readonly y?: number;
   readonly turn?: number;
-  readonly scale?: number;
+  /* goes on to the next beat at an even pace, for the flight of a hop */
+  readonly even?: boolean;
 };
 
 /* A gesture passes through its beats and slows into each one. The first and the
@@ -341,21 +342,47 @@ function gesture(f: Frame, seconds: number, about: Pt, beats: readonly Beat[]): 
   const keys: InkKey[] = [];
   for (let i = 0; i < beats.length - 1; i += 1) {
     const [a, b] = [beats[i], beats[i + 1]];
-    for (let n = 0; n < STEPS; n += 1) {
-      const t = n / STEPS;
-      const ease = t * t * (3 - 2 * t);
+    /* a pause and an even pace need no keys between their two beats */
+    const still = a.x === b.x && a.y === b.y && a.turn === b.turn;
+    const steps = still || a.even ? 1 : STEPS;
+    for (let n = 0; n < steps; n += 1) {
+      const t = n / steps;
+      const ease = a.even ? t : t * t * (3 - 2 * t);
       const mix = (from = 0, to = 0): number => from + (to - from) * ease;
       keys.push({
         at: a.at + (b.at - a.at) * t,
         x: mix(a.x, b.x) * f.k,
         y: mix(a.y, b.y) * f.k,
         turn: mix(a.turn, b.turn),
-        scale: mix(a.scale ?? 1, b.scale ?? 1),
       });
     }
   }
   keys.push({ at: 1 });
   return { kind: 'keys', keys, seconds, origin: f.at(about) };
+}
+
+/* The same, with the beats in seconds. */
+const timeline = (f: Frame, seconds: number, about: Pt, beats: readonly Beat[]): InkKeyed =>
+  gesture(
+    f,
+    seconds,
+    about,
+    beats.map((beat) => ({ ...beat, at: beat.at / seconds })),
+  );
+
+/* One small hop: the bird dips, flies a low arc and lands with a dip. */
+const HOP = { dip: 0.12, flight: 0.2, land: 0.16, height: 10 } as const;
+function hop(at: number, from: number, to: number): Beat[] {
+  const { dip, flight, land, height } = HOP;
+  const arc = [0, 0.25, 0.5, 0.75, 1].map(
+    (t): Beat => ({
+      at: at + dip + flight * t,
+      x: from + (to - from) * t,
+      y: 1.6 - 1.6 * t - 4 * height * t * (1 - t) + (t === 1 ? 1.6 : 0),
+      even: t < 1,
+    }),
+  );
+  return [{ at, x: from }, ...arc, { at: at + dip + flight + land, x: to }];
 }
 
 /* every pose has the same eye */
@@ -369,8 +396,9 @@ function eyeParts(
   id: string,
   at: Pt,
   from: Pt,
-  carrier: InkKeyed,
-  when: number,
+  carriers: readonly InkKeyed[],
+  seconds: number,
+  blinks: readonly number[],
 ): InkPart[] {
   const lid: InkStroke = {
     ...roundBlob(...f.at(from), 11.4 * f.k, 14 * f.k),
@@ -380,17 +408,19 @@ function eyeParts(
   const [ax, ay] = f.at(at);
   const [bx, by] = f.at(from);
   const shut = { x: ((ax - bx) / f.k) * 0.93, y: ((ay - by) / f.k) * 0.93 };
-  const blink = gesture(f, carrier.seconds, from, [
+  const blink = timeline(f, seconds, from, [
     { at: 0 },
-    { at: when - 0.02 },
-    { at: when, ...shut },
-    { at: when + 0.012, ...shut },
-    { at: when + 0.04 },
-    { at: 1 },
+    ...blinks.flatMap((when): Beat[] => [
+      { at: when - 0.11 },
+      { at: when, ...shut },
+      { at: when + 0.07, ...shut },
+      { at: when + 0.23 },
+    ]),
+    { at: seconds },
   ]);
   return [
-    { id: `${id}-eye`, motions: [carrier], strokes: magpieEye(f, at) },
-    { id: `${id}-lid`, motions: [carrier, blink], strokes: [lid, lid] },
+    { id: `${id}-eye`, motions: carriers, strokes: magpieEye(f, at) },
+    { id: `${id}-lid`, motions: [...carriers, blink], strokes: [lid, lid] },
   ];
 }
 
@@ -559,7 +589,7 @@ export function leaning(f: Frame, id: string): InkPart[] {
         ),
       ],
     },
-    ...eyeParts(f, id, [17, -87], [15, -59], peer, 0.28),
+    ...eyeParts(f, id, [17, -87], [15, -59], [peer], LOOP, [0.28 * LOOP]),
   ];
 }
 
@@ -587,63 +617,109 @@ const BOW: readonly Pt[] = [
   [-64, -57],
   [-53, -68],
 ];
-/* It looks up from the crumb, then pecks two times. The fan flicks at each peck. */
+/* It pecks two times and looks up. It hops back from the crumb in two small hops, looks
+   about with quick twitches of its head and still pauses between, as a bird does, then
+   it hops forward again and bows. The crumb stays. */
 export function bowing(f: Frame, id: string): InkPart[] {
-  const LOOP = 5.2;
-  const peck = gesture(
+  const LOOP = 10.4;
+  const hops = timeline(
+    f,
+    LOOP,
+    [20, 0],
+    [
+      { at: 0 },
+      ...hop(3.5, 0, 11),
+      ...hop(4.25, 11, 22),
+      ...hop(7.2, 22, 11),
+      ...hop(7.85, 11, 0),
+      { at: LOOP },
+    ],
+  );
+  const peck = timeline(
     f,
     LOOP,
     [44, -38],
     [
       { at: 0 },
-      { at: 0.1 },
-      { at: 0.24, turn: 7 },
-      { at: 0.46, turn: 7 },
-      { at: 0.53 },
-      { at: 0.59, turn: 3.4 },
-      { at: 0.64 },
-      { at: 0.7, turn: 2 },
-      { at: 0.75 },
-      { at: 0.88, turn: 0.7 },
-      { at: 1 },
+      { at: 0.5 },
+      { at: 0.66, turn: 3.4 },
+      { at: 0.8 },
+      { at: 0.92, turn: 2.4 },
+      { at: 1.04 },
+      /* looks up */
+      { at: 1.5 },
+      { at: 1.85, turn: 7 },
+      { at: 2.3, turn: 7 },
+      { at: 2.38, turn: 4.6 },
+      { at: 2.75, turn: 4.6 },
+      { at: 2.83, turn: 7.6 },
+      /* hops back with its head up */
+      { at: 4.95, turn: 7.6 },
+      /* looks about: each twitch is quick, and the head is still after it */
+      { at: 5.03, turn: 5 },
+      { at: 5.4, turn: 5 },
+      { at: 5.48, turn: 8.4 },
+      { at: 5.72, turn: 8.4 },
+      { at: 5.8, turn: 6.2 },
+      { at: 6.35, turn: 6.2 },
+      { at: 6.43, turn: 8 },
+      { at: 6.85, turn: 8 },
+      { at: 7.1, turn: 6 },
+      /* hops forward and bows to the crumb */
+      { at: 8.35, turn: 6 },
+      { at: 8.75 },
+      { at: 9.5, turn: 0.7 },
+      { at: LOOP },
     ],
   );
-  const flickTail = gesture(
+  const flickTail = timeline(
     f,
     LOOP,
     [42, -80],
     [
       { at: 0 },
-      { at: 0.12 },
-      { at: 0.26, turn: -5 },
-      { at: 0.46, turn: -5 },
-      { at: 0.55, turn: 8 },
-      { at: 0.6, turn: -3 },
-      { at: 0.66, turn: 7 },
-      { at: 0.74, turn: -2 },
-      { at: 0.82 },
-      { at: 1 },
+      { at: 0.62 },
+      { at: 0.76, turn: 6 },
+      { at: 0.9, turn: -2 },
+      { at: 1.02, turn: 5 },
+      { at: 1.2 },
+      { at: 1.5 },
+      { at: 1.9, turn: -4 },
+      { at: 3.6, turn: -4 },
+      /* the tail answers each landing */
+      { at: 3.86, turn: 6 },
+      { at: 4.1, turn: -3 },
+      { at: 4.35, turn: -3 },
+      { at: 4.61, turn: 6 },
+      { at: 4.9, turn: -4 },
+      { at: 7.3, turn: -4 },
+      { at: 7.56, turn: 5 },
+      { at: 7.78, turn: -3 },
+      { at: 7.95, turn: -3 },
+      { at: 8.21, turn: 6 },
+      { at: 8.5, turn: -2 },
+      { at: 8.85 },
+      { at: LOOP },
     ],
   );
-  const jump = gesture(
+  const jump = timeline(
     f,
     LOOP,
     [-106, 3],
     [
       { at: 0 },
-      { at: 0.53 },
-      { at: 0.56, y: -5, x: -2 },
-      { at: 0.6 },
-      { at: 0.64 },
-      { at: 0.67, y: -3.4, x: -1 },
-      { at: 0.7 },
-      { at: 1 },
+      { at: 0.8 },
+      { at: 0.9, y: -5, x: -2 },
+      { at: 1.02 },
+      { at: 1.06, y: -3, x: -1 },
+      { at: 1.16 },
+      { at: LOOP },
     ],
   );
   return [
     {
       id: `${id}-tail`,
-      motions: [peck, flickTail],
+      motions: [hops, peck, flickTail],
       strokes: [
         ...fan(
           f,
@@ -669,11 +745,12 @@ export function bowing(f: Frame, id: string): InkPart[] {
     },
     {
       id: `${id}-legs`,
+      motions: [hops],
       strokes: [...leg(f, [-6, -17], [-17, 0], -1), ...leg(f, [47, -33], [63, 0], 1)],
     },
     {
       id: `${id}-body`,
-      motions: [peck],
+      motions: [hops, peck],
       strokes: [
         ...beak(
           f,
@@ -729,7 +806,7 @@ export function bowing(f: Frame, id: string): InkPart[] {
         ),
       ],
     },
-    ...eyeParts(f, id, [-28, -38], [-3, -42], peck, 0.36),
+    ...eyeParts(f, id, [-28, -38], [-3, -42], [hops, peck], LOOP, [2.95, 6.1]),
     { id: `${id}-crumb`, motions: [jump], strokes: crumb(f, [-106, 3]) },
   ];
 }
@@ -1066,7 +1143,7 @@ export function dancing(feet: Frame, id: string): InkPart[] {
         ]),
       ],
     },
-    ...eyeParts(f, id, [-11, -90], [-7, -62], rock, 0.78),
+    ...eyeParts(f, id, [-11, -90], [-7, -62], [rock], LOOP, [0.78 * LOOP]),
   ];
 }
 

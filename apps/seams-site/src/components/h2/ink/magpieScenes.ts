@@ -2,8 +2,8 @@ import { kidScene } from './kidScenes';
 import { bowing, poseAt } from './magpie';
 import { wheat, type InkPart, type InkScene } from './scenes';
 
-/* Concept hero: the kid flies its kite, and a magpie pecks at a crumb beside it. Only
-   the front page concept uses it. */
+/* The home page hero: the kid flies its kite, and a magpie pecks at a crumb beside it
+   and hops about. The front page concept shows it too. */
 
 /* the stalk in front of the magpie stands further right, clear of its tail and of the
    short stalks */
