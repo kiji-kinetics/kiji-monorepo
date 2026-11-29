@@ -10,7 +10,8 @@ import { createRoot } from 'react-dom/client';
 import { EcosystemField } from '@/components/h2/EcosystemField';
 import { InkDrawing } from '@/components/h2/ink/InkScene';
 import { goatCatScene } from '@/components/h2/ink/catScenes';
-import { goatScene, keyScene, stalkScene } from '@/components/h2/ink/scenes';
+import { kidMagpieScene } from '@/components/h2/ink/magpieScenes';
+import { goatScene, keyScene, stalkScene, type InkScene } from '@/components/h2/ink/scenes';
 import NavbarCompact from '@/components/Navbar/NavbarCompact';
 import { ProductTour } from '@/components/h2/ProductTour';
 import { useSiteRouter } from '@/app/router/useSiteRouter';
@@ -47,7 +48,8 @@ import './home-cat.css';
 
 /* Concept: the front page, with the Purin cat in six parts of the interface.
    The ink is the world and the flat mark is the signature.
-   1 avatar (hero chip)  2 ink cat (hero drawing: it follows the goat and watches the kite)
+   1 avatar (hero chip)  2 ink cat (hero drawing: it follows the goat and watches the kite;
+   a switch shows the kid with a magpie in its place)
    3 progress (the cat stalks the end of the tour timer line)
    4 stamp (closing banner)  5 loader (integrations banner)  6 guide (page corner) */
 
@@ -209,7 +211,17 @@ function TourRider({ children }: { children: React.ReactNode }): React.JSX.Eleme
 
 /* ---------- hero: the avatar chip, and the ink cat that follows the goat ---------- */
 
-function HcHero(): React.JSX.Element {
+/** What the hero draws: the goat with the animal of the mark, or the kid with a magpie. */
+type Hero = 'goat' | 'magpie';
+
+/* the ink is the world: the goat leads the kite, and the cat follows and waits; when the
+   ram is the mark, the ink goat leads alone */
+function heroScene(hero: Hero, animal: Animal): InkScene {
+  if (hero === 'magpie') return kidMagpieScene;
+  return animal === 'ram' ? goatScene : goatCatScene;
+}
+
+function HcHero({ hero }: { hero: Hero }): React.JSX.Element {
   const { linkProps } = useSiteRouter();
   const copy = useSiteCopy();
   const animal = React.useContext(AnimalContext);
@@ -224,11 +236,9 @@ function HcHero(): React.JSX.Element {
         aria-labelledby="h2-home-title"
       >
         <div className="h2-shell">
-          {/* the ink is the world: the goat leads the kite, and the cat follows and waits;
-              when the ram is the mark, the ink goat leads alone */}
           <InkDrawing
-            key={animal}
-            scene={animal === 'ram' ? goatScene : goatCatScene}
+            key={`${hero}-${animal}`}
+            scene={heroScene(hero, animal)}
             className="h2-ink--hero"
             drawn
           />
@@ -460,7 +470,7 @@ function Guide(): React.JSX.Element {
   );
 }
 
-/* ---------- the switches: the cat or the ram as the mark, and how the ram's lines are drawn ---------- */
+/* ---------- the switches: the mark, how the ram's lines are drawn, and the hero drawing ---------- */
 
 const ANIMALS: readonly { value: Animal; label: string }[] = [
   { value: 'cat', label: 'Cat' },
@@ -472,18 +482,30 @@ const LINES: readonly { value: Lines; label: string }[] = [
   { value: 'brushed', label: 'Brushed' },
 ];
 
-/* How the page shows the mark. The address keeps it: `#ram`, or `#ram-brushed`. */
-type Look = { readonly animal: Animal; readonly lines: Lines };
+const HEROES: readonly { value: Hero; label: string }[] = [
+  { value: 'goat', label: 'Goat' },
+  { value: 'magpie', label: 'Magpie' },
+];
+
+/* How the page shows the mark and the hero. The address keeps what is not the default:
+   `#ram`, `#ram-brushed`, `#magpie`, `#ram-brushed-magpie`. */
+type Look = { readonly animal: Animal; readonly lines: Lines; readonly hero: Hero };
 
 const startLook = (): Look => {
   const parts = window.location.hash.slice(1).split('-');
   return {
     animal: parts[0] === 'ram' ? 'ram' : 'cat',
     lines: parts.includes('brushed') ? 'brushed' : 'solid',
+    hero: parts.includes('magpie') ? 'magpie' : 'goat',
   };
 };
 
-const lookHash = (look: Look): string => (look.lines === 'brushed' ? '#ram-brushed' : '#ram');
+const lookHash = ({ animal, lines, hero }: Look): string => {
+  const ram = animal === 'ram';
+  const parts = [ram && 'ram', ram && lines === 'brushed' && 'brushed', hero === 'magpie' && 'magpie'];
+  const hash = parts.filter(Boolean).join('-');
+  return hash ? `#${hash}` : '';
+};
 
 function Switch<T extends string>({
   label,
@@ -537,7 +559,7 @@ function HomeCatPage({
     >
       <NavbarCompact appearance="light" />
       <div className="h2-col">
-        <HcHero />
+        <HcHero hero={look.hero} />
         <H2Duo />
         <H2Ecosystem drawing={<LoaderArt />} tools={<EcosystemField />} />
         <H2Pillars drawing={<InkDrawing scene={stalkScene} className="h2-ink--banner" />} />
@@ -561,6 +583,12 @@ function HomeCatPage({
             onChange={(lines) => onLook({ ...look, lines })}
           />
         ) : null}
+        <Switch
+          label="Hero drawing"
+          value={look.hero}
+          options={HEROES}
+          onChange={(hero) => onLook({ ...look, hero })}
+        />
       </div>
     </div>
   );
@@ -582,7 +610,7 @@ function Shell(): React.JSX.Element {
     const ram = look.animal === 'ram';
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
     if (icon) icon.href = ram ? ramIcon : '/brand/favicon.svg';
-    window.history.replaceState(null, '', ram ? lookHash(look) : window.location.pathname);
+    window.history.replaceState(null, '', `${window.location.pathname}${lookHash(look)}`);
   }, [look]);
   return (
     <SitePageContext.Provider value={sitePage}>

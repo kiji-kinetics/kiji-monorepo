@@ -1,7 +1,7 @@
 # Ink drawing style
 
-The Seams site uses hand-painted ink drawings: a baby goat, sparrows, wheat, bread
-and bakery robots. A small brush engine paints each drawing on canvas in the
+The Seams site uses hand-painted ink drawings: a baby goat, a magpie, sparrows, wheat,
+bread and bakery robots. A small brush engine paints each drawing on canvas in the
 browser, and CSS then moves its parts. This document records how the drawings
 look and how they move. Read it before you add, change or review a drawing.
 
@@ -22,6 +22,9 @@ All paths are in `apps/seams-site/src/`.
 | `components/h2/ink/bakeryRobotScenes.ts` | The oven arm and the rack runner                                                                                   |
 | `components/h2/ink/butterflyScenes.ts`   | The butterflies: the palmier that flies out of the oven, and two spares, a still robot hand and a gift box         |
 | `components/h2/ink/conceptScenes.ts`     | Spare drawings that no page uses yet                                                                               |
+| `components/h2/ink/kidScenes.ts`         | The kid: the goat of the hero as a baby, for the front page concept                                                |
+| `components/h2/ink/magpie.ts`            | The magpie in three poses that move: it bows, leans or dances                                                      |
+| `components/h2/ink/magpieScenes.ts`      | The front page concept hero: the kid at the kite line, and the magpie that pecks at a crumb                        |
 | `components/h2/ink/tileSignScenes.ts`    | The ink tiles: a rounded square of ink with the sign cut out, and a pastel copy with the sign in ink for the hover |
 | `components/h2/EcosystemField.tsx`       | The SVG layer of tool logos and gold grains over the wheat field                                                   |
 | `styles/h2-ink.css`                      | The motion keyframes, the resting state and reduced motion                                                         |
@@ -53,6 +56,7 @@ All paths are in `apps/seams-site/src/`.
 | -------- | ---------- | -------------------------------------------------------------------------------- |
 | `ink`    | `#0c0b0a`  | Almost everything                                                                |
 | `gold`   | `#d98f24`  | The one warm accent: bread, croissants, a bell, a band on a machine base, a glow |
+| `ash`    | `#67625c`  | Thinned ink. Only the beak of the magpie uses it                                 |
 | `clear`  | erases     | Cut-outs inside a mass of the same part                                          |
 | `paper`  | `#f9f7f2`  | A pale mark painted over ink, such as a highlight on a wing                      |
 | pastels  | `brush.ts` | Only the hover copy of an ink tile                                               |
@@ -69,10 +73,16 @@ Keep gold to a few marks in each drawing. Gold is what the eye finds first.
 - Draw the bakery and café world: the baby goat, sparrows, wheat, croissants,
   loaves, brioches, cups, steam, flour sacks, order slips and bakery robots.
 - The baby goat is the main character. Reuse its parts from `goatScene` (the
-  parts with ids that start with `kid-`) and scale them. Do not draw a new goat.
+  parts with ids that start with `kid-`) and scale them. Do not draw a new goat. The
+  kid of `kidScenes.ts` is the one other goat, and only the front page concept uses it.
   For a goat that walks with something in its mouth, reuse the walking kid of
   `whiskGoatScene` (parts `far-legs`, `tail`, `kid` and `ear`); its mouth is at
   `kidAt(250, 408)`. Mirror its x values to turn it around.
+- The magpie is one bird: head and body are one egg, the eye is a blank pale oval with
+  no pupil, the beak is `ash` and all the rest is ink. Its white is one patch on the
+  nape and one bar on the wing. Each tail and wing feather is one fat stroke. It blinks
+  with a lid that rests unseen inside the black body. Reuse `bowing`, `leaning` and
+  `dancing` from `magpie.ts` with `poseAt`. Do not draw a second magpie.
 - Sparrows give life to a still object: one perches on a wire, an oven or a rack,
   or rides on a robot arm.
 - Robots are dark machine masses with `machineJoint` joints and a gold band. Keep
@@ -113,6 +123,8 @@ These directions were tried and refused. Do not propose them again.
 - A white goat with a dry outline, black socks and a black muzzle. The goat stays
   a mass of ink.
 - A goat that jumps, bows to the ground or kicks. The goat moves a little.
+- A magpie with a pupil or a ring eye, with a body that is a ball, with a separate head,
+  or puffed up. A body that is one thick stroke: its edge turns lumpy.
 
 ## The brush
 

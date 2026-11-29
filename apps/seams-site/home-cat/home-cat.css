@@ -1715,7 +1715,7 @@
   aspect-ratio: var(--hc-wordmark-ratio);
 }
 
-/* the switches at the bottom left: the cat or the ram, and the lines of the ram */
+/* the switches at the bottom left: the cat or the ram, the lines of the ram, and the hero */
 .hc-switches {
   position: fixed;
   left: max(16px, env(safe-area-inset-left, 0px));
@@ -1759,4 +1759,23 @@
 .hc-switch__option:focus-visible {
   outline: 2px solid var(--pc-custard);
   outline-offset: 2px;
+}
+
+/* on a narrow screen the switches share one row, so they stay under the hero drawing */
+@media (max-width: 640px) {
+  .hc-switches {
+    flex-direction: row;
+    flex-wrap: wrap-reverse;
+    max-width: calc(100vw - 120px);
+    gap: 6px;
+  }
+
+  .hc-switch {
+    font-size: 12px;
+  }
+
+  .hc-switch__option {
+    min-width: 0;
+    padding: 8px 10px;
+  }
 }

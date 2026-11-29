@@ -7,7 +7,7 @@
 /* the pastels paint only the hover copy of an ink tile */
 export type InkPastel = 'peach' | 'blush' | 'butter' | 'sage' | 'sky' | 'lavender';
 
-export type InkColor = 'ink' | 'accent' | 'gold' | 'paper' | 'clear' | InkPastel;
+export type InkColor = 'ink' | 'ash' | 'accent' | 'gold' | 'paper' | 'clear' | InkPastel;
 
 /* scene x, scene y, brush width at that point */
 export type InkPoint = readonly [number, number, number];
@@ -31,6 +31,8 @@ export type InkStroke = {
 
 const COLORS: Record<InkColor, string> = {
   ink: '#0c0b0a',
+  /* thinned ink, for a beak */
+  ash: '#67625c',
   accent: '#e4572e',
   gold: '#d98f24',
   paper: '#f9f7f2',
