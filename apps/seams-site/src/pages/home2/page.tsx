@@ -1,5 +1,6 @@
 import React from 'react';
 import { EcosystemField } from '@/components/h2/EcosystemField';
+import { H2Gantry } from '@/components/h2/GantryShowcase';
 import { InkDrawing } from '@/components/h2/ink/InkScene';
 import { kidCatScene } from '@/components/h2/ink/catScenes';
 import { keyScene, stalkScene, whiskGoatScene, wireScene } from '@/components/h2/ink/scenes';
@@ -80,6 +81,7 @@ export function HomePage(): React.JSX.Element {
       <div className="h2-col">
         <HomeHeroCurrent />
         <H2Duo />
+        <H2Gantry />
         <H2Ecosystem
           drawing={<InkDrawing scene={wireScene} className="h2-ink--banner" />}
           tools={<EcosystemField />}

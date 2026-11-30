@@ -74,6 +74,69 @@ const en = {
     kitchen:
       'Orders and preorders become production runs. See each run as a workflow, a timeline of ovens and staff, and a 3D view of the bakery.',
   },
+  gantry: {
+    kicker: 'Purin Gantry',
+    title: 'Overhead cobots, verified in simulation first',
+    sub: 'Purin Gantry extends Kitchen to the oven and cooling rack. Every bake cycle is verified in MuJoCo physics before it reaches a real shop.',
+    tablist: 'Purin Gantry views',
+    kinds: {
+      concept: 'Architectural render',
+      simulation: 'MuJoCo simulation',
+    },
+    items: {
+      storeRail: {
+        title: 'In-store zero-pillar rail',
+        caption:
+          'Direct ceiling-mounted rail above the prep table, oven and cooling rack, keeping the shop floor open.',
+        alt: 'Architectural render of Purin Gantry in a bakery: a ceiling-mounted overhead rail with a stowed white arm and an active dark cobot above a prep table, oven and cooling rack',
+      },
+      railTransit: {
+        title: 'Level rail transit',
+        caption:
+          'The cobot lifts a staged tray from the prep table and glides along the overhead rail above the open oven door.',
+        alt: 'MuJoCo physics simulation of Purin Gantry carrying a tray of croissants level along the overhead ceiling rail between the prep table and the open oven',
+      },
+      ovenLoad: {
+        title: 'Oven load in simulation',
+        caption:
+          'The fork gripper slides the tray onto Oven Rail 2 with zero arm contacts before the door closes to bake.',
+        alt: 'MuJoCo physics simulation of the overhead cobot sliding a tray of croissants onto Oven Rail 2 inside the open convection oven',
+      },
+      rackUnload: {
+        title: 'Cooling rack unload',
+        caption:
+          'After baking, the cobot extracts the hot tray and settles it onto Cooling Rack Slot 7 with a verified receipt.',
+        alt: 'MuJoCo physics simulation of the overhead cobot placing a baked tray of croissants onto Cooling Rack Slot 7',
+      },
+    },
+    replay: {
+      modeLabel: 'Display mode',
+      mode3d: 'Interactive 3D',
+      modeStills: 'Photos & stills',
+      loading: 'Loading 3D physics replay…',
+      dragHint: 'Drag to orbit · Scroll to zoom',
+      play: 'Play bake cycle',
+      pause: 'Pause bake cycle',
+      resetView: 'Reset camera',
+      speed: 'Playback speed',
+      mountLabel: 'Gantry mount option',
+      mountA1: 'Option A1 · Ceiling',
+      mountA2: 'Option A2 · Rear C-frame',
+      cameraLabel: 'Camera angle',
+      cameras: {
+        overview: 'Overview',
+        oven: 'Oven',
+        rack: 'Rack',
+        overhead: 'Top',
+      },
+      timelineLabel: 'Bake cycle timeline',
+      webglFallback: '3D preview unavailable in this browser; showing verified still.',
+      interactiveKind: 'Interactive 3D · 0 contacts',
+      interactiveTitle: 'Full bake cycle in real MuJoCo physics',
+      interactiveCaption:
+        'Orbit the zero-pillar ceiling rail, switch Option A1 and Option A2 mounts, and scrub the full prep-to-oven-to-rack cycle replayed from 500 Hz MuJoCo physics.',
+    },
+  },
   ecosystem: {
     title: 'Connects to the tools a café already uses',
     sub: 'Slack, Gmail, Shopify, Square, Stripe and your files. Each connection has its own access, and you can disconnect it at any time.',
@@ -403,6 +466,69 @@ const ja: SiteCopy = {
       'エージェントがオンラインショップ、メニュー、注文、決済、受信箱を運営します。変更はSlackかポータルで、あなたの承認を待ちます。',
     kitchen:
       '注文と予約から生産ランをつくります。各ランを、ワークフロー、オーブンとスタッフのタイムライン、ベーカリーの3Dビューで確認できます。',
+  },
+  gantry: {
+    kicker: 'Purin Gantry',
+    title: `天井レールと${Z}協働ロボットを、${Z}まず${Z}シミュレーションで検証`,
+    sub: 'Purin Gantryは、Kitchenの生産計画をオーブンと冷却ラックへつなぎます。すべての焼成サイクルを、実店舗への導入前にMuJoCoの物理シミュレーションで検証します。',
+    tablist: 'Purin Gantryのビュー',
+    kinds: {
+      concept: '店舗レイアウト案',
+      simulation: 'MuJoCoシミュレーション',
+    },
+    items: {
+      storeRail: {
+        title: '柱のない天井レール',
+        caption:
+          '作業台、オーブン、冷却ラックの上へ直接取り付ける天井レール。店舗の床に柱を置きません。',
+        alt: 'ベーカリーに設置したPurin Gantryの建築イメージ：作業台、オーブン、冷却ラックの上を通る天井レールに、収納された白いアームと稼働中の黒い協働ロボットが並ぶ様子',
+      },
+      railTransit: {
+        title: 'レール上の水平搬送',
+        caption:
+          '作業台からトレイを持ち上げ、開いたオーブンの扉の上を天井レール沿いに水平に搬送します。',
+        alt: 'Purin GantryのMuJoCo物理シミュレーション：作業台と開いたオーブンの間を、クロワッサンのトレイを水平に保ったまま天井レールで搬送する様子',
+      },
+      ovenLoad: {
+        title: 'オーブン投入の検証',
+        caption:
+          'アームの接触ゼロでオーブン2段目のレールへトレイを差し込み、扉を閉じて焼成へ進みます。',
+        alt: 'MuJoCo物理シミュレーション：天井の協働ロボットが開いたコンベクションオーブンの2段目レールへクロワッサンのトレイを差し込む様子',
+      },
+      rackUnload: {
+        title: '冷却ラックへの搬出',
+        caption:
+          '焼き上がり後に熱いトレイを取り出し、冷却ラック7段目へ安定して載せて完了を記録します。',
+        alt: 'MuJoCo物理シミュレーション：天井の協働ロボットが焼き上がったクロワッサンのトレイを冷却ラックの7段目へ載せる様子',
+      },
+    },
+    replay: {
+      modeLabel: '表示モード',
+      mode3d: 'インタラクティブ 3D',
+      modeStills: '写真・静止画',
+      loading: '3D物理リプレイを読み込み中…',
+      dragHint: 'ドラッグで回転・スクロールで拡大',
+      play: '焼成サイクルを再生',
+      pause: '焼成サイクルを一時停止',
+      resetView: '視点をリセット',
+      speed: '再生速度',
+      mountLabel: 'ガントリー設置方式',
+      mountA1: '案A1・天井直付け',
+      mountA2: '案A2・背面Cフレーム',
+      cameraLabel: 'カメラ視点',
+      cameras: {
+        overview: '全体',
+        oven: 'オーブン',
+        rack: 'ラック',
+        overhead: '上面',
+      },
+      timelineLabel: '焼成サイクルのタイムライン',
+      webglFallback: 'このブラウザでは3D表示を利用できないため静止画を表示しています。',
+      interactiveKind: 'インタラクティブ 3D・接触ゼロ',
+      interactiveTitle: 'MuJoCo物理で検証した一連の焼成サイクル',
+      interactiveCaption:
+        '柱のない天井レールを360°回転し、天井直付け（案A1）と背面Cフレーム（案A2）を切り替えながら、500 Hz物理から記録した搬入・焼成・搬出を確認できます。',
+    },
   },
   ecosystem: {
     title: `カフェで${Z}使っている${Z}ツールと${Z}つながる`,
