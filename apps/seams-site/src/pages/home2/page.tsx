@@ -1,7 +1,7 @@
 import React from 'react';
 import { EcosystemField } from '@/components/h2/EcosystemField';
 import { InkDrawing } from '@/components/h2/ink/InkScene';
-import { kidMagpieScene } from '@/components/h2/ink/magpieScenes';
+import { kidCatScene } from '@/components/h2/ink/catScenes';
 import { keyScene, stalkScene, whiskGoatScene, wireScene } from '@/components/h2/ink/scenes';
 import NavbarCompact from '@/components/Navbar/NavbarCompact';
 import { ProductTour } from '@/components/h2/ProductTour';
@@ -19,7 +19,7 @@ import '@/styles/h2.css';
 import { CONTACT_LINK_TARGET } from '@/components/contact/contactLink';
 
 /* Umbrella front page, led by Satyr: a simple headline on paper, where a kid flies a
-   croissant kite and a magpie hops about, then the product tour (Satyr and Satyr Kitchen, with
+   croissant kite, then the product tour (Satyr and Satyr Kitchen, with
    overlapping Portal screens), the shop-to-oven split, the suite, and one band
    for Seams Wallet. Every tour screen is a real Portal screen. */
 
@@ -39,7 +39,7 @@ function HomeHeroCurrent(): React.JSX.Element {
         aria-labelledby="h2-home-title"
       >
         <div className="h2-shell">
-          <InkDrawing scene={kidMagpieScene} className="h2-ink--hero" drawn />
+          <InkDrawing scene={kidCatScene} className="h2-ink--hero" drawn />
           <div className="h2-hero-simple__copy">
             <h1 id="h2-home-title" className="h2-display h2-hero-simple__title">
               <span>{copy.homeHero.title}</span>{' '}

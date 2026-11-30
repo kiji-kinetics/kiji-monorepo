@@ -1,4 +1,6 @@
-import type { InkPoint } from './brush';
+import type { InkPoint, InkStroke } from './brush';
+import { type CatChain, STRETCH_TRACE } from './catTraces';
+import { kidScene, STALK_CLEAR_OF_KID } from './kidScenes';
 import { blob, goatScene, wheat, type InkMotion, type InkPart, type InkScene } from './scenes';
 
 /* The Purin cat in ink: it sits behind the goat and looks up at the kite. The goat
@@ -142,7 +144,10 @@ export function inkCat(): InkPart[] {
     {
       id: 'cat-ear',
       /* the near ear listens */
-      motions: [WATCH, { kind: 'sway', amount: '5deg', seconds: 2.7, delay: -0.6, origin: EAR_BACK }],
+      motions: [
+        WATCH,
+        { kind: 'sway', amount: '5deg', seconds: 2.7, delay: -0.6, origin: EAR_BACK },
+      ],
       strokes: [
         {
           pts: pts([
@@ -169,6 +174,76 @@ export const goatCatScene: InkScene = {
     if (part.id === 'behind-b-stem') return BEHIND_CAT;
     if (part.id === 'behind-b-ear') return [];
     if (part.id === 'kid-far-legs') return [...inkCat(), part];
+    return [part];
+  }),
+};
+
+/* ---------- the cat beside the kid ---------- */
+
+/* The black cat on the home page: it stretches on the ground to the right of the kid,
+   rump up, chest down, front legs out, the tail in a hook. Its outline is a trace of
+   the owner's drawing (catTraces.ts). Its face is cut out of the ink: two pale slits. */
+
+/* the ground under the cat */
+const STRETCH_GROUND: Pt = [316, 489];
+const TAIL_ROOT: Pt = [STRETCH_GROUND[0] - 29, STRETCH_GROUND[1] - 68];
+
+function onGround(list: readonly InkPoint[]): InkPoint[] {
+  return list.map(([px, py, w]): InkPoint => [STRETCH_GROUND[0] + px, STRETCH_GROUND[1] + py, w]);
+}
+
+/* a traced outline as flat strokes: each one keeps the width of the outline at every
+   step, so the strokes together fill the shape and no more */
+function traced(chains: readonly CatChain[]): InkStroke[] {
+  return chains.map(({ across, pts: chain }) => ({
+    pts: onGround(chain),
+    across,
+    flat: true,
+    rough: 0.2,
+    grain: 0.02,
+  }));
+}
+
+export function stretchingCat(): InkPart[] {
+  return [
+    {
+      id: 'cat-stretch-tail',
+      motions: [{ kind: 'sway', amount: '2.4deg', seconds: 4.1, origin: TAIL_ROOT }],
+      strokes: traced(STRETCH_TRACE.tail),
+    },
+    {
+      id: 'cat-stretch-body',
+      motions: [{ kind: 'breathe', amount: '1.02', seconds: 3.3, origin: STRETCH_GROUND }],
+      strokes: [
+        ...traced(STRETCH_TRACE.body),
+        /* a closed eye is a dash with square ends: a kept middle bristle would run on
+           past each end */
+        ...STRETCH_TRACE.slits.map(
+          ([fromX, fromY, toX, toY, width]): InkStroke => ({
+            color: 'clear',
+            flat: true,
+            grain: 0,
+            rough: 0.1,
+            pts: onGround([
+              [fromX, fromY, width],
+              [(fromX + toX) / 2, (fromY + toY) / 2, width],
+              [toX, toY, width],
+            ]),
+          }),
+        ),
+      ],
+    },
+  ];
+}
+
+/* the home page hero: the kid with the cat on the ground to its right */
+export const kidCatScene: InkScene = {
+  ...kidScene,
+  parts: kidScene.parts.flatMap((part): InkPart[] => {
+    /* the stalk to the right of the kid stands further right, clear of the cat */
+    if (part.id === 'under-c-stem') return STALK_CLEAR_OF_KID;
+    if (part.id === 'under-c-ear') return [];
+    if (part.id === 'baby-ear') return [part, ...stretchingCat()];
     return [part];
   }),
 };
