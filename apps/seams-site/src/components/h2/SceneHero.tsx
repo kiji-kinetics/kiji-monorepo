@@ -22,7 +22,7 @@ const PORTAL_SHOTS = {
   activity: [1600, 859],
   inbox: [1600, 1183],
   'inbox-draft': [1196, 1536],
-  'bakery-details': [1600, 1127],
+  'bakery-details': [1600, 1128],
   'kitchen-floor': [1600, 855],
   'bakery-timeline': [1600, 1210],
   checkout: [1600, 967],
