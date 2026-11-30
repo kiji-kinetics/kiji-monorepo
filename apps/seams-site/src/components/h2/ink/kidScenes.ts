@@ -1,5 +1,5 @@
 import type { InkStroke } from './brush';
-import { blob, goatScene, type InkMotion, type InkPart, type InkScene } from './scenes';
+import { blob, goatScene, wheat, type InkMotion, type InkPart, type InkScene } from './scenes';
 
 /* The kid: the goat at the kite line as a baby. Its head is big for its body, its body
    is short and its legs are a little too long. Its mouth holds the line at the same
@@ -163,6 +163,10 @@ function inkKid(): InkPart[] {
     },
   ];
 }
+
+/* The stalk to the right of the kid, moved further right. A scene that puts an animal
+   on the ground beside the kid uses it in the place of `under-c`. */
+export const STALK_CLEAR_OF_KID = wheat('under-c', [428, 545], [416, 474], [440, 392], 2203, 0.8);
 
 /* the kite line is thin, so its middle bristle stays down and the line stays joined */
 const joined = (part: InkPart): InkPart => ({

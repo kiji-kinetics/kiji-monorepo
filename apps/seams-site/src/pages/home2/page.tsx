@@ -1,7 +1,7 @@
 import React from 'react';
 import { EcosystemField } from '@/components/h2/EcosystemField';
 import { InkDrawing } from '@/components/h2/ink/InkScene';
-import { kidScene } from '@/components/h2/ink/kidScenes';
+import { kidCatScene } from '@/components/h2/ink/catScenes';
 import { keyScene, stalkScene, whiskGoatScene, wireScene } from '@/components/h2/ink/scenes';
 import NavbarCompact from '@/components/Navbar/NavbarCompact';
 import { ProductTour } from '@/components/h2/ProductTour';
@@ -39,7 +39,7 @@ function HomeHeroCurrent(): React.JSX.Element {
         aria-labelledby="h2-home-title"
       >
         <div className="h2-shell">
-          <InkDrawing scene={kidScene} className="h2-ink--hero" drawn />
+          <InkDrawing scene={kidCatScene} className="h2-ink--hero" drawn />
           <div className="h2-hero-simple__copy">
             <h1 id="h2-home-title" className="h2-display h2-hero-simple__title">
               <span>{copy.homeHero.title}</span>{' '}

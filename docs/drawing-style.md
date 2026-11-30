@@ -23,18 +23,20 @@ All paths are in `apps/seams-site/src/`.
 | `components/h2/ink/butterflyScenes.ts`   | The butterflies: the palmier that flies out of the oven, and two spares, a still robot hand and a gift box         |
 | `components/h2/ink/conceptScenes.ts`     | Spare drawings that no page uses yet                                                                               |
 | `components/h2/ink/kidScenes.ts`         | The kid: the goat of `goatScene` as a baby, for the home page hero                                                 |
+| `components/h2/ink/catScenes.ts`         | The black cat that stretches beside the kid on the home page hero (`kidCatScene`), and the Purin cat that sits     |
+| `components/h2/ink/catTraces.ts`         | The outline of the stretching cat. `scripts/trace-ink-outline.py` makes it from the owner's drawing                |
 | `components/h2/ink/magpie.ts`            | The magpie in three poses that move: it bows, leans or dances                                                      |
 | `components/h2/ink/magpieScenes.ts`      | The front page concept: the kid at the kite line, and the magpie that pecks at a crumb and hops                    |
 | `components/h2/ink/tileSignScenes.ts`    | The ink tiles: a rounded square of ink with the sign cut out, and a pastel copy with the sign in ink for the hover |
 | `components/h2/EcosystemField.tsx`       | The SVG layer of tool logos and gold grains over the wheat field                                                   |
 | `styles/h2-ink.css`                      | The motion keyframes, the resting state and reduced motion                                                         |
 
-| Page                      | Drawings                                                                                                    |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Home (`pages/home2`)      | Hero `kidScene` (drawn on load), `wireScene`, the wheat field, `stalkScene`, `keyScene`, `palmierOvenScene` |
-| Satyr (`pages/ecommerce`) | `windScene`, `rackRunnerScene`, `cobotScene`, `ovenArmScene`, `pillowGoatScene`                             |
-| Company                   | `parcelSparrowScene`, `cupSparrowScene`                                                                     |
-| Not found                 | `flourGoatScene`                                                                                            |
+| Page                      | Drawings                                                                                                       |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Home (`pages/home2`)      | Hero `kidCatScene` (drawn on load), `wireScene`, the wheat field, `stalkScene`, `keyScene`, `palmierOvenScene` |
+| Satyr (`pages/ecommerce`) | `windScene`, `rackRunnerScene`, `cobotScene`, `ovenArmScene`, `pillowGoatScene`                                |
+| Company                   | `parcelSparrowScene`, `cupSparrowScene`                                                                        |
+| Not found                 | `flourGoatScene`                                                                                               |
 
 ## Aesthetics
 
@@ -75,6 +77,9 @@ Keep gold to a few marks in each drawing. Gold is what the eye finds first.
 - The baby goat is the main character. Reuse its parts from `goatScene` (the
   parts with ids that start with `kid-`) and scale them. Do not draw a new goat. The
   kid of `kidScenes.ts` is the one other goat, and only the home page hero uses it.
+- The black cat is one cat: the stretching cat of `catScenes.ts`, beside the kid on the
+  home page hero. Its outline is a trace of the owner's drawing. To change it, change
+  the drawing and run the script again. Do not draw a second cat by hand.
   For a goat that walks with something in its mouth, reuse the walking kid of
   `whiskGoatScene` (parts `far-legs`, `tail`, `kid` and `ear`); its mouth is at
   `kidAt(250, 408)`. Mirror its x values to turn it around.
@@ -133,15 +138,16 @@ These directions were tried and refused. Do not propose them again.
 A stroke is a spline of points `[x, y, width]` in scene units. Each bristle walks
 the spline on its own and skips where it runs dry or where the wall grain stops it.
 
-| Field      | Range     | Effect and typical values                                                                                                     |
-| ---------- | --------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `color`    | see above | `ink` when not set                                                                                                            |
-| `dry`      | 0 to 1    | Ink that runs out toward the end of the stroke. Bodies 0 to 0.15; stems 0.08 to 0.5; whiskers and dust 0.6 to 0.8             |
-| `rough`    | 0 to 1    | How much the edges tear. Large flat masses 0.06 to 0.25; bodies 0.35 to 0.6; ears and whiskers 0.85 to 1                      |
-| `grain`    | 0 to 0.4  | Holes from the wall. Usually 0.02 to 0.05; 0 for `clear` strokes                                                              |
-| `pace`     | above 0   | Brush speed for this stroke. Above 1 is faster                                                                                |
-| `flat`     | boolean   | Square ends, for a box, a bar or a machine base                                                                               |
-| `keepLine` | boolean   | Keeps the middle bristle down, so a thin part of the stroke cannot vanish. Set it on a stem or a string that must stay joined |
+| Field      | Range        | Effect and typical values                                                                                                      |
+| ---------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `color`    | see above    | `ink` when not set                                                                                                             |
+| `dry`      | 0 to 1       | Ink that runs out toward the end of the stroke. Bodies 0 to 0.15; stems 0.08 to 0.5; whiskers and dust 0.6 to 0.8              |
+| `rough`    | 0 to 1       | How much the edges tear. Large flat masses 0.06 to 0.25; bodies 0.35 to 0.6; ears and whiskers 0.85 to 1                       |
+| `grain`    | 0 to 0.4     | Holes from the wall. Usually 0.02 to 0.05; 0 for `clear` strokes                                                               |
+| `pace`     | above 0      | Brush speed for this stroke. Above 1 is faster                                                                                 |
+| `flat`     | boolean      | Square ends, for a box, a bar or a machine base                                                                                |
+| `keepLine` | boolean      | Keeps the middle bristle down, so a thin part of the stroke cannot vanish. Set it on a stem or a string that must stay joined  |
+| `across`   | `'x'`, `'y'` | The bristles spread along this axis, not across the path. For a traced outline: each point is a level row or an upright column |
 
 Rules that the brush needs:
 

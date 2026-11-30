@@ -27,6 +27,9 @@ export type InkStroke = {
   readonly flat?: boolean;
   /* the middle bristle stays down, so a thin part of the stroke keeps its line */
   readonly keepLine?: boolean;
+  /* the bristles spread along this axis, not across the path: the width at each point
+     is then a level (x) or an upright (y) run, as a traced outline gives it */
+  readonly across?: 'x' | 'y';
 };
 
 const COLORS: Record<InkColor, string> = {
@@ -101,7 +104,7 @@ type Spine = {
 
 const SPINE_STEP = 1.1;
 
-function walkSpine(pts: readonly InkPoint[], flat: boolean): Spine {
+function walkSpine(pts: readonly InkPoint[], flat: boolean, across?: 'x' | 'y'): Spine {
   const raw: number[][] = [];
   for (let i = 0; i < pts.length - 1; i += 1) {
     const p0 = pts[Math.max(0, i - 1)];
@@ -147,8 +150,8 @@ function walkSpine(pts: readonly InkPoint[], flat: boolean): Spine {
     const tx = raw[j + 1][0] - raw[j][0];
     const ty = raw[j + 1][1] - raw[j][1];
     const tl = Math.hypot(tx, ty) || 1;
-    nx[i] = -ty / tl;
-    ny[i] = tx / tl;
+    nx[i] = across === 'x' ? 1 : across === 'y' ? 0 : -ty / tl;
+    ny[i] = across === 'x' ? 0 : across === 'y' ? 1 : tx / tl;
     /* the brush lands and lifts round, inside one width of each end */
     const own = raw[j][2] + (raw[j + 1][2] - raw[j][2]) * f;
     const round = Math.max(0.5, Math.min(own * 0.5, length * 0.3));
@@ -169,7 +172,7 @@ const BRISTLE_GAP = 1.5;
 const BRISTLE_OVERLAP = 1.55;
 
 export function prepareStroke(stroke: InkStroke, scale: number, noise: InkNoise): PreparedStroke {
-  const spine = walkSpine(stroke.pts, stroke.flat ?? false);
+  const spine = walkSpine(stroke.pts, stroke.flat ?? false, stroke.across);
   const steps = spine.x.length;
   const dry = stroke.dry ?? 0;
   const rough = stroke.rough ?? 0.5;
