@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "sceneFile": "gantry-scene.glb",
+  "framesFile": "gantry-frames.bin",
+  "fps": 29.412,
+  "frameCount": 1527,
+  "durationSec": 51.884,
+  "bodies": [
+    "gantry_carriage",
+    "gantry_lift_plate",
+    "arm__fairino-fr10__base_link",
+    "arm__fairino-fr10__shoulder_link",
+    "arm__fairino-fr10__upperarm_link",
+    "arm__fairino-fr10__forearm_link",
+    "arm__fairino-fr10__wrist1_link",
+    "arm__fairino-fr10__wrist2_link",
+    "arm__fairino-fr10__wrist3_link",
+    "arm__grip__cell_gripper",
+    "arm__grip__cell_upper_jaw",
+    "oven__mbco4_door",
+    "oven__mbco4_handle",
+    "oven__mbco4_fan",
+    "oven__mbco4_damper",
+    "tray__mbco4_tray"
+  ],
+  "chapters": [
+    {
+      "key": "prep",
+      "station": "prep",
+      "startSec": 0.0,
+      "endSec": 9.55,
+      "labelEn": "Pick Tray from Prep Table",
+      "labelJa": "\u4ed5\u8fbc\u307f\u53f0\u304b\u3089\u30c8\u30ec\u30a4\u3092\u30d4\u30c3\u30af"
+    },
+    {
+      "key": "transit_oven",
+      "station": "transit",
+      "startSec": 9.55,
+      "endSec": 12.55,
+      "labelEn": "Overhead Rail: Prep \u2192 Oven",
+      "labelJa": "\u5929\u4e95\u30ec\u30fc\u30eb\u642c\u9001\uff1a\u4ed5\u8fbc\u307f\u53f0 \u2192 \u30aa\u30fc\u30d6\u30f3"
+    },
+    {
+      "key": "oven_load",
+      "station": "oven",
+      "startSec": 12.55,
+      "endSec": 23.8,
+      "labelEn": "Load Tray onto Oven Rail #2",
+      "labelJa": "\u30aa\u30fc\u30d6\u30f32\u6bb5\u76ee\u3078\u642c\u5165"
+    },
+    {
+      "key": "bake",
+      "station": "bake",
+      "startSec": 23.8,
+      "endSec": 26.28,
+      "labelEn": "Convection Bake (180\u00b0C)",
+      "labelJa": "\u30b3\u30f3\u30d9\u30af\u30b7\u30e7\u30f3\u713c\u6210"
+    },
+    {
+      "key": "oven_unload",
+      "station": "oven",
+      "startSec": 26.28,
+      "endSec": 37.23,
+      "labelEn": "Unload Baked Tray from Oven",
+      "labelJa": "\u713c\u6210\u30c8\u30ec\u30a4\u3092\u30aa\u30fc\u30d6\u30f3\u304b\u3089\u642c\u51fa"
+    },
+    {
+      "key": "transit_rack",
+      "station": "transit",
+      "startSec": 37.23,
+      "endSec": 40.05,
+      "labelEn": "Overhead Rail: Oven \u2192 Rack",
+      "labelJa": "\u5929\u4e95\u30ec\u30fc\u30eb\u642c\u9001\uff1a\u30aa\u30fc\u30d6\u30f3 \u2192 \u51b7\u5374\u30e9\u30c3\u30af"
+    },
+    {
+      "key": "rack_place",
+      "station": "rack",
+      "startSec": 40.05,
+      "endSec": 48.01,
+      "labelEn": "Place on Cooling Rack Slot #7",
+      "labelJa": "\u51b7\u5374\u30e9\u30c3\u30af7\u6bb5\u76ee\u3078\u53ce\u7d0d"
+    },
+    {
+      "key": "stow",
+      "station": "stow",
+      "startSec": 48.01,
+      "endSec": 51.88,
+      "labelEn": "Fold Flat Under Ceiling Rail",
+      "labelJa": "\u5929\u4e95\u30ec\u30fc\u30eb\u4e0b\u3078\u30d5\u30e9\u30c3\u30c8\u683c\u7d0d"
+    }
+  ],
+  "heroTimeSec": 15.35,
+  "cameraPresets": {
+    "overview": {
+      "pos": [
+        -2.15,
+        2.02,
+        4.55
+      ],
+      "target": [
+        0.32,
+        1.48,
+        -0.05
+      ]
+    },
+    "oven": {
+      "pos": [
+        0.52,
+        1.62,
+        2.38
+      ],
+      "target": [
+        0.46,
+        1.24,
+        -0.02
+      ]
+    },
+    "rack": {
+      "pos": [
+        2.65,
+        1.72,
+        2.55
+      ],
+      "target": [
+        1.35,
+        1.28,
+        -0.02
+      ]
+    },
+    "overhead": {
+      "pos": [
+        0.35,
+        3.95,
+        2.85
+      ],
+      "target": [
+        0.35,
+        1.15,
+        -0.05
+      ]
+    }
+  },
+  "metrics": {
+    "unexpectedContacts": 0,
+    "ovenReceipt": "PASS: oven_rail2 (3.6mm, 4.2N)",
+    "rackReceipt": "PASS: cooling_rack_slot7 (6.0mm, 8 contacts)"
+  }
+}
