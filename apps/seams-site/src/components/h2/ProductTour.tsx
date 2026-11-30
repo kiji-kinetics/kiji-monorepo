@@ -104,22 +104,22 @@ const TAB_LAYOUTS: TabLayout[] = [
       {
         id: 'plan',
         main: 'tour-kitchen-timeline',
-        mark: { x: 16.5, y: 76, w: 55.5, h: 23.5 },
+        mark: { x: 0.6, y: 69.5, w: 60.8, h: 29.8 },
         overlap: {
           kind: 'crop',
           shot: 'tour-kitchen-timeline',
-          crop: { x: 400, y: 1135, w: 1330, h: 355 },
+          crop: { x: 20, y: 1120, w: 1450, h: 360 },
           place: 'bottom',
         },
       },
       {
         id: 'batch',
         main: 'tour-kitchen-details',
-        mark: { x: 75.8, y: 7.5, w: 23.2, h: 65 },
+        mark: { x: 75.7, y: 7.2, w: 23, h: 63.3 },
         overlap: {
           kind: 'crop',
           shot: 'tour-kitchen-details',
-          crop: { x: 1825, y: 115, w: 550, h: 970 },
+          crop: { x: 1826, y: 114, w: 536, h: 936 },
           place: 'left',
           width: 22,
         },
@@ -127,11 +127,11 @@ const TAB_LAYOUTS: TabLayout[] = [
       {
         id: 'floor',
         main: 'tour-kitchen-plan',
-        mark: { x: 15.5, y: 19.5, w: 27.5, h: 59 },
+        mark: { x: 0.3, y: 19.5, w: 27.2, h: 64 },
         overlap: {
           kind: 'crop',
           shot: 'tour-kitchen-plan',
-          crop: { x: 380, y: 290, w: 645, h: 885 },
+          crop: { x: 0, y: 295, w: 660, h: 950 },
           place: 'right',
           width: 26,
         },
