@@ -24,17 +24,17 @@ All paths are in `apps/seams-site/src/`.
 | `components/h2/ink/conceptScenes.ts`     | Spare drawings that no page uses yet                                                                               |
 | `components/h2/ink/kidScenes.ts`         | The kid: the goat of `goatScene` as a baby, for the home page hero                                                 |
 | `components/h2/ink/magpie.ts`            | The magpie in three poses that move: it bows, leans or dances                                                      |
-| `components/h2/ink/magpieScenes.ts`      | The home page hero: the kid at the kite line, and the magpie that pecks at a crumb and hops                        |
+| `components/h2/ink/magpieScenes.ts`      | The front page concept: the kid at the kite line, and the magpie that pecks at a crumb and hops                    |
 | `components/h2/ink/tileSignScenes.ts`    | The ink tiles: a rounded square of ink with the sign cut out, and a pastel copy with the sign in ink for the hover |
 | `components/h2/EcosystemField.tsx`       | The SVG layer of tool logos and gold grains over the wheat field                                                   |
 | `styles/h2-ink.css`                      | The motion keyframes, the resting state and reduced motion                                                         |
 
-| Page                      | Drawings                                                                                                          |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Home (`pages/home2`)      | Hero `kidMagpieScene` (drawn on load), `wireScene`, the wheat field, `stalkScene`, `keyScene`, `palmierOvenScene` |
-| Satyr (`pages/ecommerce`) | `windScene`, `rackRunnerScene`, `cobotScene`, `ovenArmScene`, `pillowGoatScene`                                   |
-| Company                   | `parcelSparrowScene`, `cupSparrowScene`                                                                           |
-| Not found                 | `flourGoatScene`                                                                                                  |
+| Page                      | Drawings                                                                                                    |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Home (`pages/home2`)      | Hero `kidScene` (drawn on load), `wireScene`, the wheat field, `stalkScene`, `keyScene`, `palmierOvenScene` |
+| Satyr (`pages/ecommerce`) | `windScene`, `rackRunnerScene`, `cobotScene`, `ovenArmScene`, `pillowGoatScene`                             |
+| Company                   | `parcelSparrowScene`, `cupSparrowScene`                                                                     |
+| Not found                 | `flourGoatScene`                                                                                            |
 
 ## Aesthetics
 

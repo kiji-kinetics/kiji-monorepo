@@ -164,10 +164,18 @@ function inkKid(): InkPart[] {
   ];
 }
 
-/* the hero scene of the goat, with the kid in the place of the goat's own parts */
+/* the kite line is thin, so its middle bristle stays down and the line stays joined */
+const joined = (part: InkPart): InkPart => ({
+  ...part,
+  strokes: part.strokes.map((stroke) => ({ ...stroke, keepLine: true, dry: 0.04, grain: 0.02 })),
+});
+
+/* The home page hero: the hero scene of the goat, with the kid in the place of the
+   goat's own parts. */
 export const kidScene: InkScene = {
   ...goatScene,
   parts: goatScene.parts.flatMap((part, index, all): InkPart[] => {
+    if (part.id === 'line') return [joined(part)];
     if (!part.id.startsWith('kid-')) return [part];
     return all.findIndex(({ id }) => id.startsWith('kid-')) === index ? inkKid() : [];
   }),
