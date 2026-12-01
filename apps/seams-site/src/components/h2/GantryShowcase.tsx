@@ -5,7 +5,7 @@ import type { SiteCopy } from '@/i18n/siteCopy';
 import type { CameraPresetKey, ReplayJumpRequest } from './GantryReplay3D';
 import '@/styles/h2-gantry.css';
 
-/* Front-page Purin Gantry showcase: lazy-loaded interactive Three.js 3D replay
+/* Front-page Kiji Gantry showcase: lazy-loaded interactive Three.js 3D replay
    of the verified 500 Hz MuJoCo bake cycle, paired with the architectural
    in-store render and Filament PBR simulation stills (uniform 16:9). */
 

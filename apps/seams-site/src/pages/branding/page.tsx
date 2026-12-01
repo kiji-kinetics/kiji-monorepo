@@ -2,13 +2,13 @@ import React from 'react';
 import { useTranslation } from '@/i18n/browser';
 import type { MessageKey } from '@/i18n/catalog';
 import NavbarCompact from '@/components/Navbar/NavbarCompact';
-import PurinWordmark from '@/components/icons/PurinWordmark';
+import KijiWordmark from '@/components/icons/KijiWordmark';
 import { H2Footer } from '@/components/h2/sections';
-import { PURIN_BRAND_ASSETS } from '@/context/purinBranding';
+import { KIJI_BRAND_ASSETS } from '@/context/kijiBranding';
 import '@/styles/h2.css';
 import './styles.css';
 
-/* The brand page: the Purin cat mark, its three forms, its colours and its motion.
+/* The brand page: the Kiji cat mark, its three forms, its colours and its motion.
    Pantry traces and builds the files: `docs/brand/purin-logo` in kiji-kinetics/pantry. */
 
 type Colour = { name: MessageKey; use: MessageKey; value: string; onDark: boolean };
@@ -65,7 +65,7 @@ export function BrandingPage(): React.JSX.Element {
               {/* the file carries its motion, and it stops with the less-motion setting */}
               <div className="branding-stage">
                 <img
-                  src={PURIN_BRAND_ASSETS.markAnimated}
+                  src={KIJI_BRAND_ASSETS.markAnimated}
                   alt={t('brandingMarkAlt')}
                   width={360}
                   height={360}
@@ -95,21 +95,21 @@ export function BrandingPage(): React.JSX.Element {
               <ul className="branding-forms">
                 <li>
                   <div className="branding-form branding-form--paper">
-                    <img src={PURIN_BRAND_ASSETS.mark} alt="" width={168} height={168} />
+                    <img src={KIJI_BRAND_ASSETS.mark} alt="" width={168} height={168} />
                   </div>
                   <h3>{t('brandingMark')}</h3>
                   <p>{t('brandingMarkCopy')}</p>
                 </li>
                 <li>
                   <div className="branding-form branding-form--dark">
-                    <img src={PURIN_BRAND_ASSETS.icon} alt="" width={132} height={132} />
+                    <img src={KIJI_BRAND_ASSETS.icon} alt="" width={132} height={132} />
                   </div>
                   <h3>{t('brandingIcon')}</h3>
                   <p>{t('brandingIconCopy')}</p>
                 </li>
                 <li>
                   <div className="branding-form branding-form--paper">
-                    <PurinWordmark height={64} />
+                    <KijiWordmark height={64} />
                   </div>
                   <h3>{t('brandingWordmark')}</h3>
                   <p>{t('brandingWordmarkCopy')}</p>

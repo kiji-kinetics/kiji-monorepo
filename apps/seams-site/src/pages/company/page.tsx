@@ -37,7 +37,7 @@ type CompanyLink = {
 function getProducts(t: Translate): readonly Product[] {
   return [
     {
-      title: 'Purin Pantry',
+      title: 'Kiji Pantry',
       copy: t('satyrCopy'),
       to: '/ecommerce',
       cta: t('exploreSatyr'),

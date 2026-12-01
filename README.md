@@ -1,10 +1,10 @@
 # kiji-monorepo
 
-The Purin company site and, later, other Purin consoles.
+The Kiji Kinetics company site and, later, other Kiji consoles.
 
 | Path                      | Content                                      |
 | ------------------------- | -------------------------------------------- |
-| `apps/seams-site`         | Company site, deployed to `kiji.sh`         |
+| `apps/seams-site`         | Company site, deployed to `kiji.sh`          |
 | `packages/grain-field-ts` | Grain field shader used by the site          |
 | `packages/site-navbar-ts` | Site navbar and language selector            |
 | `deployment/company-site` | Deploy targets for staging and production    |

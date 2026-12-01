@@ -46,7 +46,7 @@ import { R } from './ram-paths';
 import ramWordmark from './ram-wordmark.svg?url';
 import './home-cat.css';
 
-/* Concept: the front page, with the Purin cat in six parts of the interface.
+/* Concept: the front page, with the Kiji cat in six parts of the interface.
    The ink is the world and the flat mark is the signature.
    1 avatar (hero chip)  2 ink cat (hero drawing: it follows the goat and watches the kite;
    a switch shows the kid with a magpie in its place)

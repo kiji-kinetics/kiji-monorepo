@@ -8,7 +8,7 @@ import {
   type SiteNavbarConfig,
 } from '@seams-internal/site-navbar';
 
-/* kiji.sh is the landing site for three products: Purin Pantry (the operating
+/* kiji.sh is the landing site for three products: Kiji Pantry (the operating
    system for bakeries and cafés), Kitchen (its production workspace, with
    robotics to come) and Seams Wallet (a standalone stablecoin wallet). Kitchen
    has its section on the Pantry page. Pantry and Kitchen have no docs yet: these
@@ -110,11 +110,11 @@ function productsDropdownPane(t: Translate): DropdownPane {
 
 export function getSiteNavbarConfig(locale: Locale): SiteNavbarConfig {
   const t = translate.bind(null, locale);
-  const about = aboutMenu(locale, 'Purin');
+  const about = aboutMenu(locale, 'Kiji');
   return {
     labels: {
       primary: t('primary'),
-      home: t('purinHome'),
+      home: t('kijiHome'),
       dashboard: t('accessPantry'),
       openMenu: t('openMenu'),
       closeMenu: t('closeMenu'),

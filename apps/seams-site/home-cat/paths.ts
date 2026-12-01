@@ -1,4 +1,4 @@
-/* The Purin cat and pudding, traced in kiji-kinetics/pantry (docs/brand/purin-logo/paths.json). Units: a 1024 box. */
+/* The Kiji cat and pudding, traced in kiji-kinetics/pantry (docs/brand/purin-logo/paths.json). Units: a 1024 box. */
 export const P = {
   "catPivot": [
     496.6,

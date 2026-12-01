@@ -5,11 +5,11 @@ not create one. Keep this file lean.
 
 ## What lives here
 
-- `apps/seams-site`: the Purin company site (`kiji.sh`, `staging.kiji.sh`), with the
+- `apps/seams-site`: the Kiji Kinetics company site (`kiji.sh`, `staging.kiji.sh`), with the
   Pantry and e-commerce pages in English and Japanese.
 - `packages/grain-field-ts` and `packages/site-navbar-ts`: the grain field and the
   navbar. `seams-tech/seams-console` keeps its own copy of both for the Wallet site.
-- Later: other Purin consoles and their deployments.
+- Later: other Kiji consoles and their deployments.
 
 The Seams Wallet, its Console and the Wallet site live in `seams-tech/seams-console`.
 This repository holds no Wallet code and imports no `@seams/*` package.
