@@ -25,7 +25,7 @@ function siteDocument(site) {
 
 const validSite = {
   branch: 'dev',
-  origin: 'https://staging.purin.io',
+  origin: 'https://staging.kiji.sh',
   walletSiteOrigin: 'https://staging.seams.sh',
   docsOrigin: 'https://docs.seams.sh',
   pagesProjectEnv: 'CF_PAGES_PROJECT_VITE',
@@ -35,7 +35,7 @@ test('company site targets name each site with its branch, hosts and Pages proje
   assert.deepEqual(readCompanySite('staging'), { id: 'staging', ...validSite });
   const production = readCompanySite('production');
   assert.equal(production.branch, 'main');
-  assert.equal(production.origin, 'https://purin.io');
+  assert.equal(production.origin, 'https://kiji.sh');
   assert.equal(production.walletSiteOrigin, 'https://seams.sh');
 });
 
@@ -50,7 +50,7 @@ test('company site targets reject an unknown site, an unknown key and a non-http
   );
   assert.throws(
     () =>
-      readCompanySite('staging', siteDocument({ ...validSite, origin: 'http://staging.purin.io' })),
+      readCompanySite('staging', siteDocument({ ...validSite, origin: 'http://staging.kiji.sh' })),
     /staging.origin must be an https origin/u,
   );
 });
@@ -58,7 +58,7 @@ test('company site targets reject an unknown site, an unknown key and a non-http
 test('the company site command plans without secrets and rejects a branch mismatch', () => {
   const plan = runCompanyScript(['plan', '--site', 'production']);
   assert.equal(plan.status, 0, plan.output);
-  assert.match(plan.output, /Origin: https:\/\/purin\.io/u);
+  assert.match(plan.output, /Origin: https:\/\/kiji\.sh/u);
   assert.match(plan.output, /Pages project environment: CF_PAGES_PROJECT_VITE/u);
 
   const mismatch = runCompanyScript(['smoke', '--site', 'staging'], {

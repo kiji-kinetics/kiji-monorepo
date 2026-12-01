@@ -37,7 +37,7 @@ type CompanyLink = {
 function getProducts(t: Translate): readonly Product[] {
   return [
     {
-      title: 'Purin Pantry',
+      title: 'Kiji Pantry',
       copy: t('satyrCopy'),
       to: '/ecommerce',
       cta: t('exploreSatyr'),
@@ -256,7 +256,7 @@ export function CompanyPage(): React.JSX.Element {
             <div className="h2-shell company-split company-details">
               <div>
                 <h2 id="company-details-title" className="h2-display company-split__title">
-                  Purin Heavy Industries
+                  Kiji Kinetics
                 </h2>
                 <p className="company-split__copy">
                   {t('companyLocation').replace('{year}', String(new Date().getFullYear()))}

@@ -3,9 +3,9 @@ import { type CatChain, STRETCH_TRACE } from './catTraces';
 import { kidScene, STALK_CLEAR_OF_KID } from './kidScenes';
 import { blob, goatScene, wheat, type InkMotion, type InkPart, type InkScene } from './scenes';
 
-/* The Purin cat in ink: it sits behind the goat and looks up at the kite. The goat
+/* The Kiji cat in ink: it sits behind the goat and looks up at the kite. The goat
    leads; the cat follows and waits. Its tall pointed ears and its round eye with
-   no pupil come from the Purin mark. */
+   no pupil come from the Kiji mark. */
 
 type Pt = readonly [number, number];
 

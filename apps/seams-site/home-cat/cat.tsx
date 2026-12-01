@@ -3,7 +3,7 @@ import { P } from './paths';
 import { R } from './ram-paths';
 import { RAM_EAT, RAM_HUG } from './ram-poses';
 
-/* The Purin mark as parts that move: the cat, its ears, its face, its eyes and the pudding.
+/* The Kiji mark as parts that move: the cat, its ears, its face, its eyes and the pudding.
    Every shape is a traced curve of the logo. A concept ram can take the place of the cat:
    it has the same parts and the same motion classes. */
 

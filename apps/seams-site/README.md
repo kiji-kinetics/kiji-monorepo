@@ -1,6 +1,6 @@
 # Company site
 
-The Purin company site: the home page, Pantry, e-commerce and company pages.
+The Kiji Kinetics company site: the home page, Pantry, e-commerce and company pages.
 
 ```sh
 pnpm -C apps/seams-site vite

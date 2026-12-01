@@ -218,7 +218,7 @@ export default function GantryReplay3D({
     const handleControlStart = () => setHasInteracted(true);
     controls.addEventListener('start', handleControlStart);
 
-    // Warm bakery studio lighting matching Purin paper tone
+    // Warm bakery studio lighting matching Kiji paper tone
     const hemi = new THREE.HemisphereLight(0xfffcf6, 0xd4cbc0, 0.58);
     scene.add(hemi);
 

@@ -1,4 +1,4 @@
-/* Concept: the front page with the Purin cat in six parts of the interface. */
+/* Concept: the front page with the Kiji cat in six parts of the interface. */
 
 .hc {
   /* the four colours of the mark */
@@ -1709,7 +1709,7 @@
 }
 
 /* the header wordmark with the ram */
-.hc.is-ram .purin-wordmark {
+.hc.is-ram .kiji-wordmark {
   mask-image: var(--hc-wordmark) !important;
   width: auto !important;
   aspect-ratio: var(--hc-wordmark-ratio);
