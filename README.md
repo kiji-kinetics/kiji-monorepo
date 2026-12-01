@@ -1,10 +1,10 @@
-# purin-monorepo
+# kiji-monorepo
 
 The Purin company site and, later, other Purin consoles.
 
 | Path                      | Content                                      |
 | ------------------------- | -------------------------------------------- |
-| `apps/seams-site`         | Company site, deployed to `purin.io`         |
+| `apps/seams-site`         | Company site, deployed to `kiji.sh`         |
 | `packages/grain-field-ts` | Grain field shader used by the site          |
 | `packages/site-navbar-ts` | Site navbar and language selector            |
 | `deployment/company-site` | Deploy targets for staging and production    |

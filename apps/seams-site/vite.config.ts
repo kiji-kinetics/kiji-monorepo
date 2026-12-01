@@ -97,7 +97,7 @@ export default defineConfig(({ mode }) => {
         allow: [workspaceRoot],
       },
     },
-    plugins: [react(), siteLanguagePages(env.VITE_SITE_ORIGIN || 'https://purin.io/')],
+    plugins: [react(), siteLanguagePages(env.VITE_SITE_ORIGIN || 'https://kiji.sh/')],
     build: {
       rollupOptions: {
         input: {

@@ -102,7 +102,7 @@ export const App: React.FC = () => {
       : pathname;
 
   React.useEffect(() => {
-    updateDocumentMetadata(sitePage, import.meta.env.VITE_SITE_ORIGIN || 'https://purin.io/');
+    updateDocumentMetadata(sitePage, import.meta.env.VITE_SITE_ORIGIN || 'https://kiji.sh/');
   }, [sitePage]);
 
   const page = React.useMemo(() => {

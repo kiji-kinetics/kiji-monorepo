@@ -9,7 +9,7 @@ import '@/styles/h2.css';
 import './styles.css';
 
 /* The brand page: the Purin cat mark, its three forms, its colours and its motion.
-   Pantry traces and builds the files: `docs/brand/purin-logo` in purin-labs/pantry. */
+   Pantry traces and builds the files: `docs/brand/purin-logo` in kiji-kinetics/pantry. */
 
 type Colour = { name: MessageKey; use: MessageKey; value: string; onDark: boolean };
 

@@ -1,5 +1,5 @@
 {
-  "name": "purin-monorepo",
+  "name": "kiji-monorepo",
   "private": true,
   "type": "module",
   "scripts": {

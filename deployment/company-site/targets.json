@@ -3,14 +3,14 @@
   "sites": {
     "staging": {
       "branch": "dev",
-      "origin": "https://staging.purin.io",
+      "origin": "https://staging.kiji.sh",
       "walletSiteOrigin": "https://staging.seams.sh",
       "docsOrigin": "https://docs.seams.sh",
       "pagesProjectEnv": "CF_PAGES_PROJECT_VITE"
     },
     "production": {
       "branch": "main",
-      "origin": "https://purin.io",
+      "origin": "https://kiji.sh",
       "walletSiteOrigin": "https://seams.sh",
       "docsOrigin": "https://docs.seams.sh",
       "pagesProjectEnv": "CF_PAGES_PROJECT_VITE"

@@ -1,5 +1,5 @@
 /* The wordmark is the cat and the word PURIN in one colour. Pantry traces it
-   from the owner's image: `docs/brand/purin-logo` in purin-labs/pantry. */
+   from the owner's image: `docs/brand/purin-logo` in kiji-kinetics/pantry. */
 export const PURIN_BRAND_ASSETS = {
   /** The colour mark on a transparent ground. The cat is dark: use it on a light ground. */
   mark: '/brand/purin-mark.svg',
