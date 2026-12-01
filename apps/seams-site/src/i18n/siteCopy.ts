@@ -2,8 +2,8 @@ import type { Locale } from './locale';
 
 /* The copy of the home page, the Kiji Pantry page and the 404 page. English
    is the source; Japanese must fill the same shape, so a missing string fails
-   the type check. Product and area names (Kiji Pantry, Sous Chef, Kitchen,
-   Seams Wallet, Slack) and
+   the type check. Product and area names (Kiji Pantry, Kiji Gantry, Sous Chef,
+   Kitchen, Seams Wallet, Slack) and
    Portal screenshots stay in English. A `rest` string follows a bold `lead`
    with no space added, so English starts it with a space and Japanese does not. */
 
@@ -305,7 +305,7 @@ const en = {
     },
   },
   walletBand: {
-    title: 'Also from Kiji Kinetics: Seams Wallet',
+    title: 'Also from Kiji: Seams Wallet',
     sub: 'A stablecoin wallet that opens with a passkey. Keys are split between the device and the server, so neither side can sign alone.',
   },
   cta: {
@@ -356,7 +356,7 @@ const en = {
       },
       models: {
         q: 'Which AI models does Pantry use?',
-        a: 'You choose. Sign in with your ChatGPT account, add your own OpenAI API key, or use the models that Kiji Kinetics provides.',
+        a: 'You choose. Sign in with your ChatGPT account, add your own OpenAI API key, or use the models that Kiji provides.',
         more: '',
       },
       start: {
@@ -708,7 +708,7 @@ const ja: SiteCopy = {
     },
   },
   walletBand: {
-    title: `Kiji Kineticsの${Z}もうひとつの${Z}製品：${Z}Seams Wallet`,
+    title: `Kijiの${Z}もうひとつの${Z}製品：${Z}Seams Wallet`,
     sub: 'パスキーで開くステーブルコインウォレットです。鍵を端末とサーバーに分散するため、どちらか一方だけでは署名できません。',
   },
   cta: {
@@ -759,7 +759,7 @@ const ja: SiteCopy = {
       },
       models: {
         q: 'PantryはどのAIモデルを使いますか？',
-        a: 'お選びいただけます。ChatGPTアカウントでサインインする、ご自身のOpenAI APIキーを追加する、またはKiji Kineticsが提供するモデルを使う、のいずれかです。',
+        a: 'お選びいただけます。ChatGPTアカウントでサインインする、ご自身のOpenAI APIキーを追加する、またはKijiが提供するモデルを使う、のいずれかです。',
         more: '',
       },
       start: {
