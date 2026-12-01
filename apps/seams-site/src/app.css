@@ -103,13 +103,31 @@ body,
 }
 
 .kiji-wordmark {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.36em;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+/* the shared navbar gives its wordmark display: block */
+.kiji-wordmark.kiji-wordmark {
+  display: inline-flex;
+}
+
+.kiji-wordmark__mark {
   display: inline-block;
   flex: 0 0 auto;
-  vertical-align: middle;
   background-color: currentColor;
   mask-repeat: no-repeat;
   mask-position: center;
   mask-size: contain;
+}
+
+.kiji-wordmark__name {
+  font-weight: 650;
+  letter-spacing: -0.02em;
 }
 
 button,

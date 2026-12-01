@@ -1,5 +1,6 @@
-/* The wordmark is the cat and the word PURIN in one colour. Pantry traces it
-   from the owner's image: `docs/brand/purin-logo` in kiji-kinetics/pantry. */
+/* Interim (Plan 100, N4): the mark is the cat without the pudding, and the
+   wordmark is the cat and the name in plain text, until the owner chooses a new
+   one. The files come from `docs/brand/kiji-mark` in kiji-kinetics/pantry. */
 export const KIJI_BRAND_ASSETS = {
   /** The colour mark on a transparent ground. The cat is dark: use it on a light ground. */
   mark: '/brand/kiji-mark.svg',
@@ -7,7 +8,8 @@ export const KIJI_BRAND_ASSETS = {
   markAnimated: '/brand/kiji-mark-animated.svg',
   /** The colour mark on its cream tile. */
   icon: '/brand/kiji-icon.svg',
-  wordmark: '/brand/kiji-wordmark.svg',
-  /** The width of the wordmark for a height of 1. */
-  wordmarkRatio: 1654 / 554,
+  /** The mark in one colour, for a mask: it takes the colour of the text. */
+  markMono: '/brand/kiji-mark-mono.svg',
+  /** The width of the mono mark for a height of 1. */
+  markMonoRatio: 621 / 654,
 } as const;

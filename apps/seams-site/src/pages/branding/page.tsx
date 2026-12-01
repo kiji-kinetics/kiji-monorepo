@@ -9,25 +9,13 @@ import '@/styles/h2.css';
 import './styles.css';
 
 /* The brand page: the Kiji cat mark, its three forms, its colours and its motion.
-   Pantry traces and builds the files: `docs/brand/purin-logo` in kiji-kinetics/pantry. */
+   Pantry traces and builds the files: `docs/brand/kiji-mark` in kiji-kinetics/pantry. */
 
 type Colour = { name: MessageKey; use: MessageKey; value: string; onDark: boolean };
 
-/* the four flat colours of the mark */
+/* the two flat colours of the mark */
 const COLOURS: readonly Colour[] = [
   { name: 'brandingColourCat', use: 'brandingColourCatUse', value: '#301D17', onDark: true },
-  {
-    name: 'brandingColourCustard',
-    use: 'brandingColourCustardUse',
-    value: '#F0B141',
-    onDark: false,
-  },
-  {
-    name: 'brandingColourCaramel',
-    use: 'brandingColourCaramelUse',
-    value: '#B54D1F',
-    onDark: true,
-  },
   { name: 'brandingColourCream', use: 'brandingColourCreamUse', value: '#FBF0DC', onDark: false },
 ];
 
@@ -36,7 +24,6 @@ const FRONT_PAGE_CONCEPT = '/branding/front-page/';
 
 const MOTION: readonly MessageKey[] = [
   'brandingMotionSway',
-  'brandingMotionJiggle',
   'brandingMotionEars',
   'brandingMotionStill',
 ];

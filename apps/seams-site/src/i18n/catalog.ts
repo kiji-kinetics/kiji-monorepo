@@ -30,26 +30,22 @@ export const messages = {
   brand: { en: 'Brand', ja: 'ブランド' },
   brandingPageTitle: { en: 'Brand | Kiji Kinetics', ja: 'ブランド | Kiji Kinetics' },
   brandingDescription: {
-    en: 'The Kiji Kinetics mark is a cat that looks at a custard pudding. See the mark, the wordmark, the colours and the motion.',
-    ja: 'Kiji Kineticsのマークは、カスタードプリンを見つめる猫です。マーク、ワードマーク、カラー、モーションを紹介します。',
+    en: 'The Kiji Kinetics mark is a cat. See the mark, the wordmark, the colours and the motion.',
+    ja: 'Kiji Kineticsのマークは、猫です。マーク、ワードマーク、カラー、モーションを紹介します。',
   },
-  brandingTitle: { en: 'A cat and its pudding.', ja: '猫と、\u200bプリン。' },
+  brandingTitle: { en: 'A cat.', ja: '猫。' },
   brandingSub: {
-    en: 'The Kiji Kinetics mark is a cat that looks at a custard pudding. This page shows the mark, its colours and its motion.',
-    ja: 'Kiji Kineticsのマークは、カスタードプリンを見つめる猫です。このページでは、マーク、カラー、モーションを紹介します。',
+    en: 'The Kiji Kinetics mark is a cat. This page shows the mark, its colours and its motion.',
+    ja: 'Kiji Kineticsのマークは、猫です。このページでは、マーク、カラー、モーションを紹介します。',
   },
   brandingMarkAlt: {
-    en: 'The Kiji mark: a dark cat behind a custard pudding',
-    ja: 'Kijiのマーク：カスタードプリンの後ろにいる濃い色の猫',
+    en: 'The Kiji mark: a dark cat',
+    ja: 'Kijiのマーク：濃い色の猫',
   },
   brandingMotionTitle: { en: 'The mark moves.', ja: 'マークは\u200b動きます。' },
   brandingMotionSway: {
     en: 'The cat sways from side to side.',
     ja: '猫が左右にゆっくり揺れます。',
-  },
-  brandingMotionJiggle: {
-    en: 'The pudding jiggles each time the cat turns.',
-    ja: '猫が向きを変えるたびに、プリンがぷるんと揺れます。',
   },
   brandingMotionEars: {
     en: 'One ear flicks, then the other.',
@@ -78,13 +74,9 @@ export const messages = {
     en: 'The cat and the lettering in one colour.',
     ja: '猫と文字を1色で表します。',
   },
-  brandingColoursTitle: { en: 'Four colours', ja: '4つの\u200bカラー' },
+  brandingColoursTitle: { en: 'Two colours', ja: '2つの\u200bカラー' },
   brandingColourCat: { en: 'Cat', ja: '猫' },
   brandingColourCatUse: { en: 'The cat', ja: '猫' },
-  brandingColourCustard: { en: 'Custard', ja: 'カスタード' },
-  brandingColourCustardUse: { en: 'The pudding', ja: 'プリン' },
-  brandingColourCaramel: { en: 'Caramel', ja: 'カラメル' },
-  brandingColourCaramelUse: { en: 'The sauce', ja: 'ソース' },
   brandingColourCream: { en: 'Cream', ja: 'クリーム' },
   brandingColourCreamUse: {
     en: 'The eyes, the mouth and the icon tile',
