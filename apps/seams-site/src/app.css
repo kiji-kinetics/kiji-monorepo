@@ -111,11 +111,6 @@ body,
   line-height: 1;
 }
 
-/* the shared navbar gives its wordmark display: block */
-.kiji-wordmark.kiji-wordmark {
-  display: inline-flex;
-}
-
 .kiji-wordmark__mark {
   display: inline-block;
   flex: 0 0 auto;

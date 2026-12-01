@@ -14,7 +14,8 @@ const KijiWordmark: React.FC<KijiWordmarkProps> = ({ height = 28, className, sty
     role="img"
     aria-label="Kiji Kinetics"
     className={['kiji-wordmark', className].filter(Boolean).join(' ')}
-    style={{ height, fontSize: height * 0.78, ...style }}
+    /* the shared navbar's class sets display: block, so this is an inline style */
+    style={{ display: 'inline-flex', height, fontSize: height * 0.78, ...style }}
   >
     <span
       aria-hidden="true"
