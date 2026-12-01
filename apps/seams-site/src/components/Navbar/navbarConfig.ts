@@ -1,24 +1,29 @@
 import { translate, type Translate } from '@/i18n/catalog';
 import type { Locale } from '@/i18n/locale';
-import { Bot, Store, Wallet } from 'lucide-react';
+import { siteProducts, type SiteProduct } from '@/shared/siteProducts';
+import { Bot, ShoppingBag, Store, Wallet } from 'lucide-react';
 import {
   aboutMenu,
   CONTACT_LINK_TARGET,
   type DropdownPane,
+  type MenuRow,
   type SiteNavbarConfig,
 } from '@seams-internal/site-navbar';
 
-/* kiji.sh is the landing site for three products: Kiji Pantry (the operating
-   system for bakeries and cafés), Kitchen (its production workspace, with
-   robotics to come) and Seams Wallet (a standalone stablecoin wallet). Kitchen
-   has its section on the Pantry page. Pantry and Kitchen have no docs yet: these
-   placeholder paths are the one place to point them at the real pages. The site
-   shows no pricing for now; Wallet pricing lives on the Wallet site. */
-const productLinks = {
-  satyr: { landing: '/ecommerce', docs: '/docs/satyr/' },
-  kitchen: { landing: '/ecommerce#kitchen', docs: '/docs/kitchen/' },
-  wallet: { landing: '/wallet', docs: '/docs/' },
+/* The Products menu shows the shared product list. The Documentation menu still
+   points at the docs site, which holds the Wallet docs; Pantry and Kitchen have
+   placeholder paths there. The site shows no pricing for now. */
+const docsLinks = {
+  satyr: '/docs/satyr/',
+  kitchen: '/docs/kitchen/',
+  wallet: '/docs/',
 } as const;
+
+const productIcons: Record<SiteProduct['id'], MenuRow['icon']> = {
+  pantry: Store,
+  gantry: Bot,
+  checkout: ShoppingBag,
+};
 
 /* The header button opens the Pantry app. The shared navbar names this slot
    "dashboard", because the Wallet site uses it for the Wallet console. */
@@ -34,33 +39,17 @@ function documentationDropdownPane(t: Translate): DropdownPane {
     id: 'documentation',
     label: t('products'),
     kicker: t('products'),
-    rows: [
-      {
-        title: t('satyrProduct'),
-        description: t('satyrNav'),
-        to: productLinks.satyr.landing,
-        icon: Store,
-        field: 'azure-coral',
-      },
-      {
-        title: SATYR_KITCHEN,
-        description: t('bakeryNav'),
-        to: productLinks.kitchen.landing,
-        icon: Bot,
-        field: 'apricot-beam',
-      },
-      {
-        title: SEAMS_WALLET,
-        description: t('walletNav'),
-        to: productLinks.wallet.landing,
-        icon: Wallet,
-        field: 'teal-peach',
-      },
-    ],
+    rows: siteProducts.map((product) => ({
+      title: product.title,
+      description: t(product.description),
+      to: product.to,
+      icon: productIcons[product.id],
+      field: product.field,
+    })),
     highlight: {
       title: t('satyrTour'),
       description: t('satyrTourCopy'),
-      to: productLinks.satyr.landing,
+      to: '/ecommerce',
       field: 'azure-coral',
     },
     footerLinks: [{ label: t('talkUs'), to: CONTACT_LINK_TARGET }],
@@ -76,21 +65,21 @@ function productsDropdownPane(t: Translate): DropdownPane {
       {
         title: t('satyrProduct'),
         description: t('satyrDocs'),
-        to: productLinks.satyr.docs,
+        to: docsLinks.satyr,
         icon: Store,
         field: 'azure-coral',
       },
       {
         title: SATYR_KITCHEN,
         description: t('bakeryDocs'),
-        to: productLinks.kitchen.docs,
+        to: docsLinks.kitchen,
         icon: Bot,
         field: 'apricot-beam',
       },
       {
         title: SEAMS_WALLET,
         description: t('getStartedCopy'),
-        to: productLinks.wallet.docs,
+        to: docsLinks.wallet,
         icon: Wallet,
         field: 'teal-peach',
       },
@@ -102,7 +91,7 @@ function productsDropdownPane(t: Translate): DropdownPane {
       field: 'slate-amber',
     },
     footerLinks: [
-      { label: t('readDocs'), to: productLinks.wallet.docs },
+      { label: t('readDocs'), to: docsLinks.wallet },
       { label: t('releases'), to: '/docs/releases' },
     ],
   };

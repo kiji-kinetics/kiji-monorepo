@@ -4,6 +4,7 @@ import { GrainField, type GrainFieldName } from '@seams-internal/grain-field';
 import { ArrowRightAnim } from '@/components/ArrowRightAnim';
 import { useSiteCopy } from '@/i18n/browser';
 import { useSiteRouter } from '@/app/router/useSiteRouter';
+import { siteProducts } from '@/shared/siteProducts';
 import '@/styles/h2.css';
 
 /* Split hero shared by the umbrella and Satyr pages, set like the wallet
@@ -118,14 +119,6 @@ export type HeroScene = {
 
 export type HeroLink = { label: string; to: string };
 
-/* Compact product forks under the CTAs, each on its own moving gradient chip,
-   with the same fields as the navbar's product rows. */
-const productForks: readonly { label: string; to: string; field: GrainFieldName }[] = [
-  { label: 'Kiji Pantry', to: '/ecommerce', field: 'azure-coral' },
-  { label: 'Kitchen', to: '/ecommerce#kitchen', field: 'apricot-beam' },
-  { label: 'Wallet', to: '/wallet', field: 'teal-peach' },
-];
-
 /* the hero field moves at half the site pace, so the motion behind the
    card stays calm */
 const HERO_FIELD_PACE = 0.5;
@@ -183,11 +176,11 @@ export function H2SceneHero({
             </a>
           </div>
           <div className="h2-hero__forks" aria-label={copy.common.products}>
-            {productForks.map((fork) => {
+            {siteProducts.map((fork) => {
               const forkProps = linkProps(fork.to);
               return (
                 <a
-                  key={fork.label}
+                  key={fork.title}
                   className="h2-fork"
                   href={forkProps.href}
                   onClick={forkProps.onClick}
@@ -195,7 +188,7 @@ export function H2SceneHero({
                   <span className="h2-fork__chip" aria-hidden>
                     <GrainField field={fork.field} />
                   </span>
-                  {fork.label}
+                  {fork.title}
                 </a>
               );
             })}
