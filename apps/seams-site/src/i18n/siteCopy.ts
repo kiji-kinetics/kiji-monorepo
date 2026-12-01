@@ -32,7 +32,7 @@ const en = {
     views: 'Product views',
     explore: 'Explore {name}',
     features: '{name} features',
-    tabs: { satyr: 'Purin Pantry', kitchen: 'Kitchen' },
+    tabs: { satyr: 'Purin Pantry', kitchen: 'Kitchen', devices: 'Devices' },
     items: {
       inbox: {
         title: 'Replies wait for you',
@@ -63,6 +63,16 @@ const en = {
         title: 'Rehearse the shift',
         body: 'Play the morning in the floor plan and the 3D kitchen before the shift starts.',
         alt: 'Kitchen: the floor plan and the 3D view of the bakery',
+      },
+      fleet: {
+        title: 'Every device in one list',
+        body: 'See which machines are ready, busy or need a person, station by station.',
+        alt: 'The Devices page in Pantry with a fault, a restricted relay and an offline gateway',
+      },
+      device: {
+        title: 'A fault stops new work',
+        body: 'A device that reports a fault gets no new task. Pause, restrict or check it from one panel.',
+        alt: 'The panel of one servo that reports fault E07',
       },
     },
   },
@@ -425,7 +435,7 @@ const ja: SiteCopy = {
     views: '製品の画面',
     explore: '{name}を見る',
     features: '{name}の機能',
-    tabs: { satyr: 'Purin Pantry', kitchen: 'Kitchen' },
+    tabs: { satyr: 'Purin Pantry', kitchen: 'Kitchen', devices: 'デバイス' },
     items: {
       inbox: {
         title: '返信はあなたの承認待ち',
@@ -456,6 +466,16 @@ const ja: SiteCopy = {
         title: 'シフトを事前に確認',
         body: 'シフトの前に、朝の流れをフロアプランと3Dのキッチンで再生します。',
         alt: 'Kitchen：ベーカリーのフロアプランと3Dビュー',
+      },
+      fleet: {
+        title: 'すべての機器を一つのリストに',
+        body: 'ステーションごとに、準備ができた機器、作業中の機器、人の対応が必要な機器がわかります。',
+        alt: 'Pantryのデバイス画面。故障、制限中のリレー、オフラインのゲートウェイを表示',
+      },
+      device: {
+        title: '故障した機器には新しい作業を送りません',
+        body: '故障を報告した機器には新しいタスクを送りません。一つのパネルから一時停止、制限、確認ができます。',
+        alt: '故障E07を報告したサーボのパネル',
       },
     },
   },

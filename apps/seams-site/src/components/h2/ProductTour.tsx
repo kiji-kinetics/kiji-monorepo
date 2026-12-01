@@ -5,7 +5,7 @@ import { useSiteCopy } from '@/i18n/browser';
 import { fill, type SiteCopy } from '@/i18n/siteCopy';
 import '@/styles/h2-tour.css';
 
-/* Front-page product tour: two tabs (Satyr, Satyr Kitchen), each with three features. A
+/* Front-page product tour: three tabs (Pantry, Kitchen, Devices), each with two or three features. A
    feature shows a Portal screen, marks one region of it in gold, dims the screen and lays a
    zoomed card of that region, or a related screen, over it. The tour moves on by itself and
    stops while the pointer or the focus is on it. */
@@ -19,6 +19,8 @@ const SHOTS = {
   'tour-kitchen-timeline': [2400, 1500],
   'tour-kitchen-details': [2400, 1500],
   'tour-kitchen-plan': [2400, 1500],
+  'tour-devices': [2400, 1500],
+  'tour-devices-drawer': [2400, 1500],
 } as const;
 type Shot = keyof typeof SHOTS;
 
@@ -134,6 +136,35 @@ const TAB_LAYOUTS: TabLayout[] = [
           crop: { x: 0, y: 295, w: 660, h: 950 },
           place: 'right',
           width: 26,
+        },
+      },
+    ],
+  },
+  {
+    id: 'devices',
+    sign: 'activity',
+    features: [
+      {
+        id: 'fleet',
+        main: 'tour-devices',
+        mark: { x: 1.6, y: 39.5, w: 67.8, h: 28.8 },
+        overlap: {
+          kind: 'crop',
+          shot: 'tour-devices',
+          crop: { x: 40, y: 595, w: 1625, h: 432 },
+          place: 'bottom',
+        },
+      },
+      {
+        id: 'device',
+        main: 'tour-devices-drawer',
+        mark: { x: 71.6, y: 1, w: 28, h: 25.8 },
+        overlap: {
+          kind: 'crop',
+          shot: 'tour-devices-drawer',
+          crop: { x: 1712, y: 0, w: 688, h: 400 },
+          place: 'left',
+          width: 30,
         },
       },
     ],
