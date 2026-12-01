@@ -3,29 +3,29 @@ import type { Locale } from './locale';
 export const messages = {
   companyName: { en: 'Company', ja: '会社名' },
   homePageTitle: {
-    en: 'Purin Pantry: the operating system for modern bakeries & cafés',
-    ja: 'Purin Pantry：モダンなベーカリーとカフェのためのOS',
+    en: 'Kiji Pantry: the operating system for modern bakeries & cafés',
+    ja: 'Kiji Pantry：モダンなベーカリーとカフェのためのOS',
   },
   homeDescription: {
-    en: 'Purin Pantry: the operating system for modern bakeries & cafés. Sous Chef agents run the online shop, the inbox and the bake plan. Changes that matter wait for your approval.',
-    ja: 'Purin Pantry：モダンなベーカリーとカフェのためのOS。Sous Chefエージェントが、オンラインショップ、受信箱、生産計画を運営します。重要な変更はあなたの承認を待ちます。',
+    en: 'Kiji Pantry: the operating system for modern bakeries & cafés. Sous Chef agents run the online shop, the inbox and the bake plan. Changes that matter wait for your approval.',
+    ja: 'Kiji Pantry：モダンなベーカリーとカフェのためのOS。Sous Chefエージェントが、オンラインショップ、受信箱、生産計画を運営します。重要な変更はあなたの承認を待ちます。',
   },
   ecommercePageTitle: {
-    en: 'Purin Pantry | Sous Chef agents that run your café’s shop',
-    ja: 'Purin Pantry | カフェのショップを運営するSous Chefエージェント',
+    en: 'Kiji Pantry | Sous Chef agents that run your café’s shop',
+    ja: 'Kiji Pantry | カフェのショップを運営するSous Chefエージェント',
   },
   ecommerceDescription: {
-    en: 'Purin Pantry connects the online shop, menus, payments, the inbox and the kitchen plan. Sous Chef agents work in Slack and in the Portal, and every action leaves a receipt.',
-    ja: 'Purin Pantryは、オンラインショップ、メニュー、決済、受信箱、キッチンの計画をつなぎます。Sous ChefエージェントはSlackとポータルで働き、すべての操作に記録が残ります。',
+    en: 'Kiji Pantry connects the online shop, menus, payments, the inbox and the kitchen plan. Sous Chef agents work in Slack and in the Portal, and every action leaves a receipt.',
+    ja: 'Kiji Pantryは、オンラインショップ、メニュー、決済、受信箱、キッチンの計画をつなぎます。Sous ChefエージェントはSlackとポータルで働き、すべての操作に記録が残ります。',
   },
-  companyPageTitle: { en: 'Company | Purin', ja: '企業情報 | Purin' },
+  companyPageTitle: { en: 'Company | Kiji', ja: '企業情報 | Kiji' },
   companyTitle: {
     en: 'We build agents that run cafés and pâtisseries.',
     ja: 'カフェと\u200bパティスリーを\u200b運営する\u200bエージェントを\u200bつくる。',
   },
   companyDescription: {
-    en: 'Purin makes Purin Pantry, the operating system for modern bakeries and cafés, in which Sous Chef agents run the online shop, the inbox and the bake plan. The owner approves each change that matters, and every action leaves a receipt.',
-    ja: 'Purinは、モダンなベーカリーとカフェのためのOS「Purin Pantry」をつくっています。Sous Chefエージェントがオンラインショップ、受信箱、生産計画を運営し、重要な変更はオーナーが承認します。すべての操作に記録が残ります。',
+    en: 'Kiji makes Kiji Pantry, the operating system for modern bakeries and cafés, in which Sous Chef agents run the online shop, the inbox and the bake plan. The owner approves each change that matters, and every action leaves a receipt.',
+    ja: 'Kijiは、モダンなベーカリーとカフェのためのOS「Kiji Pantry」をつくっています。Sous Chefエージェントがオンラインショップ、受信箱、生産計画を運営し、重要な変更はオーナーが承認します。すべての操作に記録が残ります。',
   },
   brand: { en: 'Brand', ja: 'ブランド' },
   brandingPageTitle: { en: 'Brand | Purin', ja: 'ブランド | Purin' },
@@ -102,8 +102,8 @@ export const messages = {
     ja: 'エージェントがオンラインショップ、メニュー、注文、決済、受信箱を運営します。Slackとポータルで、設定した上限の範囲内で動きます。',
   },
   exploreSatyr: {
-    en: 'Explore Purin Pantry',
-    ja: 'Purin Pantryを見る',
+    en: 'Explore Kiji Pantry',
+    ja: 'Kiji Pantryを見る',
   },
   bakeryCopy: {
     en: 'Orders and preorders become production runs. One run shows as a workflow, a timeline of ovens and staff, and a 3D view of the bakery.',
@@ -202,14 +202,14 @@ export const messages = {
   blog: { en: 'Blog', ja: 'ブログ' },
   siteFooter: { en: 'Site footer', ja: 'サイトフッター' },
   footerNavigation: { en: 'Footer navigation', ja: 'フッターナビゲーション' },
-  purinHome: { en: 'Purin home', ja: 'Purinホーム' },
+  purinHome: { en: 'Kiji home', ja: 'Kijiホーム' },
   primary: { en: 'Primary', ja: 'メインナビゲーション' },
   accessPantry: { en: 'Access Pantry', ja: 'Pantryを開く' },
   openMenu: { en: 'Open menu', ja: 'メニューを開く' },
   closeMenu: { en: 'Close menu', ja: 'メニューを閉じる' },
   satyrProduct: {
-    en: 'Purin Pantry',
-    ja: 'Purin Pantry',
+    en: 'Kiji Pantry',
+    ja: 'Kiji Pantry',
   },
   satyrNav: {
     en: 'Agents run the online shop, the inbox and the café',
@@ -220,8 +220,8 @@ export const messages = {
     ja: 'ストアとカフェの接続、上限の設定、エージェントの運用',
   },
   satyrTour: {
-    en: 'See Purin Pantry run a café',
-    ja: 'Purin Pantryがカフェを運営する様子を見る',
+    en: 'See Kiji Pantry run a café',
+    ja: 'Kiji Pantryがカフェを運営する様子を見る',
   },
   satyrTourCopy: {
     en: 'The shop, the inbox, approvals and the bake plan',
@@ -264,8 +264,8 @@ export const messages = {
   workEmail: { en: 'Work email', ja: '仕事用メールアドレス' },
   projectDetails: { en: 'Project details', ja: 'プロジェクトの詳細' },
   projectPlaceholder: {
-    en: 'What do you sell, and where can Purin Pantry help?',
-    ja: '販売している商品と、Purin Pantryで解決したいことをお聞かせください。',
+    en: 'What do you sell, and where can Kiji Pantry help?',
+    ja: '販売している商品と、Kiji Pantryで解決したいことをお聞かせください。',
   },
   emailSales: { en: 'Email sales', ja: 'メールで営業に相談' },
   salesSubject: {

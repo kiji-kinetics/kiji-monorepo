@@ -676,7 +676,7 @@ export function H2Duo(): React.JSX.Element {
           <a className="h2-duo__panel" href={satyrProps.href} onClick={satyrProps.onClick}>
             <h3 className="h2-duo__title">
               <InkTile sign="shop" />
-              Purin Pantry
+              Kiji Pantry
             </h3>
             <p className="h2-duo__panel-copy">{copy.duo.satyr}</p>
             <div className="h2-duo__visual">
@@ -1009,13 +1009,13 @@ function getFooterGroups(t: Translate): { heading: string; links: H2FooterLink[]
     {
       heading: t('products'),
       links: [
-        { label: 'Purin Pantry', to: '/ecommerce' },
+        { label: 'Kiji Pantry', to: '/ecommerce' },
         { label: 'Kitchen', to: '/ecommerce#kitchen' },
         { label: 'Seams Wallet', to: '/wallet' },
       ],
     },
     {
-      heading: 'Purin Pantry',
+      heading: 'Kiji Pantry',
       links: [
         { label: t('theSuite'), to: '/ecommerce#suite' },
         { label: t('agentWorkflows'), to: '/ecommerce#workflows' },

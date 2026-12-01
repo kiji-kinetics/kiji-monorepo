@@ -1,9 +1,9 @@
 import type { Locale } from './locale';
 
-/* The copy of the home page, the Purin Pantry page and the 404 page. English
+/* The copy of the home page, the Kiji Pantry page and the 404 page. English
    is the source; Japanese must fill the same shape, so a missing string fails
-   the type check. Product and area names (Purin Pantry, Sous Chef, Kitchen,
-   Seams Wallet, Slack) and
+   the type check. Product and area names (Kiji Pantry, Kiji Gantry, Sous Chef,
+   Kitchen, Seams Wallet, Slack) and
    Portal screenshots stay in English. A `rest` string follows a bold `lead`
    with no space added, so English starts it with a space and Japanese does not. */
 
@@ -14,7 +14,7 @@ const Z = '\u200b';
 const en = {
   common: {
     talkToUs: 'Talk to us',
-    exploreSatyr: 'Explore Purin Pantry',
+    exploreSatyr: 'Explore Kiji Pantry',
     exploreKitchen: 'Explore the Kitchen',
     exploreWallet: 'Explore Seams Wallet',
     readDocs: 'Read the docs',
@@ -22,7 +22,7 @@ const en = {
     productViews: 'Product views',
   },
   homeHero: {
-    title: 'Purin Pantry:',
+    title: 'Kiji Pantry:',
     titleMuted: 'the operating system for modern bakeries & cafés.',
     sub: 'Sous Chef agents run your shop, inbox and bake plan. Changes that matter wait for your approval.',
   },
@@ -32,7 +32,7 @@ const en = {
     views: 'Product views',
     explore: 'Explore {name}',
     features: '{name} features',
-    tabs: { satyr: 'Purin Pantry', kitchen: 'Kitchen', devices: 'Devices' },
+    tabs: { satyr: 'Kiji Pantry', kitchen: 'Kitchen', devices: 'Devices' },
     items: {
       inbox: {
         title: 'Replies wait for you',
@@ -85,10 +85,10 @@ const en = {
       'Orders and preorders become production runs. See each run as a workflow, a timeline of ovens and staff, and a 3D view of the bakery.',
   },
   gantry: {
-    kicker: 'Purin Gantry',
+    kicker: 'Kiji Gantry',
     title: 'Overhead cobots, verified in simulation first',
-    sub: 'Purin Gantry extends Kitchen to the oven and cooling rack. Every bake cycle is verified in MuJoCo physics before it reaches a real shop.',
-    tablist: 'Purin Gantry views',
+    sub: 'Kiji Gantry extends Kitchen to the oven and cooling rack. Every bake cycle is verified in MuJoCo physics before it reaches a real shop.',
+    tablist: 'Kiji Gantry views',
     kinds: {
       concept: 'Architectural render',
       simulation: 'MuJoCo simulation',
@@ -98,13 +98,13 @@ const en = {
         title: 'In-store zero-pillar rail',
         caption:
           'Direct ceiling-mounted rail above the prep table, oven and cooling rack, keeping the shop floor open.',
-        alt: 'Architectural render of Purin Gantry in a bakery: a ceiling-mounted overhead rail with a stowed white arm and an active dark cobot above a prep table, oven and cooling rack',
+        alt: 'Architectural render of Kiji Gantry in a bakery: a ceiling-mounted overhead rail with a stowed white arm and an active dark cobot above a prep table, oven and cooling rack',
       },
       railTransit: {
         title: 'Level rail transit',
         caption:
           'The cobot lifts a staged tray from the prep table and glides along the overhead rail above the open oven door.',
-        alt: 'MuJoCo physics simulation of Purin Gantry carrying a tray of croissants level along the overhead ceiling rail between the prep table and the open oven',
+        alt: 'MuJoCo physics simulation of Kiji Gantry carrying a tray of croissants level along the overhead ceiling rail between the prep table and the open oven',
       },
       ovenLoad: {
         title: 'Oven load in simulation',
@@ -184,7 +184,7 @@ const en = {
       vault: {
         label: 'Vault',
         lead: 'Logins and keys that agents use but never see.',
-        rest: ' Keep them in Purin Vault or in your own 1Password.',
+        rest: ' Keep them in Kiji Vault or in your own 1Password.',
         alt: 'The Vault page in Pantry: logins and API keys that agents use',
       },
     },
@@ -305,14 +305,14 @@ const en = {
     },
   },
   walletBand: {
-    title: 'Also from Purin: Seams Wallet',
+    title: 'Also from Kiji: Seams Wallet',
     sub: 'A stablecoin wallet that opens with a passkey. Keys are split between the device and the server, so neither side can sign alone.',
   },
   cta: {
     home: {
       title: 'Put agents to work in your café',
       sub: 'We connect the shop, Slack and your mailbox with you, and we set the first approval rules together.',
-      secondary: 'Explore Purin Pantry',
+      secondary: 'Explore Kiji Pantry',
     },
     ecommerce: {
       title: 'See Pantry run your shop',
@@ -330,9 +330,9 @@ const en = {
     },
     items: {
       whatIsSatyr: {
-        q: 'What is Purin Pantry?',
-        a: 'Purin Pantry is the operating system for modern bakeries and cafés. Sous Chef agents run the online shop, menus, orders, payments, the inbox and the bake plan, and they work with your team in Slack and in the Portal.',
-        more: 'Explore Purin Pantry',
+        q: 'What is Kiji Pantry?',
+        a: 'Kiji Pantry is the operating system for modern bakeries and cafés. Sous Chef agents run the online shop, menus, orders, payments, the inbox and the bake plan, and they work with your team in Slack and in the Portal.',
+        more: 'Explore Kiji Pantry',
       },
       agents: {
         q: 'What can the agents do?',
@@ -346,7 +346,7 @@ const en = {
       },
       secrets: {
         q: 'Do agents see our passwords and keys?',
-        a: 'No. Logins and API keys stay in the Vault: Purin Vault or your own 1Password. Agents use them without seeing them, and no key enters a prompt or a transcript.',
+        a: 'No. Logins and API keys stay in the Vault: Kiji Vault or your own 1Password. Agents use them without seeing them, and no key enters a prompt or a transcript.',
         more: '',
       },
       tools: {
@@ -356,7 +356,7 @@ const en = {
       },
       models: {
         q: 'Which AI models does Pantry use?',
-        a: 'You choose. Sign in with your ChatGPT account, add your own OpenAI API key, or use the models that Purin provides.',
+        a: 'You choose. Sign in with your ChatGPT account, add your own OpenAI API key, or use the models that Kiji provides.',
         more: '',
       },
       start: {
@@ -368,7 +368,7 @@ const en = {
   },
   ecommerceHero: {
     title: 'Agents that run your café’s shop, inside your rules',
-    sub: 'Purin Pantry connects the online shop, menus, payments, the inbox and the kitchen plan. Sous Chef agents work with your team in Slack and in the Portal. Each change that matters waits for your approval, and every action leaves a receipt.',
+    sub: 'Kiji Pantry connects the online shop, menus, payments, the inbox and the kitchen plan. Sous Chef agents work with your team in Slack and in the Portal. Each change that matters waits for your approval, and every action leaves a receipt.',
     secondary: 'See inside Pantry',
     scenes: 'Product scenes',
     previous: 'Previous product scene',
@@ -417,7 +417,7 @@ export type SiteCopy = typeof en;
 const ja: SiteCopy = {
   common: {
     talkToUs: 'ご相談はこちら',
-    exploreSatyr: 'Purin Pantryを見る',
+    exploreSatyr: 'Kiji Pantryを見る',
     exploreKitchen: 'Kitchenを見る',
     exploreWallet: 'Seams Walletを見る',
     readDocs: 'ドキュメントを読む',
@@ -425,7 +425,7 @@ const ja: SiteCopy = {
     productViews: '製品の画面',
   },
   homeHero: {
-    title: 'Purin Pantry：',
+    title: 'Kiji Pantry：',
     titleMuted: `モダンな${Z}ベーカリーと${Z}カフェの${Z}ための${Z}OS。`,
     sub: 'Sous Chefエージェントが、ショップ、受信箱、生産計画を運営します。重要な変更は、あなたの承認を待ちます。',
   },
@@ -435,7 +435,7 @@ const ja: SiteCopy = {
     views: '製品の画面',
     explore: '{name}を見る',
     features: '{name}の機能',
-    tabs: { satyr: 'Purin Pantry', kitchen: 'Kitchen', devices: 'デバイス' },
+    tabs: { satyr: 'Kiji Pantry', kitchen: 'Kitchen', devices: 'デバイス' },
     items: {
       inbox: {
         title: '返信はあなたの承認待ち',
@@ -488,10 +488,10 @@ const ja: SiteCopy = {
       '注文と予約から生産ランをつくります。各ランを、ワークフロー、オーブンとスタッフのタイムライン、ベーカリーの3Dビューで確認できます。',
   },
   gantry: {
-    kicker: 'Purin Gantry',
+    kicker: 'Kiji Gantry',
     title: `天井レールと${Z}協働ロボットを、${Z}まず${Z}シミュレーションで検証`,
-    sub: 'Purin Gantryは、Kitchenの生産計画をオーブンと冷却ラックへつなぎます。すべての焼成サイクルを、実店舗への導入前にMuJoCoの物理シミュレーションで検証します。',
-    tablist: 'Purin Gantryのビュー',
+    sub: 'Kiji Gantryは、Kitchenの生産計画をオーブンと冷却ラックへつなぎます。すべての焼成サイクルを、実店舗への導入前にMuJoCoの物理シミュレーションで検証します。',
+    tablist: 'Kiji Gantryのビュー',
     kinds: {
       concept: '店舗レイアウト案',
       simulation: 'MuJoCoシミュレーション',
@@ -501,13 +501,13 @@ const ja: SiteCopy = {
         title: '柱のない天井レール',
         caption:
           '作業台、オーブン、冷却ラックの上へ直接取り付ける天井レール。店舗の床に柱を置きません。',
-        alt: 'ベーカリーに設置したPurin Gantryの建築イメージ：作業台、オーブン、冷却ラックの上を通る天井レールに、収納された白いアームと稼働中の黒い協働ロボットが並ぶ様子',
+        alt: 'ベーカリーに設置したKiji Gantryの建築イメージ：作業台、オーブン、冷却ラックの上を通る天井レールに、収納された白いアームと稼働中の黒い協働ロボットが並ぶ様子',
       },
       railTransit: {
         title: 'レール上の水平搬送',
         caption:
           '作業台からトレイを持ち上げ、開いたオーブンの扉の上を天井レール沿いに水平に搬送します。',
-        alt: 'Purin GantryのMuJoCo物理シミュレーション：作業台と開いたオーブンの間を、クロワッサンのトレイを水平に保ったまま天井レールで搬送する様子',
+        alt: 'Kiji GantryのMuJoCo物理シミュレーション：作業台と開いたオーブンの間を、クロワッサンのトレイを水平に保ったまま天井レールで搬送する様子',
       },
       ovenLoad: {
         title: 'オーブン投入の検証',
@@ -587,7 +587,7 @@ const ja: SiteCopy = {
       vault: {
         label: 'Vault',
         lead: 'エージェントが使い、中身は見ないログイン情報とキー。',
-        rest: 'Purin Vault、またはあなたの1Passwordに保管します。',
+        rest: 'Kiji Vault、またはあなたの1Passwordに保管します。',
         alt: 'PantryのVaultページ：エージェントが使うログイン情報とAPIキー',
       },
     },
@@ -708,14 +708,14 @@ const ja: SiteCopy = {
     },
   },
   walletBand: {
-    title: `Purinの${Z}もうひとつの${Z}製品：${Z}Seams Wallet`,
+    title: `Kijiの${Z}もうひとつの${Z}製品：${Z}Seams Wallet`,
     sub: 'パスキーで開くステーブルコインウォレットです。鍵を端末とサーバーに分散するため、どちらか一方だけでは署名できません。',
   },
   cta: {
     home: {
       title: `あなたの${Z}カフェで、${Z}エージェントを${Z}働かせよう`,
       sub: 'ショップ、Slack、メールボックスの接続をご一緒に行い、最初の承認ルールも一緒に設定します。',
-      secondary: 'Purin Pantryを見る',
+      secondary: 'Kiji Pantryを見る',
     },
     ecommerce: {
       title: `Pantryが${Z}あなたの${Z}ショップを${Z}運営する${Z}様子を見る`,
@@ -733,9 +733,9 @@ const ja: SiteCopy = {
     },
     items: {
       whatIsSatyr: {
-        q: 'Purin Pantryとは？',
-        a: 'Purin Pantryは、モダンなベーカリーとカフェのためのOSです。Sous Chefエージェントがオンラインショップ、メニュー、注文、決済、受信箱、生産計画を運営し、Slackとポータルであなたのチームと一緒に働きます。',
-        more: 'Purin Pantryを見る',
+        q: 'Kiji Pantryとは？',
+        a: 'Kiji Pantryは、モダンなベーカリーとカフェのためのOSです。Sous Chefエージェントがオンラインショップ、メニュー、注文、決済、受信箱、生産計画を運営し、Slackとポータルであなたのチームと一緒に働きます。',
+        more: 'Kiji Pantryを見る',
       },
       agents: {
         q: 'エージェントは何ができますか？',
@@ -749,7 +749,7 @@ const ja: SiteCopy = {
       },
       secrets: {
         q: 'エージェントはパスワードやキーを見ますか？',
-        a: 'いいえ。ログイン情報とAPIキーはVault（Purin Vault、またはあなたの1Password）に保管します。エージェントは中身を見ずに使い、キーがプロンプトや会話記録に入ることはありません。',
+        a: 'いいえ。ログイン情報とAPIキーはVault（Kiji Vault、またはあなたの1Password）に保管します。エージェントは中身を見ずに使い、キーがプロンプトや会話記録に入ることはありません。',
         more: '',
       },
       tools: {
@@ -759,7 +759,7 @@ const ja: SiteCopy = {
       },
       models: {
         q: 'PantryはどのAIモデルを使いますか？',
-        a: 'お選びいただけます。ChatGPTアカウントでサインインする、ご自身のOpenAI APIキーを追加する、またはPurinが提供するモデルを使う、のいずれかです。',
+        a: 'お選びいただけます。ChatGPTアカウントでサインインする、ご自身のOpenAI APIキーを追加する、またはKijiが提供するモデルを使う、のいずれかです。',
         more: '',
       },
       start: {
@@ -771,7 +771,7 @@ const ja: SiteCopy = {
   },
   ecommerceHero: {
     title: `あなたの${Z}ルールの中で、${Z}カフェの${Z}ショップを${Z}運営する${Z}エージェント`,
-    sub: 'Purin Pantryは、オンラインショップ、メニュー、決済、受信箱、キッチンの計画をつなぎます。Sous ChefエージェントはSlackとポータルであなたのチームと一緒に働きます。重要な変更はあなたの承認を待ち、すべての操作に記録が残ります。',
+    sub: 'Kiji Pantryは、オンラインショップ、メニュー、決済、受信箱、キッチンの計画をつなぎます。Sous ChefエージェントはSlackとポータルであなたのチームと一緒に働きます。重要な変更はあなたの承認を待ち、すべての操作に記録が残ります。',
     secondary: 'Pantryの中を見る',
     scenes: '製品のシーン',
     previous: '前のシーン',

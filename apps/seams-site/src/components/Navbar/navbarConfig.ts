@@ -110,7 +110,7 @@ function productsDropdownPane(t: Translate): DropdownPane {
 
 export function getSiteNavbarConfig(locale: Locale): SiteNavbarConfig {
   const t = translate.bind(null, locale);
-  const about = aboutMenu(locale, 'Purin');
+  const about = aboutMenu(locale, 'Kiji');
   return {
     labels: {
       primary: t('primary'),
