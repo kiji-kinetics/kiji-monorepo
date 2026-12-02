@@ -120,9 +120,9 @@
   color: var(--h2-ink);
 }
 
-/* the dark of the cat: the icon carries its own cream tile */
+/* a dark ground: the icon carries its own black tile */
 .branding-form--dark {
-  background: #301d17;
+  background: #2b2b2b;
 }
 
 .branding-form .kiji-wordmark {
@@ -136,11 +136,11 @@
   padding: 14px 16px;
   border: 1px solid rgba(10, 10, 10, 0.08);
   border-radius: var(--h2-radius-card);
-  color: #301d17;
+  color: #000000;
 }
 
 .branding-colour--dark {
-  color: #fbf0dc;
+  color: #ffffff;
 }
 
 .branding-colour code {

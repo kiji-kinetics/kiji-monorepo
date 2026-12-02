@@ -1,15 +1,14 @@
-/* Interim (Plan 100, N4): the mark is the cat without the pudding, and the
-   wordmark is the cat and the name in plain text, until the owner chooses a new
-   one. The files come from `docs/brand/kiji-mark` in kiji-kinetics/pantry. */
+/* The Kiji mark: the katakana キ (ki) as five bars, turned 11 degrees to the
+   left. The owner chose it on 2 December 2026 in place of the cat. The files
+   come from `docs/brand/kiji-mark` in kiji-kinetics/pantry, where
+   `scripts/brand/build-kiji-logo.mjs` makes them. */
 export const KIJI_BRAND_ASSETS = {
-  /** The colour mark on a transparent ground. The cat is dark: use it on a light ground. */
+  /** The black mark on a transparent ground: use it on a light ground. */
   mark: '/brand/kiji-mark.svg',
-  /** The colour mark with its motion inside the file: it moves as a plain image. */
-  markAnimated: '/brand/kiji-mark-animated.svg',
-  /** The colour mark on its cream tile. */
+  /** The white mark on its black tile: it works on any ground. */
   icon: '/brand/kiji-icon.svg',
   /** The mark in one colour, for a mask: it takes the colour of the text. */
   markMono: '/brand/kiji-mark-mono.svg',
-  /** The width of the mono mark for a height of 1. */
-  markMonoRatio: 621 / 654,
+  /** The width of the mono mark for a height of 1 (its viewBox). */
+  markMonoRatio: 97.85 / 102.12,
 } as const;

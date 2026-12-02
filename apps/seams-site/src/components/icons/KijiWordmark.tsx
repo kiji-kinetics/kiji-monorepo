@@ -8,7 +8,7 @@ export type KijiWordmarkProps = {
   style?: React.CSSProperties;
 };
 
-/** The cat and the name in plain text, in one colour. */
+/** The mark and the name in plain text, in one colour. */
 const KijiWordmark: React.FC<KijiWordmarkProps> = ({ height = 28, className, style }) => (
   <span
     role="img"
