@@ -8,24 +8,25 @@ import { KIJI_BRAND_ASSETS } from '@/context/kijiBranding';
 import '@/styles/h2.css';
 import './styles.css';
 
-/* The brand page: the Kiji cat mark, its three forms, its colours and its motion.
-   Pantry traces and builds the files: `docs/brand/kiji-mark` in kiji-kinetics/pantry. */
+/* The brand page: the Kiji mark, how it is drawn, its three forms and its colours.
+   Pantry builds the files: `docs/brand/kiji-mark` in kiji-kinetics/pantry. */
 
 type Colour = { name: MessageKey; use: MessageKey; value: string; onDark: boolean };
 
 /* the two flat colours of the mark */
 const COLOURS: readonly Colour[] = [
-  { name: 'brandingColourCat', use: 'brandingColourCatUse', value: '#301D17', onDark: true },
-  { name: 'brandingColourCream', use: 'brandingColourCreamUse', value: '#FBF0DC', onDark: false },
+  { name: 'brandingColourInk', use: 'brandingColourInkUse', value: '#000000', onDark: true },
+  { name: 'brandingColourPaper', use: 'brandingColourPaperUse', value: '#FFFFFF', onDark: false },
 ];
 
 /* the front page concept: its own entry in the build, in English only */
 const FRONT_PAGE_CONCEPT = '/branding/front-page/';
 
-const MOTION: readonly MessageKey[] = [
-  'brandingMotionSway',
-  'brandingMotionEars',
-  'brandingMotionStill',
+/* how the mark is drawn */
+const BUILD: readonly MessageKey[] = [
+  'brandingBuildStem',
+  'brandingBuildStrokes',
+  'brandingBuildTurn',
 ];
 
 export function BrandingPage(): React.JSX.Element {
@@ -46,24 +47,23 @@ export function BrandingPage(): React.JSX.Element {
 
           <section
             className="h2-section h2-section--compact h2-rule"
-            aria-labelledby="branding-motion-title"
+            aria-labelledby="branding-build-title"
           >
             <div className="h2-shell branding-split">
-              {/* the file carries its motion, and it stops with the less-motion setting */}
               <div className="branding-stage">
                 <img
-                  src={KIJI_BRAND_ASSETS.markAnimated}
+                  src={KIJI_BRAND_ASSETS.mark}
                   alt={t('brandingMarkAlt')}
                   width={360}
                   height={360}
                 />
               </div>
               <div>
-                <h2 id="branding-motion-title" className="h2-display branding-split__title">
-                  {t('brandingMotionTitle')}
+                <h2 id="branding-build-title" className="h2-display branding-split__title">
+                  {t('brandingBuildTitle')}
                 </h2>
                 <ul className="branding-list">
-                  {MOTION.map((key) => (
+                  {BUILD.map((key) => (
                     <li key={key}>{t(key)}</li>
                   ))}
                 </ul>
