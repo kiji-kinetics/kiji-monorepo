@@ -1,15 +1,13 @@
-/* Interim (Plan 100, N4): the mark is the cat without the pudding, and the
-   wordmark is the cat and the name in plain text, until the owner chooses a new
-   one. The files come from `docs/brand/kiji-mark` in kiji-kinetics/pantry. */
+/* Kiji Kinetics brand assets — K1 Foundry (Katakana キ) mark and wordmark from kiji-logo-pack. */
 export const KIJI_BRAND_ASSETS = {
-  /** The colour mark on a transparent ground. The cat is dark: use it on a light ground. */
+  /** The Kiji mark on a transparent ground (dark ink, for light surfaces). */
   mark: '/brand/kiji-mark.svg',
-  /** The colour mark with its motion inside the file: it moves as a plain image. */
+  /** Mark asset alias kept for pages referencing the brand showcase slot. */
   markAnimated: '/brand/kiji-mark-animated.svg',
-  /** The colour mark on its cream tile. */
+  /** The Kiji mark on its dark rounded tile. */
   icon: '/brand/kiji-icon.svg',
   /** The mark in one colour, for a mask: it takes the colour of the text. */
   markMono: '/brand/kiji-mark-mono.svg',
-  /** The width of the mono mark for a height of 1. */
-  markMonoRatio: 621 / 654,
+  /** The width of the mono mark for a height of 1 (42.4 / 43). */
+  markMonoRatio: 42.4 / 43,
 } as const;
