@@ -30,30 +30,30 @@ export const messages = {
   brand: { en: 'Brand', ja: 'ブランド' },
   brandingPageTitle: { en: 'Brand | Kiji Kinetics', ja: 'ブランド | Kiji Kinetics' },
   brandingDescription: {
-    en: 'The Kiji Kinetics mark is a cat. See the mark, the wordmark, the colours and the motion.',
-    ja: 'Kiji Kineticsのマークは、猫です。マーク、ワードマーク、カラー、モーションを紹介します。',
+    en: 'The Kiji Kinetics mark is the katakana キ (ki). See the mark, the icon, the wordmark and the colours.',
+    ja: 'Kiji Kineticsのマークは、カタカナの「キ」です。マーク、アイコン、ワードマーク、カラーを紹介します。',
   },
-  brandingTitle: { en: 'A cat.', ja: '猫。' },
+  brandingTitle: { en: 'キ, for Kiji.', ja: 'Kijiの、\u200bキ。' },
   brandingSub: {
-    en: 'The Kiji Kinetics mark is a cat. This page shows the mark, its colours and its motion.',
-    ja: 'Kiji Kineticsのマークは、猫です。このページでは、マーク、カラー、モーションを紹介します。',
+    en: 'The Kiji Kinetics mark is the katakana キ (ki), drawn as five bars and turned a little to the left. This page shows the mark, its forms and its colours.',
+    ja: 'Kiji Kineticsのマークは、カタカナの「キ」です。5本のバーで描き、少し左に傾けています。このページでは、マーク、その形、カラーを紹介します。',
   },
   brandingMarkAlt: {
-    en: 'The Kiji mark: a dark cat',
-    ja: 'Kijiのマーク：濃い色の猫',
+    en: 'The Kiji mark: the katakana キ, turned to the left',
+    ja: 'Kijiのマーク：左に傾いたカタカナの「キ」',
   },
-  brandingMotionTitle: { en: 'The mark moves.', ja: 'マークは\u200b動きます。' },
-  brandingMotionSway: {
-    en: 'The cat sways from side to side.',
-    ja: '猫が左右にゆっくり揺れます。',
+  brandingBuildTitle: { en: 'Five bars.', ja: '5本の\u200bバー。' },
+  brandingBuildStem: {
+    en: 'One stem holds the two strokes of キ.',
+    ja: '1本の縦棒が、「キ」の2本の横画を支えます。',
   },
-  brandingMotionEars: {
-    en: 'One ear flicks, then the other.',
-    ja: '片方の耳がぴくっと動き、続いてもう片方の耳が動きます。',
+  brandingBuildStrokes: {
+    en: 'Each stroke joins the stem on one side and stands apart from it on the other.',
+    ja: '横画は、縦棒の片側ではつながり、反対側では離れています。',
   },
-  brandingMotionStill: {
-    en: 'The less-motion setting of your device stops the motion.',
-    ja: '端末で「視差効果を減らす」を設定すると、動きは止まります。',
+  brandingBuildTurn: {
+    en: 'The mark turns 11 degrees to the left, and every corner is round.',
+    ja: 'マーク全体を左に11度傾け、角はすべて丸くしています。',
   },
   brandingFormsTitle: {
     en: 'Mark, icon and wordmark',
@@ -61,26 +61,26 @@ export const messages = {
   },
   brandingMark: { en: 'Mark', ja: 'マーク' },
   brandingMarkCopy: {
-    en: 'The cat is dark, so the mark belongs on a light ground.',
-    ja: '猫は濃い色なので、マークは明るい背景で使います。',
+    en: 'Black on a light ground, or white on a dark ground.',
+    ja: '明るい背景には黒、暗い背景には白で使います。',
   },
   brandingIcon: { en: 'Icon', ja: 'アイコン' },
   brandingIconCopy: {
-    en: 'The tile has its own cream ground, so the icon also works on a dark ground.',
-    ja: 'タイルがクリーム色の背景を持つので、暗い背景でも使えます。',
+    en: 'The white mark on a black tile. The tile has its own ground, so the icon works on any ground.',
+    ja: '黒いタイルに白いマークを置きます。タイルが背景を持つので、どの背景でも使えます。',
   },
   brandingWordmark: { en: 'Wordmark', ja: 'ワードマーク' },
   brandingWordmarkCopy: {
-    en: 'The cat and the lettering in one colour.',
-    ja: '猫と文字を1色で表します。',
+    en: 'The mark and the lettering in one colour.',
+    ja: 'マークと文字を1色で表します。',
   },
   brandingColoursTitle: { en: 'Two colours', ja: '2つの\u200bカラー' },
-  brandingColourCat: { en: 'Cat', ja: '猫' },
-  brandingColourCatUse: { en: 'The cat', ja: '猫' },
-  brandingColourCream: { en: 'Cream', ja: 'クリーム' },
-  brandingColourCreamUse: {
-    en: 'The eyes, the mouth and the icon tile',
-    ja: '目、口、アイコンのタイル',
+  brandingColourInk: { en: 'Ink', ja: '墨' },
+  brandingColourInkUse: { en: 'The mark and the icon tile', ja: 'マークとアイコンのタイル' },
+  brandingColourPaper: { en: 'Paper', ja: '紙' },
+  brandingColourPaperUse: {
+    en: 'The ground, and the mark on the icon',
+    ja: '背景と、アイコンのマーク',
   },
   brandingConceptTitle: { en: 'The cat at work', ja: '働く\u200b猫' },
   brandingConceptCopy: {
