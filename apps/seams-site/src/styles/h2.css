@@ -1179,7 +1179,7 @@ body:has(.h2-page) {
   }
 }
 
-/* ---------- Satyr Portal screenshots ---------- */
+/* ---------- Portal pictures (components/h2/PortalShot.tsx) ---------- */
 
 .h2-shot {
   display: block;
@@ -1194,18 +1194,6 @@ body:has(.h2-page) {
   border-radius: 12px;
   background: var(--h2-bg);
   box-shadow: 0 22px 40px -16px rgba(15, 23, 42, 0.32);
-}
-
-/* every tab shows its screen in one shape, so the band keeps its height
-   when the reader changes tabs */
-.h2-pillars__mock .h2-shot--card {
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: left top;
-}
-
-.h2-pillars__mock .h2-shot--bottom {
-  object-position: left bottom;
 }
 
 /* the scene band crops the screen at the divider and the band edge, as it
@@ -1231,12 +1219,6 @@ body:has(.h2-page) {
 .h2-hero__scene .h2-shot--card {
   width: min(480px, 100%);
   border: none;
-}
-
-/* the portrait draft keeps the scene cell near its usual height, wide
-   enough that the reply and its claim count stay legible */
-.h2-hero__scene .h2-shot--tall {
-  width: min(340px, 100%);
 }
 
 /* a cover holds its label at the top left and the screen below it, cut by

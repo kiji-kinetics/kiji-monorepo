@@ -176,13 +176,13 @@ const en = {
         label: 'Shop and menus',
         lead: 'Menus, products and the storefront.',
         rest: ' Agents draft menus and product descriptions with you, and publish a menu when you approve it.',
-        alt: 'The Checkout page in Pantry: how customers buy from the café’s storefront',
+        alt: 'The Menus page in Pantry: three agents edit the main menu for the shop screens',
       },
       orders: {
         label: 'Orders and payments',
         lead: 'Orders, payments, refunds and gift cards.',
         rest: ' Card payments go to your own Stripe or Square account. Ask in Slack for a brief on failed payments and late orders.',
-        alt: 'The Orders page in Pantry: two orders that a shop rule holds, each with one action, above the orders that are on track',
+        alt: 'The Payments page in Pantry: the card payments of the day on a timeline, with two declined payments that the buyer paid later',
       },
       inbox: {
         label: 'Inbox',
@@ -391,11 +391,11 @@ const en = {
     views: {
       portal: {
         label: 'Portal',
-        alt: 'The Agents page in Pantry: the café’s merchant agent has a suggested change for review',
+        alt: 'The Today page in Pantry with nine things to do, above the sales of the day',
       },
       activity: {
         label: 'Activity',
-        alt: 'The Activity timeline in Pantry: three Cases wait for a person, and a card shows the steps of a refund request',
+        alt: 'The Activity timeline in Pantry: two Cases wait for a person, one runs and five are settled',
       },
       inbox: {
         label: 'Inbox',
@@ -594,13 +594,13 @@ const ja: SiteCopy = {
         label: 'ショップとメニュー',
         lead: 'メニュー、商品、ストアフロント。',
         rest: 'エージェントがあなたと一緒にメニューと商品説明を下書きし、承認するとメニューを公開します。',
-        alt: 'Pantryのチェックアウトページ：お客様がカフェのストアフロントで購入する流れ',
+        alt: 'Pantryのメニューページ：3つのエージェントが店内スクリーン用のメインメニューを編集しています',
       },
       orders: {
         label: '注文と決済',
         lead: '注文、決済、返金、ギフトカード。',
         rest: 'カード決済はあなた自身のStripeまたはSquareのアカウントに入ります。決済の失敗や注文の遅れは、Slackで報告を依頼できます。',
-        alt: 'Pantryの注文ページ：ショップのルールで保留中の2件の注文と、順調な注文',
+        alt: 'Pantryの支払いページ：1日のカード決済のタイムライン。拒否された2件は、後でお客様が支払いました',
       },
       inbox: {
         label: '受信箱',
@@ -809,11 +809,11 @@ const ja: SiteCopy = {
     views: {
       portal: {
         label: 'ポータル',
-        alt: 'Pantryのエージェントページ：カフェのマーチャントエージェントが確認用の変更案を出しています',
+        alt: '9件のやることと、その日の売上を表示したPantryの「今日」ページ',
       },
       activity: {
         label: 'アクティビティ',
-        alt: 'Pantryのアクティビティ：3件のケースが人の対応を待ち、カードに返金依頼の工程を表示しています',
+        alt: 'Pantryのアクティビティ：2件のケースが人の対応を待ち、1件が実行中、5件が完了しています',
       },
       inbox: {
         label: '受信箱',

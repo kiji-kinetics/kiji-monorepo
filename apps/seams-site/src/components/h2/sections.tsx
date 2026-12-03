@@ -10,8 +10,8 @@ import { GrainField, type GrainFieldName } from '@seams-internal/grain-field';
 import { InkDrawing } from '@/components/h2/ink/InkScene';
 import { BrushSwatch, type SwatchColour, type SwatchLayers } from '@/components/h2/ink/BrushSwatch';
 import { tileSignScenes, type TileSign } from '@/components/h2/ink/tileSignScenes';
-import { PortalShot, type PortalShotName } from '@/components/h2/SceneHero';
-import { KitchenTile, ShopTile } from '@/components/h2/DuoTiles';
+import { PortalShot, type PortalShotName } from '@/components/h2/PortalShot';
+import { DuoTile } from '@/components/h2/DuoTiles';
 import { useSiteRouter } from '@/app/router/useSiteRouter';
 import '@/styles/h2.css';
 import { siteProducts } from '@/shared/siteProducts';
@@ -210,7 +210,7 @@ function getPillars(text: SiteCopy['pillars']['items']): Pillar[] {
           {text.shop.rest}
         </>
       ),
-      mock: <PortalShot shot="checkout" alt={text.shop.alt} className="h2-shot--card" />,
+      mock: <PortalShot shot="screen-menus" alt={text.shop.alt} className="h2-shot--card" />,
     },
     {
       id: 'orders',
@@ -222,7 +222,7 @@ function getPillars(text: SiteCopy['pillars']['items']): Pillar[] {
           {text.orders.rest}
         </>
       ),
-      mock: <PortalShot shot="orders" alt={text.orders.alt} className="h2-shot--card" />,
+      mock: <PortalShot shot="screen-payments" alt={text.orders.alt} className="h2-shot--card" />,
     },
     {
       id: 'inbox',
@@ -234,7 +234,7 @@ function getPillars(text: SiteCopy['pillars']['items']): Pillar[] {
           {text.inbox.rest}
         </>
       ),
-      mock: <PortalShot shot="inbox" alt={text.inbox.alt} className="h2-shot--card" />,
+      mock: <PortalShot shot="screen-inbox" alt={text.inbox.alt} className="h2-shot--card" />,
     },
     {
       id: 'production',
@@ -248,9 +248,9 @@ function getPillars(text: SiteCopy['pillars']['items']): Pillar[] {
       ),
       mock: (
         <PortalShot
-          shot="bakery-timeline"
+          shot="screen-kitchen-timeline"
           alt={text.production.alt}
-          className="h2-shot--card h2-shot--bottom"
+          className="h2-shot--card"
         />
       ),
     },
@@ -264,7 +264,7 @@ function getPillars(text: SiteCopy['pillars']['items']): Pillar[] {
           {text.vault.rest}
         </>
       ),
-      mock: <PortalShot shot="vault" alt={text.vault.alt} className="h2-shot--card" />,
+      mock: <PortalShot shot="screen-vault" alt={text.vault.alt} className="h2-shot--card" />,
     },
   ];
 }
@@ -681,7 +681,7 @@ export function H2Duo(): React.JSX.Element {
             </h3>
             <p className="h2-duo__panel-copy">{copy.duo.satyr}</p>
             <div className="h2-duo__visual">
-              <ShopTile />
+              <DuoTile shot="screen-menus" />
             </div>
             <span className="h2-duo__cta">
               {copy.common.exploreSatyr}
@@ -695,7 +695,7 @@ export function H2Duo(): React.JSX.Element {
             </h3>
             <p className="h2-duo__panel-copy">{copy.duo.kitchen}</p>
             <div className="h2-duo__visual">
-              <KitchenTile />
+              <DuoTile shot="screen-kitchen" />
             </div>
             <span className="h2-duo__cta">
               {copy.common.exploreKitchen}
