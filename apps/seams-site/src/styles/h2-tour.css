@@ -136,8 +136,7 @@
 }
 
 .h2-tour-main__shot.is-dim {
-  opacity: 0.5;
-  filter: saturate(0.4) blur(0.6px);
+  opacity: 0.55;
 }
 
 /* The gold mark stays bright while the screen under it dims. */

@@ -7,20 +7,22 @@ import '@/styles/h2-tour.css';
 
 /* Front-page product tour: three tabs (Pantry, Kitchen, Devices), each with two or three features. A
    feature shows a Portal screen, marks one region of it in gold, dims the screen and lays a
-   zoomed card of that region, or a related screen, over it. The tour moves on by itself and
-   stops while the pointer or the focus is on it. */
+   zoomed card of that region over it. The tour moves on by itself and stops while a
+   control in it has keyboard focus. */
 
-/* Full Portal screens captured with sample data from Demo Pâtisserie. */
+/* Full Portal screens of the public demo shop (pantry.kiji.sh/portal/demo-patisserie),
+   captured at 1280 x 800 CSS pixels and twice that in device pixels, so a zoomed card
+   stays sharp. A mark is in percent of the screen; a crop is in device pixels. */
+const SHOT_SIZE = [2560, 1600] as const;
 const SHOTS = {
-  'tour-inbox': [1024, 640],
-  'tour-activity': [1024, 640],
-  'tour-orders': [1024, 579],
-  'tour-orders-drawer': [1024, 579],
-  'tour-kitchen-timeline': [2400, 1500],
-  'tour-kitchen-details': [2400, 1500],
-  'tour-kitchen-plan': [2400, 1500],
-  'tour-devices': [2400, 1500],
-  'tour-devices-drawer': [2400, 1500],
+  'tour-today': SHOT_SIZE,
+  'tour-inbox': SHOT_SIZE,
+  'tour-orders': SHOT_SIZE,
+  'tour-kitchen-timeline': SHOT_SIZE,
+  'tour-kitchen-details': SHOT_SIZE,
+  'tour-kitchen-plan': SHOT_SIZE,
+  'tour-devices': SHOT_SIZE,
+  'tour-devices-drawer': SHOT_SIZE,
 } as const;
 type Shot = keyof typeof SHOTS;
 
@@ -63,38 +65,37 @@ const TAB_LAYOUTS: TabLayout[] = [
     sign: 'shop',
     features: [
       {
+        id: 'today',
+        main: 'tour-today',
+        mark: { x: 21.6, y: 23.1, w: 76.5, h: 50.4 },
+        overlap: {
+          kind: 'crop',
+          shot: 'tour-today',
+          crop: { x: 560, y: 376, w: 1944, h: 352 },
+          place: 'bottom',
+        },
+      },
+      {
         id: 'inbox',
         main: 'tour-inbox',
-        mark: { x: 47.5, y: 50.5, w: 50.5, h: 47.5 },
+        mark: { x: 48.5, y: 50.5, w: 49.8, h: 47.8 },
         overlap: {
           kind: 'crop',
           shot: 'tour-inbox',
-          crop: { x: 485, y: 322, w: 520, h: 306 },
+          crop: { x: 1248, y: 812, w: 1264, h: 756 },
           place: 'left',
           width: 44,
         },
       },
       {
-        id: 'activity',
-        main: 'tour-activity',
-        mark: { x: 21.8, y: 55.2, w: 76.2, h: 13.0 },
-        overlap: {
-          kind: 'crop',
-          shot: 'tour-activity',
-          crop: { x: 222, y: 350, w: 780, h: 90 },
-          place: 'bottom',
-        },
-      },
-      {
         id: 'orders',
         main: 'tour-orders',
-        mark: { x: 19.0, y: 43.0, w: 48.0, h: 34.5 },
+        mark: { x: 21.6, y: 28.6, w: 76.5, h: 51.2 },
         overlap: {
           kind: 'crop',
-          shot: 'tour-orders-drawer',
-          crop: { x: 696, y: 6, w: 322, h: 355 },
-          place: 'right',
-          width: 30,
+          shot: 'tour-orders',
+          crop: { x: 548, y: 456, w: 1312, h: 450 },
+          place: 'bottom',
         },
       },
     ],
@@ -106,36 +107,36 @@ const TAB_LAYOUTS: TabLayout[] = [
       {
         id: 'plan',
         main: 'tour-kitchen-timeline',
-        mark: { x: 0.6, y: 69.5, w: 60.8, h: 29.8 },
+        mark: { x: 0.3, y: 62.2, w: 99.4, h: 29.6 },
         overlap: {
           kind: 'crop',
           shot: 'tour-kitchen-timeline',
-          crop: { x: 20, y: 1120, w: 1450, h: 360 },
+          crop: { x: 0, y: 992, w: 1560, h: 480 },
           place: 'bottom',
         },
       },
       {
         id: 'batch',
         main: 'tour-kitchen-details',
-        mark: { x: 75.7, y: 7.2, w: 23, h: 63.3 },
+        mark: { x: 72.2, y: 6.8, w: 27.5, h: 84.8 },
         overlap: {
           kind: 'crop',
           shot: 'tour-kitchen-details',
-          crop: { x: 1826, y: 114, w: 536, h: 936 },
+          crop: { x: 1840, y: 120, w: 720, h: 1190 },
           place: 'left',
-          width: 22,
+          width: 24,
         },
       },
       {
         id: 'floor',
         main: 'tour-kitchen-plan',
-        mark: { x: 0.3, y: 19.5, w: 27.2, h: 64 },
+        mark: { x: 0.2, y: 11.4, w: 34.4, h: 73.8 },
         overlap: {
           kind: 'crop',
           shot: 'tour-kitchen-plan',
-          crop: { x: 0, y: 295, w: 660, h: 950 },
+          crop: { x: 0, y: 190, w: 880, h: 1170 },
           place: 'right',
-          width: 26,
+          width: 27,
         },
       },
     ],
@@ -147,24 +148,24 @@ const TAB_LAYOUTS: TabLayout[] = [
       {
         id: 'fleet',
         main: 'tour-devices',
-        mark: { x: 1.6, y: 39.5, w: 67.8, h: 28.8 },
+        mark: { x: 21.6, y: 55.6, w: 76.5, h: 23.4 },
         overlap: {
           kind: 'crop',
           shot: 'tour-devices',
-          crop: { x: 40, y: 595, w: 1625, h: 432 },
+          crop: { x: 560, y: 894, w: 1944, h: 366 },
           place: 'bottom',
         },
       },
       {
         id: 'device',
         main: 'tour-devices-drawer',
-        mark: { x: 71.6, y: 1, w: 28, h: 25.8 },
+        mark: { x: 64.4, y: 0.4, w: 35.4, h: 75.2 },
         overlap: {
           kind: 'crop',
           shot: 'tour-devices-drawer',
-          crop: { x: 1712, y: 0, w: 688, h: 400 },
+          crop: { x: 1640, y: 0, w: 920, h: 1206 },
           place: 'left',
-          width: 30,
+          width: 27,
         },
       },
     ],
@@ -351,7 +352,7 @@ export function ProductTour({
       /* Keyboard focus stops the tour, so that a reader can stay on a feature. The
          pointer does not: the section fills the screen, so the pointer is over it most
          of the time, and a click on a tab keeps the focus there. */
-      onFocus={(event) => setFocused(event.target.matches(":focus-visible"))}
+      onFocus={(event) => setFocused(event.target.matches(':focus-visible'))}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
       }}
