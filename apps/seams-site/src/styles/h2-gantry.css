@@ -348,7 +348,7 @@
   gap: 16px;
   padding: 20px;
   border-radius: var(--h2-radius-card);
-  background: var(--h2-taupe);
+  background: var(--h2-deck-lavender);
   border: 1px solid var(--h2-stone);
 }
 
@@ -370,7 +370,7 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 14px;
-  background: var(--h2-stone);
+  background: var(--h2-deck-lavender-deep);
   border: 1px solid var(--h2-stone);
 }
 
