@@ -1,4 +1,4 @@
-/* Front-page product tour (ProductTour.tsx): tabs, a stage with overlapping Portal screens, features. */
+/* Front-page product tour (ProductTour.tsx): tabs, a stage with one Portal screen, features. */
 
 .h2-tour {
   --h2-tour-gold: var(--h2-apricot-line);
@@ -98,114 +98,20 @@
   opacity: 0.8;
 }
 
-/* The main Portal screen. It sits away from the side where the card enters. */
-.h2-tour-main {
+/* The Portal screen of the open feature, whole and in the middle of the stage. */
+.h2-tour-shot {
   position: absolute;
   top: 50%;
-  translate: 0 -50%;
-  left: 6%;
-  width: 66%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: 1;
+  display: block;
+  width: 82%;
+  height: auto;
   border-radius: 14px;
   background: #fff;
   box-shadow: var(--h2-tour-shadow);
-  z-index: 1;
   animation: h2-tour-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-.h2-tour-stage--left .h2-tour-main {
-  left: auto;
-  right: 6%;
-}
-
-.h2-tour-stage--bottom .h2-tour-main {
-  left: 8%;
-  width: 62%;
-  top: 6%;
-  translate: none;
-}
-
-.h2-tour-main .h2-tour-crop {
-  border-radius: 14px;
-}
-
-.h2-tour-main__shot {
-  display: block;
-  transition:
-    opacity 0.6s ease,
-    filter 0.6s ease;
-}
-
-.h2-tour-main__shot.is-dim {
-  opacity: 0.55;
-}
-
-/* The gold mark stays bright while the screen under it dims. */
-.h2-tour-mark {
-  position: absolute;
-  border: 2px solid var(--h2-tour-gold);
-  border-radius: 10px;
-  box-shadow: 0 0 0 5px rgb(217 143 36 / 16%);
-  opacity: 0;
-  transform: scale(1.04);
-  transition:
-    opacity 0.35s ease,
-    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
-  pointer-events: none;
-}
-
-.h2-tour-mark.is-on {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* The card that overlaps the screen. */
-.h2-tour-overlap {
-  position: absolute;
-  z-index: 2;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow:
-    var(--h2-tour-shadow),
-    0 0 0 1px rgb(20 16 12 / 5%);
-  overflow: hidden;
-  opacity: 0;
-  transform: translateY(18px) scale(0.97);
-  transition:
-    opacity 0.45s ease,
-    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.h2-tour-overlap.is-on {
-  opacity: 1;
-  transform: none;
-}
-
-.h2-tour-overlap--right {
-  top: 16%;
-  right: 5%;
-  width: 36%;
-}
-
-.h2-tour-overlap--left {
-  top: 14%;
-  left: 5%;
-  width: 32%;
-}
-
-.h2-tour-overlap--bottom {
-  right: 5%;
-  bottom: 8%;
-  width: 58%;
-}
-
-.h2-tour-crop {
-  position: relative;
-  overflow: hidden;
-}
-
-.h2-tour-crop img {
-  position: absolute;
-  max-width: none;
 }
 
 /* ---- features under the stage ---- */
@@ -292,25 +198,11 @@
     gap: 10px;
   }
   .h2-tour-stage {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 16 / 11.4;
   }
-  .h2-tour-main,
-  .h2-tour-stage--left .h2-tour-main,
-  .h2-tour-stage--bottom .h2-tour-main {
-    top: 6%;
-    left: 5%;
-    right: auto;
-    width: 90%;
-    translate: none;
-  }
-  .h2-tour-overlap--right,
-  .h2-tour-overlap--left,
-  .h2-tour-overlap--bottom {
-    top: auto;
-    bottom: 6%;
-    right: 5%;
-    left: auto;
-    width: 78%;
+  .h2-tour-shot {
+    width: 92%;
+    border-radius: 8px;
   }
   .h2-tour-features {
     grid-auto-flow: row;
@@ -341,12 +233,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .h2-tour-main,
-  .h2-tour-main__shot,
-  .h2-tour-mark,
-  .h2-tour-overlap {
+  .h2-tour-shot {
     animation: none;
-    transition: none;
   }
 }
 
