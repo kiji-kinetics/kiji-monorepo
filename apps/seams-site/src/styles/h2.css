@@ -1,6 +1,4 @@
-/* Home2: cream-canvas editorial marketing page for the Kiji commerce stack.
-   The colours come from the pictures of the Kiji storyboard deck (owner,
-   3 December 2026): cream paper, plum ink, and one pastel for each section.
+/* Home2: white-canvas editorial marketing page for the Kiji commerce stack.
    Scoped under .h2-page and independent of the site theme: the palette is
    hardcoded so the page stays light in dark mode too. */
 
@@ -11,36 +9,27 @@
      column. */
   --h2-col-max: 1120px;
   /* canvas + surfaces */
-  --h2-bg: #fbf8ef;
-  /* the deck pastels: the ground of a section, and the deeper stage inside it */
-  --h2-deck-mint: #dff0e6;
-  --h2-deck-lavender: #dcddf0;
-  --h2-deck-lavender-deep: #cfd1e4;
-  --h2-deck-butter: #f8ecd2;
-  --h2-deck-butter-deep: #f1debf;
-  --h2-deck-sky: #e2eef7;
-  --h2-deck-sky-deep: #cfe0ee;
-  --h2-deck-cream: #fbf3e4;
+  --h2-bg: #ffffff;
   /* the gap between a card and the rules and column borders around it:
      banners and the band headings */
   --h2-inset: 0.5rem;
   /* section-level card/panel rounding (hero card, duo panels, pillars, flow) */
   --h2-radius-card: 22px;
-  --h2-taupe: #eef0e8;
-  --h2-stone: #dde3da;
+  --h2-taupe: #f5f3f1;
+  --h2-stone: #ebe8e4;
   /* the teal-peach-wisp field's colours, shown until its first frame */
   --h2-gradient-wisp: linear-gradient(160deg, #eebcc0 0%, #2f97c8 45%, #1f6699 100%);
   /* structural hairlines (column borders, rules): a half step lighter than
      component outlines so the grid recedes but stays visible */
-  --h2-line: #ecebe2;
+  --h2-line: #f2f0ed;
   /* text scale */
-  --h2-ink: #2b2a33;
-  --h2-graphite: #4b4a57;
-  --h2-smoke: #6f6e7c;
-  --h2-ash: #a3a2ae;
+  --h2-ink: #0a0a0a;
+  --h2-graphite: #44403b;
+  --h2-smoke: #777169;
+  --h2-ash: #a59f97;
   /* product-visual accent (Kiji deck green): never on plain UI chrome */
-  --h2-green: #3f8468;
-  --h2-green-soft: #ddeee4;
+  --h2-green: #157f5f;
+  --h2-green-soft: #e4f0eb;
   /* CTA accent: the split-key slab sage-teal (deep slab of .h2-splitkey);
      replaces the old blue accent */
   --h2-evergreen: #537f75;
@@ -217,8 +206,8 @@ body:has(.h2-page) {
   --navbar-text: var(--h2-ink);
   --navbar-border: var(--h2-stone);
   --navbar-border-hover: var(--h2-ash);
-  --navbar-primary: var(--h2-ink);
-  --navbar-primary-hover: #3d3c48;
+  --navbar-primary: #000000;
+  --navbar-primary-hover: #262626;
   --navbar-text-button: #ffffff;
   --navbar-access-muted: var(--h2-smoke);
   --navbar-background: var(--h2-bg);
@@ -1555,20 +1544,9 @@ body:has(.h2-page) {
   transition: background 150ms ease;
 }
 
-/* The two product panels take a deck pastel each: butter, then sky. */
-.h2-duo__panel:nth-of-type(1) {
-  --h2-duo-stage: var(--h2-deck-butter-deep);
-  background: var(--h2-deck-butter);
-}
-
-.h2-duo__panel:nth-of-type(2) {
-  --h2-duo-stage: var(--h2-deck-sky-deep);
-  background: var(--h2-deck-sky);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .h2-duo__panel:hover {
-    background: var(--h2-duo-stage, var(--h2-stone));
+    background: var(--h2-stone);
   }
 }
 

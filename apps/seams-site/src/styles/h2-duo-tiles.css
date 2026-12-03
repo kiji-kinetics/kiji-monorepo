@@ -16,7 +16,7 @@
   height: 360px;
   overflow: hidden;
   border-radius: 14px;
-  background: var(--h2-duo-stage, var(--h2-stone));
+  background: #ece9e4;
   transform-origin: 0 0;
 }
 
