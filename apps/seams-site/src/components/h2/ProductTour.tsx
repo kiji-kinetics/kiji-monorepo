@@ -6,47 +6,28 @@ import { fill, type SiteCopy } from '@/i18n/siteCopy';
 import '@/styles/h2-tour.css';
 
 /* Front-page product tour: three tabs (Pantry, Kitchen, Devices), each with two or three features. A
-   feature shows a Portal screen, marks one region of it in gold, dims the screen and lays a
-   zoomed card of that region over it. The tour moves on by itself and stops while a
-   control in it has keyboard focus. */
+   feature shows one whole Portal screen. The tour moves on by itself and stops while a control
+   in it has keyboard focus. */
 
 /* Full Portal screens of the public demo shop (pantry.kiji.sh/portal/demo-patisserie),
-   captured at 1280 x 800 CSS pixels and twice that in device pixels, so a zoomed card
-   stays sharp. A mark is in percent of the screen; a crop is in device pixels. */
-const SHOT_SIZE = [2560, 1600] as const;
-const SHOTS = {
-  'tour-today': SHOT_SIZE,
-  'tour-inbox': SHOT_SIZE,
-  'tour-orders': SHOT_SIZE,
-  'tour-kitchen-timeline': SHOT_SIZE,
-  'tour-kitchen-details': SHOT_SIZE,
-  'tour-kitchen-plan': SHOT_SIZE,
-  'tour-devices': SHOT_SIZE,
-  'tour-devices-drawer': SHOT_SIZE,
-} as const;
-type Shot = keyof typeof SHOTS;
-
-/** A region in percent of the main screen. */
-type Mark = { x: number; y: number; w: number; h: number };
-/** A region in pixels of a shot. */
-type Crop = { x: number; y: number; w: number; h: number };
-type Place = 'left' | 'right' | 'bottom';
-/** A zoomed card of a region of a shot, laid over the main screen. */
-type Overlap = { kind: 'crop'; shot: Shot; crop: Crop; place: Place; width?: number };
+   captured at 1280 x 800 CSS pixels and twice that in device pixels. */
+const SHOT_SIZE = { width: 2560, height: 1600 } as const;
+type Shot =
+  | 'tour-today'
+  | 'tour-inbox'
+  | 'tour-orders'
+  | 'tour-kitchen-timeline'
+  | 'tour-kitchen-details'
+  | 'tour-kitchen-plan'
+  | 'tour-devices'
+  | 'tour-devices-drawer';
 
 type TourCopy = SiteCopy['tour'];
 type FeatureId = keyof TourCopy['items'];
 type TabId = keyof TourCopy['tabs'];
 
-/* The shots and marks of one feature; its words come from the site copy. */
-type FeatureLayout = {
-  id: FeatureId;
-  main: Shot;
-  /** Part of the main shot to show; the whole shot when absent. */
-  mainCrop?: Crop;
-  mark: Mark;
-  overlap: Overlap;
-};
+/* The screen of one feature; its words come from the site copy. */
+type FeatureLayout = { id: FeatureId; shot: Shot };
 type Feature = FeatureLayout & TourCopy['items'][FeatureId];
 type TabLayout = { id: TabId; sign: TileSign; features: FeatureLayout[] };
 type Tab = Omit<TabLayout, 'features'> & { label: string; features: Feature[] };
@@ -64,120 +45,32 @@ const TAB_LAYOUTS: TabLayout[] = [
     id: 'satyr',
     sign: 'shop',
     features: [
-      {
-        id: 'today',
-        main: 'tour-today',
-        mark: { x: 21.6, y: 23.1, w: 76.5, h: 50.4 },
-        overlap: {
-          kind: 'crop',
-          shot: 'tour-today',
-          crop: { x: 560, y: 376, w: 1944, h: 352 },
-          place: 'bottom',
-        },
-      },
-      {
-        id: 'inbox',
-        main: 'tour-inbox',
-        mark: { x: 48.5, y: 50.5, w: 49.8, h: 47.8 },
-        overlap: {
-          kind: 'crop',
-          shot: 'tour-inbox',
-          crop: { x: 1248, y: 812, w: 1264, h: 756 },
-          place: 'left',
-          width: 44,
-        },
-      },
-      {
-        id: 'orders',
-        main: 'tour-orders',
-        mark: { x: 21.6, y: 28.6, w: 76.5, h: 51.2 },
-        overlap: {
-          kind: 'crop',
-          shot: 'tour-orders',
-          crop: { x: 548, y: 456, w: 1312, h: 450 },
-          place: 'bottom',
-        },
-      },
+      { id: 'today', shot: 'tour-today' },
+      { id: 'inbox', shot: 'tour-inbox' },
+      { id: 'orders', shot: 'tour-orders' },
     ],
   },
   {
     id: 'kitchen',
     sign: 'croissant',
     features: [
-      {
-        id: 'plan',
-        main: 'tour-kitchen-timeline',
-        mark: { x: 0.3, y: 62.2, w: 99.4, h: 29.6 },
-        overlap: {
-          kind: 'crop',
-          shot: 'tour-kitchen-timeline',
-          crop: { x: 0, y: 992, w: 1560, h: 480 },
-          place: 'bottom',
-        },
-      },
-      {
-        id: 'batch',
-        main: 'tour-kitchen-details',
-        mark: { x: 72.2, y: 6.8, w: 27.5, h: 84.8 },
-        overlap: {
-          kind: 'crop',
-          shot: 'tour-kitchen-details',
-          crop: { x: 1840, y: 120, w: 720, h: 1190 },
-          place: 'left',
-          width: 24,
-        },
-      },
-      {
-        id: 'floor',
-        main: 'tour-kitchen-plan',
-        mark: { x: 0.2, y: 11.4, w: 34.4, h: 73.8 },
-        overlap: {
-          kind: 'crop',
-          shot: 'tour-kitchen-plan',
-          crop: { x: 0, y: 190, w: 880, h: 1170 },
-          place: 'right',
-          width: 27,
-        },
-      },
+      { id: 'plan', shot: 'tour-kitchen-timeline' },
+      { id: 'batch', shot: 'tour-kitchen-details' },
+      { id: 'floor', shot: 'tour-kitchen-plan' },
     ],
   },
   {
     id: 'devices',
     sign: 'activity',
     features: [
-      {
-        id: 'fleet',
-        main: 'tour-devices',
-        mark: { x: 21.6, y: 55.6, w: 76.5, h: 23.4 },
-        overlap: {
-          kind: 'crop',
-          shot: 'tour-devices',
-          crop: { x: 560, y: 894, w: 1944, h: 366 },
-          place: 'bottom',
-        },
-      },
-      {
-        id: 'device',
-        main: 'tour-devices-drawer',
-        mark: { x: 64.4, y: 0.4, w: 35.4, h: 75.2 },
-        overlap: {
-          kind: 'crop',
-          shot: 'tour-devices-drawer',
-          crop: { x: 1640, y: 0, w: 920, h: 1206 },
-          place: 'left',
-          width: 27,
-        },
-      },
+      { id: 'fleet', shot: 'tour-devices' },
+      { id: 'device', shot: 'tour-devices-drawer' },
     ],
   },
 ];
 
 const ORDER = TAB_LAYOUTS.flatMap((tab, t) => tab.features.map((_, f) => ({ t, f })));
 const DWELL_MS = 6500;
-/* Within one feature: the gold mark appears, then the screen dims and the card enters. */
-const MARK_AT = 0.12;
-const OVERLAP_AT = 0.22;
-
 function shotSrc(shot: Shot): string {
   return `/satyr-portal/${shot}.webp`;
 }
@@ -206,17 +99,6 @@ function useTour(paused: boolean, reduced: boolean, hold: boolean, initialStep: 
     setProgress(reduced || hold ? 0.6 : 0);
   }, [step, reduced, hold]);
 
-  /* A paused view still shows its layers: keyboard focus must not stop the
-     tour before the gold mark and the card appear. */
-  React.useEffect(() => {
-    if (!paused || reduced || hold) return;
-    const layered = OVERLAP_AT * DWELL_MS;
-    if (elapsed.current < layered) {
-      elapsed.current = layered;
-      setProgress(OVERLAP_AT);
-    }
-  }, [paused, reduced, hold, step]);
-
   React.useEffect(() => {
     if (paused || reduced || hold) return;
     let frame = 0;
@@ -238,83 +120,18 @@ function useTour(paused: boolean, reduced: boolean, hold: boolean, initialStep: 
   return { step, setStep, progress };
 }
 
-function CropCard({
-  shot,
-  crop,
-  alt = '',
-  imageClass,
-  children,
-}: {
-  shot: Shot;
-  crop: Crop;
-  alt?: string;
-  imageClass?: string;
-  children?: React.ReactNode;
-}): React.JSX.Element {
-  const [width, height] = SHOTS[shot];
+function Stage({ feature }: { feature: Feature }): React.JSX.Element {
   return (
-    <div className="h2-tour-crop" style={{ aspectRatio: `${crop.w} / ${crop.h}` }}>
-      <img
-        className={imageClass}
-        src={shotSrc(shot)}
-        alt={alt}
-        style={{
-          width: `${(width / crop.w) * 100}%`,
-          height: `${(height / crop.h) * 100}%`,
-          left: `${(-crop.x / crop.w) * 100}%`,
-          top: `${(-crop.y / crop.h) * 100}%`,
-        }}
-      />
-      {children}
-    </div>
-  );
-}
-
-function Stage({ feature, progress }: { feature: Feature; progress: number }): React.JSX.Element {
-  const marked = progress >= MARK_AT;
-  const layered = progress >= OVERLAP_AT;
-  const place = feature.overlap.place;
-  return (
-    <div className={`h2-tour-stage h2-tour-stage--${place}`}>
+    <div className="h2-tour-stage">
       <div className="h2-tour-dots" aria-hidden />
-
-      <div className="h2-tour-main" key={`main-${feature.id}`}>
-        <CropCard
-          shot={feature.main}
-          crop={
-            feature.mainCrop ?? {
-              x: 0,
-              y: 0,
-              w: SHOTS[feature.main][0],
-              h: SHOTS[feature.main][1],
-            }
-          }
-          alt={feature.alt}
-          imageClass={`h2-tour-main__shot${layered ? ' is-dim' : ''}`}
-        >
-          <span
-            className={`h2-tour-mark${marked ? ' is-on' : ''}`}
-            style={{
-              left: `${feature.mark.x}%`,
-              top: `${feature.mark.y}%`,
-              width: `${feature.mark.w}%`,
-              height: `${feature.mark.h}%`,
-            }}
-            aria-hidden
-          />
-        </CropCard>
-      </div>
-
-      <div
-        className={`h2-tour-overlap h2-tour-overlap--${place}${layered ? ' is-on' : ''}`}
-        key={`overlap-${feature.id}`}
-        style={
-          feature.overlap.width !== undefined ? { width: `${feature.overlap.width}%` } : undefined
-        }
-        aria-hidden
-      >
-        <CropCard shot={feature.overlap.shot} crop={feature.overlap.crop} />
-      </div>
+      <img
+        key={feature.id}
+        className="h2-tour-shot"
+        src={shotSrc(feature.shot)}
+        alt={feature.alt}
+        width={SHOT_SIZE.width}
+        height={SHOT_SIZE.height}
+      />
     </div>
   );
 }
@@ -385,10 +202,10 @@ export function ProductTour({
           onClick={links[tab.id]!.onClick}
           aria-label={fill(copy.explore, { name: tab.label })}
         >
-          <Stage feature={feature} progress={progress} />
+          <Stage feature={feature} />
         </a>
       ) : (
-        <Stage feature={feature} progress={progress} />
+        <Stage feature={feature} />
       )}
 
       <div className="h2-tour-pager-line">

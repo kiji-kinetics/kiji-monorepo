@@ -5,7 +5,7 @@ import '@/app.css';
 import '@/styles/h2.css';
 
 /* Review harness for the front-page product tour: `?step=N&hold&still` stops it on one
-   feature with its card shown and no motion. */
+   feature with no motion. */
 const params = new URLSearchParams(window.location.search);
 
 createRoot(document.getElementById('root')!).render(
