@@ -205,7 +205,7 @@ function useTour(paused: boolean, reduced: boolean, hold: boolean, initialStep: 
     setProgress(reduced || hold ? 0.6 : 0);
   }, [step, reduced, hold]);
 
-  /* A paused view still shows its layers: the pointer or a click must not stop the
+  /* A paused view still shows its layers: keyboard focus must not stop the
      tour before the gold mark and the card appear. */
   React.useEffect(() => {
     if (!paused || reduced || hold) return;
@@ -334,9 +334,8 @@ export function ProductTour({
   still?: boolean;
 }): React.JSX.Element {
   const reduced = useReducedMotion();
-  const [hovered, setHovered] = React.useState(false);
   const [focused, setFocused] = React.useState(false);
-  const { step, setStep, progress } = useTour(hovered || focused, reduced, hold, initialStep);
+  const { step, setStep, progress } = useTour(focused, reduced, hold, initialStep);
   const copy = useSiteCopy().tour;
   const tabs = React.useMemo(() => localizeTabs(copy), [copy]);
   const { t, f } = ORDER[step];
@@ -349,9 +348,10 @@ export function ProductTour({
     <section
       className={still ? 'h2-tour h2-tour--still' : 'h2-tour'}
       aria-label={copy.label}
-      onPointerEnter={() => setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
+      /* Keyboard focus stops the tour, so that a reader can stay on a feature. The
+         pointer does not: the section fills the screen, so the pointer is over it most
+         of the time, and a click on a tab keeps the focus there. */
+      onFocus={(event) => setFocused(event.target.matches(":focus-visible"))}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
       }}
