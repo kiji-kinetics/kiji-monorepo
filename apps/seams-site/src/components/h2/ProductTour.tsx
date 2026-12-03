@@ -1,33 +1,21 @@
 import React from 'react';
+import { PortalShot, type PortalShotName } from '@/components/h2/PortalShot';
 import { InkTile } from '@/components/h2/sections';
 import type { TileSign } from '@/components/h2/ink/tileSignScenes';
 import { useSiteCopy } from '@/i18n/browser';
 import { fill, type SiteCopy } from '@/i18n/siteCopy';
 import '@/styles/h2-tour.css';
 
-/* Front-page product tour: three tabs (Pantry, Kitchen, Devices), each with two or three features. A
+/* Front-page product tour: four tabs (Pantry, Menus and costs, Kitchen, Devices), each with two or three features. A
    feature shows one whole Portal screen. The tour moves on by itself and stops while a control
    in it has keyboard focus. */
-
-/* Full Portal screens of the public demo shop (pantry.kiji.sh/portal/demo-patisserie),
-   captured at 1280 x 800 CSS pixels and twice that in device pixels. */
-const SHOT_SIZE = { width: 2560, height: 1600 } as const;
-type Shot =
-  | 'tour-today'
-  | 'tour-inbox'
-  | 'tour-orders'
-  | 'tour-kitchen-timeline'
-  | 'tour-kitchen-details'
-  | 'tour-kitchen-plan'
-  | 'tour-devices'
-  | 'tour-devices-drawer';
 
 type TourCopy = SiteCopy['tour'];
 type FeatureId = keyof TourCopy['items'];
 type TabId = keyof TourCopy['tabs'];
 
 /* The screen of one feature; its words come from the site copy. */
-type FeatureLayout = { id: FeatureId; shot: Shot };
+type FeatureLayout = { id: FeatureId; shot: PortalShotName };
 type Feature = FeatureLayout & TourCopy['items'][FeatureId];
 type TabLayout = { id: TabId; sign: TileSign; features: FeatureLayout[] };
 type Tab = Omit<TabLayout, 'features'> & { label: string; features: Feature[] };
@@ -45,35 +33,40 @@ const TAB_LAYOUTS: TabLayout[] = [
     id: 'satyr',
     sign: 'shop',
     features: [
-      { id: 'today', shot: 'tour-today' },
-      { id: 'inbox', shot: 'tour-inbox' },
-      { id: 'orders', shot: 'tour-orders' },
+      { id: 'today', shot: 'screen-today' },
+      { id: 'inbox', shot: 'screen-inbox' },
+      { id: 'orders', shot: 'screen-order-queue' },
+    ],
+  },
+  {
+    id: 'menus',
+    sign: 'list',
+    features: [
+      { id: 'menu', shot: 'screen-menu-agents' },
+      { id: 'costs', shot: 'screen-costs-agents' },
     ],
   },
   {
     id: 'kitchen',
     sign: 'croissant',
     features: [
-      { id: 'plan', shot: 'tour-kitchen-timeline' },
-      { id: 'batch', shot: 'tour-kitchen-details' },
-      { id: 'floor', shot: 'tour-kitchen-plan' },
+      { id: 'plan', shot: 'screen-kitchen-timeline' },
+      { id: 'batch', shot: 'screen-kitchen-details' },
+      { id: 'floor', shot: 'screen-kitchen-plan' },
     ],
   },
   {
     id: 'devices',
     sign: 'activity',
     features: [
-      { id: 'fleet', shot: 'tour-devices' },
-      { id: 'device', shot: 'tour-devices-drawer' },
+      { id: 'fleet', shot: 'screen-devices' },
+      { id: 'device', shot: 'screen-device-fault' },
     ],
   },
 ];
 
 const ORDER = TAB_LAYOUTS.flatMap((tab, t) => tab.features.map((_, f) => ({ t, f })));
 const DWELL_MS = 6500;
-function shotSrc(shot: Shot): string {
-  return `/satyr-portal/${shot}.webp`;
-}
 
 function useReducedMotion(): boolean {
   const [reduced, setReduced] = React.useState(
@@ -124,13 +117,12 @@ function Stage({ feature }: { feature: Feature }): React.JSX.Element {
   return (
     <div className="h2-tour-stage">
       <div className="h2-tour-dots" aria-hidden />
-      <img
+      <PortalShot
         key={feature.id}
-        className="h2-tour-shot"
-        src={shotSrc(feature.shot)}
+        shot={feature.shot}
         alt={feature.alt}
-        width={SHOT_SIZE.width}
-        height={SHOT_SIZE.height}
+        className="h2-tour-shot"
+        eager
       />
     </div>
   );

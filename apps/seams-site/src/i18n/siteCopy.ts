@@ -32,7 +32,12 @@ const en = {
     views: 'Product views',
     explore: 'Explore {name}',
     features: '{name} features',
-    tabs: { satyr: 'Kiji Pantry', kitchen: 'Kitchen', devices: 'Devices' },
+    tabs: {
+      satyr: 'Kiji Pantry',
+      menus: 'Menus and costs',
+      kitchen: 'Kitchen',
+      devices: 'Devices',
+    },
     items: {
       today: {
         title: 'What needs you today',
@@ -48,6 +53,16 @@ const en = {
         title: 'Orders as tickets',
         body: 'Counter and QR orders arrive as tickets. A late ticket stands out, and one tap marks it ready.',
         alt: 'The Order queue in Pantry with four tickets to make and two to hand over',
+      },
+      menu: {
+        title: 'Agents build the menu with you',
+        body: 'The Sous Chef, the menu agent and the purchasing agent work on one menu board. You see each change and publish it to your screens.',
+        alt: 'The menu builder in Pantry with three agents at work on the main menu',
+      },
+      costs: {
+        title: 'The margin of each product',
+        body: 'Price, cost, waste and fees give the margin of each product. Agents work in the same sheet, and you save the changes.',
+        alt: 'The Costs and margins sheet in Pantry with three agents at work in the cells',
       },
       plan: {
         title: 'Orders become a bake plan',
@@ -161,13 +176,13 @@ const en = {
         label: 'Shop and menus',
         lead: 'Menus, products and the storefront.',
         rest: ' Agents draft menus and product descriptions with you, and publish a menu when you approve it.',
-        alt: 'The Checkout page in Pantry: how customers buy from the café’s storefront',
+        alt: 'The Menus page in Pantry: three agents edit the main menu for the shop screens',
       },
       orders: {
         label: 'Orders and payments',
         lead: 'Orders, payments, refunds and gift cards.',
         rest: ' Card payments go to your own Stripe or Square account. Ask in Slack for a brief on failed payments and late orders.',
-        alt: 'The Orders page in Pantry: two orders that a shop rule holds, each with one action, above the orders that are on track',
+        alt: 'The Payments page in Pantry: the card payments of the day on a timeline, with two declined payments that the buyer paid later',
       },
       inbox: {
         label: 'Inbox',
@@ -376,11 +391,11 @@ const en = {
     views: {
       portal: {
         label: 'Portal',
-        alt: 'The Agents page in Pantry: the café’s merchant agent has a suggested change for review',
+        alt: 'The Today page in Pantry with nine things to do, above the sales of the day',
       },
       activity: {
         label: 'Activity',
-        alt: 'The Activity timeline in Pantry: three Cases wait for a person, and a card shows the steps of a refund request',
+        alt: 'The Activity timeline in Pantry: two Cases wait for a person, one runs and five are settled',
       },
       inbox: {
         label: 'Inbox',
@@ -435,7 +450,12 @@ const ja: SiteCopy = {
     views: '製品の画面',
     explore: '{name}を見る',
     features: '{name}の機能',
-    tabs: { satyr: 'Kiji Pantry', kitchen: 'Kitchen', devices: 'デバイス' },
+    tabs: {
+      satyr: 'Kiji Pantry',
+      menus: 'メニューと原価',
+      kitchen: 'Kitchen',
+      devices: 'デバイス',
+    },
     items: {
       today: {
         title: '今日、対応が必要なこと',
@@ -451,6 +471,16 @@ const ja: SiteCopy = {
         title: '注文はチケットで届きます',
         body: 'カウンターとQRの注文がチケットで届きます。遅れているチケットは目立ち、1回のタップで「できあがり」にできます。',
         alt: '作る注文4件と渡す注文2件を表示したPantryの注文キュー',
+      },
+      menu: {
+        title: 'エージェントと一緒にメニューを作成',
+        body: 'Sous Chef、メニューエージェント、仕入れエージェントが同じメニューボードで作業します。変更を確認してから、店内の画面に公開します。',
+        alt: '3つのエージェントがメインメニューを編集しているPantryのメニュービルダー',
+      },
+      costs: {
+        title: '商品ごとの利益率',
+        body: '価格、原価、ロス、手数料から商品ごとの利益率を計算します。エージェントも同じシートで作業し、変更はあなたが保存します。',
+        alt: '3つのエージェントがセルを編集しているPantryの原価と利益率のシート',
       },
       plan: {
         title: '注文から生産計画へ',
@@ -564,13 +594,13 @@ const ja: SiteCopy = {
         label: 'ショップとメニュー',
         lead: 'メニュー、商品、ストアフロント。',
         rest: 'エージェントがあなたと一緒にメニューと商品説明を下書きし、承認するとメニューを公開します。',
-        alt: 'Pantryのチェックアウトページ：お客様がカフェのストアフロントで購入する流れ',
+        alt: 'Pantryのメニューページ：3つのエージェントが店内スクリーン用のメインメニューを編集しています',
       },
       orders: {
         label: '注文と決済',
         lead: '注文、決済、返金、ギフトカード。',
         rest: 'カード決済はあなた自身のStripeまたはSquareのアカウントに入ります。決済の失敗や注文の遅れは、Slackで報告を依頼できます。',
-        alt: 'Pantryの注文ページ：ショップのルールで保留中の2件の注文と、順調な注文',
+        alt: 'Pantryの支払いページ：1日のカード決済のタイムライン。拒否された2件は、後でお客様が支払いました',
       },
       inbox: {
         label: '受信箱',
@@ -779,11 +809,11 @@ const ja: SiteCopy = {
     views: {
       portal: {
         label: 'ポータル',
-        alt: 'Pantryのエージェントページ：カフェのマーチャントエージェントが確認用の変更案を出しています',
+        alt: '9件のやることと、その日の売上を表示したPantryの「今日」ページ',
       },
       activity: {
         label: 'アクティビティ',
-        alt: 'Pantryのアクティビティ：3件のケースが人の対応を待ち、カードに返金依頼の工程を表示しています',
+        alt: 'Pantryのアクティビティ：2件のケースが人の対応を待ち、1件が実行中、5件が完了しています',
       },
       inbox: {
         label: '受信箱',

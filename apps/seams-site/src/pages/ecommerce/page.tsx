@@ -5,12 +5,8 @@ import { ovenArmScene, rackRunnerScene } from '@/components/h2/ink/bakeryRobotSc
 import { InkDrawing } from '@/components/h2/ink/InkScene';
 import { goatWalkScene } from '@/components/h2/ink/ledRobotScene';
 import { cobotScene, windScene } from '@/components/h2/ink/scenes';
-import {
-  H2SceneHero,
-  IntegrationsWindow,
-  PortalShot,
-  type HeroScene,
-} from '@/components/h2/SceneHero';
+import { PortalShot } from '@/components/h2/PortalShot';
+import { H2SceneHero, IntegrationsWindow, type HeroScene } from '@/components/h2/SceneHero';
 import {
   H2Bento,
   H2Cases,
@@ -38,32 +34,40 @@ function getHeroScenes(copy: SiteCopy): readonly HeroScene[] {
       id: 'portal',
       label: views.portal.label,
       icon: Store,
-      view: <PortalShot shot="agents" alt={views.portal.alt} className="h2-shot--card" eager />,
+      view: (
+        <PortalShot shot="screen-today" alt={views.portal.alt} className="h2-shot--card" eager />
+      ),
     },
     {
       id: 'activity',
       label: views.activity.label,
       icon: Activity,
-      view: <PortalShot shot="activity" alt={views.activity.alt} className="h2-shot--card" />,
+      view: (
+        <PortalShot
+          shot="screen-agents-activity"
+          alt={views.activity.alt}
+          className="h2-shot--card"
+        />
+      ),
     },
     {
       id: 'inbox',
       label: views.inbox.label,
       icon: Inbox,
-      view: (
-        <PortalShot
-          shot="inbox-draft"
-          alt={views.inbox.alt}
-          className="h2-shot--card h2-shot--tall"
-        />
-      ),
+      view: <PortalShot shot="screen-inbox" alt={views.inbox.alt} className="h2-shot--card" />,
     },
     { id: 'slack', label: views.slack.label, icon: Slack, view: <IntegrationsWindow /> },
     {
       id: 'kitchen',
       label: views.kitchen.label,
       icon: Croissant,
-      view: <PortalShot shot="bakery-details" alt={views.kitchen.alt} className="h2-shot--card" />,
+      view: (
+        <PortalShot
+          shot="screen-kitchen-details"
+          alt={views.kitchen.alt}
+          className="h2-shot--card"
+        />
+      ),
     },
   ];
 }

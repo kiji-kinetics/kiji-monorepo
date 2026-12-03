@@ -15,56 +15,6 @@ import '@/styles/h2.css';
 
 /* ---------- product scenes ---------- */
 
-/* Real Satyr Portal screens, captured from the Portal's preview pages with
-   the sample café's data (public/satyr-portal). Width and height are the
-   image's own, so the page does not move while an image loads. */
-const PORTAL_SHOTS = {
-  agents: [1024, 579],
-  activity: [1024, 640],
-  inbox: [1024, 640],
-  'inbox-draft': [1024, 640],
-  'bakery-details': [1600, 1128],
-  'kitchen-floor': [1600, 855],
-  'bakery-timeline': [1600, 1210],
-  checkout: [1024, 579],
-  orders: [1024, 579],
-  vault: [1024, 640],
-  brain: [1024, 579],
-  'cover-shop': [800, 600],
-  'cover-inbox': [800, 600],
-  'cover-orders': [800, 600],
-  'cover-workflow': [800, 600],
-  'cover-timeline': [800, 600],
-  'cover-floor': [800, 600],
-} as const satisfies Record<string, readonly [number, number]>;
-
-export type PortalShotName = keyof typeof PORTAL_SHOTS;
-
-export function PortalShot({
-  shot,
-  alt,
-  className,
-  eager = false,
-}: {
-  shot: PortalShotName;
-  alt: string;
-  className?: string;
-  eager?: boolean;
-}): React.JSX.Element {
-  const [width, height] = PORTAL_SHOTS[shot];
-  return (
-    <img
-      className={className ? `h2-shot ${className}` : 'h2-shot'}
-      src={`/satyr-portal/${shot}.webp`}
-      alt={alt}
-      width={width}
-      height={height}
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-    />
-  );
-}
-
 /* Satyr in the café's Slack: an approval card in the thread, then the
    on-demand brief. */
 export function IntegrationsWindow(): React.JSX.Element {

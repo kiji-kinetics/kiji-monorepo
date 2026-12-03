@@ -69,7 +69,7 @@ function HomeHeroCurrent(): React.JSX.Element {
       </header>
 
       <section className="h2-rule h2-tour-band" aria-label={copy.tour.label}>
-        <ProductTour links={{ satyr: satyrProps, kitchen: bakeryProps }} />
+        <ProductTour links={{ satyr: satyrProps, menus: satyrProps, kitchen: bakeryProps }} />
       </section>
     </>
   );
