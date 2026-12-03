@@ -32,7 +32,12 @@ const en = {
     views: 'Product views',
     explore: 'Explore {name}',
     features: '{name} features',
-    tabs: { satyr: 'Kiji Pantry', kitchen: 'Kitchen', devices: 'Devices' },
+    tabs: {
+      satyr: 'Kiji Pantry',
+      menus: 'Menus and costs',
+      kitchen: 'Kitchen',
+      devices: 'Devices',
+    },
     items: {
       today: {
         title: 'What needs you today',
@@ -48,6 +53,16 @@ const en = {
         title: 'Orders as tickets',
         body: 'Counter and QR orders arrive as tickets. A late ticket stands out, and one tap marks it ready.',
         alt: 'The Order queue in Pantry with four tickets to make and two to hand over',
+      },
+      menu: {
+        title: 'Agents build the menu with you',
+        body: 'The Sous Chef, the menu agent and the purchasing agent work on one menu board. You see each change and publish it to your screens.',
+        alt: 'The menu builder in Pantry with three agents at work on the main menu',
+      },
+      costs: {
+        title: 'The margin of each product',
+        body: 'Price, cost, waste and fees give the margin of each product. Agents work in the same sheet, and you save the changes.',
+        alt: 'The Costs and margins sheet in Pantry with three agents at work in the cells',
       },
       plan: {
         title: 'Orders become a bake plan',
@@ -435,7 +450,12 @@ const ja: SiteCopy = {
     views: '製品の画面',
     explore: '{name}を見る',
     features: '{name}の機能',
-    tabs: { satyr: 'Kiji Pantry', kitchen: 'Kitchen', devices: 'デバイス' },
+    tabs: {
+      satyr: 'Kiji Pantry',
+      menus: 'メニューと原価',
+      kitchen: 'Kitchen',
+      devices: 'デバイス',
+    },
     items: {
       today: {
         title: '今日、対応が必要なこと',
@@ -451,6 +471,16 @@ const ja: SiteCopy = {
         title: '注文はチケットで届きます',
         body: 'カウンターとQRの注文がチケットで届きます。遅れているチケットは目立ち、1回のタップで「できあがり」にできます。',
         alt: '作る注文4件と渡す注文2件を表示したPantryの注文キュー',
+      },
+      menu: {
+        title: 'エージェントと一緒にメニューを作成',
+        body: 'Sous Chef、メニューエージェント、仕入れエージェントが同じメニューボードで作業します。変更を確認してから、店内の画面に公開します。',
+        alt: '3つのエージェントがメインメニューを編集しているPantryのメニュービルダー',
+      },
+      costs: {
+        title: '商品ごとの利益率',
+        body: '価格、原価、ロス、手数料から商品ごとの利益率を計算します。エージェントも同じシートで作業し、変更はあなたが保存します。',
+        alt: '3つのエージェントがセルを編集しているPantryの原価と利益率のシート',
       },
       plan: {
         title: '注文から生産計画へ',

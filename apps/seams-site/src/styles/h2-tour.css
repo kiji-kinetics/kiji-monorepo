@@ -207,7 +207,7 @@
   .h2-tour-features {
     grid-auto-flow: row;
   }
-  /* Three tabs do not fit one phone row: two columns, and the rows wrap. */
+  /* Four tabs do not fit one phone row: two columns in two rows. */
   .h2-tour-tabs {
     grid-auto-flow: row;
     grid-template-columns: 1fr 1fr;

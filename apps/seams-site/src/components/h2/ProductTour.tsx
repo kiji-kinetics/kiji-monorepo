@@ -5,17 +5,22 @@ import { useSiteCopy } from '@/i18n/browser';
 import { fill, type SiteCopy } from '@/i18n/siteCopy';
 import '@/styles/h2-tour.css';
 
-/* Front-page product tour: three tabs (Pantry, Kitchen, Devices), each with two or three features. A
+/* Front-page product tour: four tabs (Pantry, Menus and costs, Kitchen, Devices), each with two or three features. A
    feature shows one whole Portal screen. The tour moves on by itself and stops while a control
    in it has keyboard focus. */
 
 /* Full Portal screens of the public demo shop (pantry.kiji.sh/portal/demo-patisserie),
-   captured at 1280 x 800 CSS pixels and twice that in device pixels. */
+   captured at 1280 x 800 CSS pixels and twice that in device pixels. The two screens with
+   agents at work (menu builder, costs and margins) come from the pitch deck: 1440 x 814 CSS
+   pixels and twice that in device pixels. */
 const SHOT_SIZE = { width: 2560, height: 1600 } as const;
+const AGENT_SHOT_SIZE = { width: 2880, height: 1628 } as const;
 type Shot =
   | 'tour-today'
   | 'tour-inbox'
   | 'tour-orders'
+  | 'tour-menu'
+  | 'tour-costs'
   | 'tour-kitchen-timeline'
   | 'tour-kitchen-details'
   | 'tour-kitchen-plan'
@@ -51,6 +56,14 @@ const TAB_LAYOUTS: TabLayout[] = [
     ],
   },
   {
+    id: 'menus',
+    sign: 'list',
+    features: [
+      { id: 'menu', shot: 'tour-menu' },
+      { id: 'costs', shot: 'tour-costs' },
+    ],
+  },
+  {
     id: 'kitchen',
     sign: 'croissant',
     features: [
@@ -71,6 +84,10 @@ const TAB_LAYOUTS: TabLayout[] = [
 
 const ORDER = TAB_LAYOUTS.flatMap((tab, t) => tab.features.map((_, f) => ({ t, f })));
 const DWELL_MS = 6500;
+function shotSize(shot: Shot): { width: number; height: number } {
+  return shot === 'tour-menu' || shot === 'tour-costs' ? AGENT_SHOT_SIZE : SHOT_SIZE;
+}
+
 function shotSrc(shot: Shot): string {
   return `/satyr-portal/${shot}.webp`;
 }
@@ -129,8 +146,7 @@ function Stage({ feature }: { feature: Feature }): React.JSX.Element {
         className="h2-tour-shot"
         src={shotSrc(feature.shot)}
         alt={feature.alt}
-        width={SHOT_SIZE.width}
-        height={SHOT_SIZE.height}
+        {...shotSize(feature.shot)}
       />
     </div>
   );
