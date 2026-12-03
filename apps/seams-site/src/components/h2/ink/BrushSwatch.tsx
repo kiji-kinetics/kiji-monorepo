@@ -1,13 +1,9 @@
 import React from 'react';
 
 export const SWATCH_COLOURS = {
-  blush: '#f5cfc2',
-  seaglass: '#cfddd9',
-  lavender: '#e4dee9',
-  clay: '#dcc3b8',
-  gold: '#e4c07c',
-  sky: '#c2d6de',
-  peach: '#f8d6c5',
+  /* the two accent colours of the site; --h2-apricot and --h2-lavender in h2.css */
+  apricot: '#fbe3d2',
+  lavender: '#e4e2ee',
 } as const satisfies Record<string, `#${string}`>;
 
 export type SwatchColour = keyof typeof SWATCH_COLOURS;

@@ -1,4 +1,4 @@
-/* Home2: white-canvas editorial marketing page for the Kiji commerce stack.
+/* Home2: cream-canvas editorial marketing page for the Kiji commerce stack.
    Scoped under .h2-page and independent of the site theme: the palette is
    hardcoded so the page stays light in dark mode too. */
 
@@ -9,19 +9,27 @@
      column. */
   --h2-col-max: 1120px;
   /* canvas + surfaces */
-  --h2-bg: #ffffff;
+  --h2-bg: #fffcf7;
   /* the gap between a card and the rules and column borders around it:
      banners and the band headings */
   --h2-inset: 0.5rem;
   /* section-level card/panel rounding (hero card, duo panels, pillars, flow) */
   --h2-radius-card: 22px;
-  --h2-taupe: #f5f3f1;
-  --h2-stone: #ebe8e4;
+  /* every ground and background part is a shade of beige (owner, 3 December
+     2026); apricot and lavender are accents only */
+  --h2-taupe: #faf6ec;
+  --h2-stone: #f3eddf;
+  --h2-apricot: #fbe3d2;
+  --h2-apricot-line: #e8a77c;
+  --h2-apricot-text: #b4582a;
+  --h2-apricot-dark: #8a3f1c;
+  --h2-lavender: #e4e2ee;
+  --h2-lavender-deep: #d8d5e6;
   /* the teal-peach-wisp field's colours, shown until its first frame */
   --h2-gradient-wisp: linear-gradient(160deg, #eebcc0 0%, #2f97c8 45%, #1f6699 100%);
   /* structural hairlines (column borders, rules): a half step lighter than
      component outlines so the grid recedes but stays visible */
-  --h2-line: #f2f0ed;
+  --h2-line: #f3efe6;
   /* text scale */
   --h2-ink: #0a0a0a;
   --h2-graphite: #44403b;
@@ -112,7 +120,7 @@ body:has(.h2-page) {
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--h2-ash);
+  color: var(--h2-apricot-text);
 }
 
 .h2-display {
@@ -2675,7 +2683,7 @@ body:has(.h2-page) {
 
 .h2-pillar.is-active {
   color: var(--h2-ink);
-  background: var(--h2-taupe);
+  background: var(--h2-lavender);
 }
 
 .h2-pillar .h2-fieldtile {

@@ -158,7 +158,7 @@ export function H2Ecosystem({
     <>
       <BannerSection
         id="h2-eco-title"
-        swatch="seaglass"
+        swatch="apricot"
         layers={{
           kind: 'single',
           foreground: { paint: { finish: 'wet', stroke: 1 }, angle: -1, offset: 0 },
@@ -283,7 +283,7 @@ export function H2Pillars({
     <>
       <BannerSection
         id="h2-pillars-title"
-        swatch="blush"
+        swatch="lavender"
         layers={{
           kind: 'single',
           foreground: { paint: { finish: 'dry', stroke: 2 }, angle: 1, offset: 0 },
@@ -397,7 +397,7 @@ export function H2Bento({ drawing }: { drawing?: React.ReactNode } = {}): React.
     <>
       <BannerSection
         id="h2-bento-title"
-        swatch="clay"
+        swatch="apricot"
         layers={{
           kind: 'double',
           background: { paint: { finish: 'wet', stroke: 1 }, angle: -2, offset: -28 },
@@ -566,7 +566,7 @@ export function H2Cases({ drawing }: { drawing?: React.ReactNode } = {}): React.
     <>
       <BannerSection
         id="h2-cases-title"
-        swatch="sky"
+        swatch="lavender"
         layers={{
           kind: 'single',
           foreground: { paint: { finish: 'dry', stroke: 3 }, angle: -1, offset: 0 },
@@ -602,7 +602,7 @@ export function H2Production({ drawing }: { drawing?: React.ReactNode } = {}): R
     <>
       <BannerSection
         id="h2-production-title"
-        swatch="gold"
+        swatch="apricot"
         layers={{
           kind: 'single',
           foreground: { paint: { finish: 'wet', stroke: 3 }, angle: 1, offset: 0 },
@@ -1081,7 +1081,7 @@ export function H2Cta({
   return (
     <BannerSection
       id="h2-cta-title"
-      swatch="peach"
+      swatch="apricot"
       layers={{
         kind: 'double',
         background: { paint: { finish: 'wet', stroke: 3 }, angle: 2, offset: -28 },

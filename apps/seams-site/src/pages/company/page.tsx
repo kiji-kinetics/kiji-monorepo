@@ -221,7 +221,7 @@ export function CompanyPage(): React.JSX.Element {
           <section className="h2-cta h2-cta--banner h2-rule" aria-labelledby="company-banner-title">
             <div className="h2-shell h2-cta__banner company-banner company-banner--ink">
               <BrushSwatch
-                colour="seaglass"
+                colour="apricot"
                 layers={{
                   kind: 'single',
                   foreground: { paint: { finish: 'wet', stroke: 1 }, angle: 1, offset: 0 },
