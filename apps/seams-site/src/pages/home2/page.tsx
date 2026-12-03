@@ -6,6 +6,7 @@ import { kidCatScene } from '@/components/h2/ink/catScenes';
 import { keyScene, stalkScene, whiskGoatScene, wireScene } from '@/components/h2/ink/scenes';
 import NavbarCompact from '@/components/Navbar/NavbarCompact';
 import { ProductTour } from '@/components/h2/ProductTour';
+import { startSiteAnchorScroll } from '@/app/router/siteRouting';
 import { useSiteRouter } from '@/app/router/useSiteRouter';
 import { useSiteCopy } from '@/i18n/browser';
 import {
@@ -75,6 +76,7 @@ function HomeHeroCurrent(): React.JSX.Element {
 }
 
 export function HomePage(): React.JSX.Element {
+  React.useEffect(startSiteAnchorScroll, []);
   return (
     <div className="h2-page">
       <NavbarCompact appearance="light" />

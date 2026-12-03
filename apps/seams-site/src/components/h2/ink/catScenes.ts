@@ -184,12 +184,22 @@ export const goatCatScene: InkScene = {
    rump up, chest down, front legs out, the tail in a hook. Its outline is a trace of
    the owner's drawing (catTraces.ts). Its face is cut out of the ink: two pale slits. */
 
-/* the ground under the cat */
-const STRETCH_GROUND: Pt = [316, 489];
-const TAIL_ROOT: Pt = [STRETCH_GROUND[0] - 29, STRETCH_GROUND[1] - 68];
+/* the ground under the cat, and its scale relative to the traced drawing */
+const STRETCH_GROUND: Pt = [308, 489];
+const STRETCH_SCALE = 0.54;
+const TAIL_ROOT: Pt = [
+  STRETCH_GROUND[0] - 29 * STRETCH_SCALE,
+  STRETCH_GROUND[1] - 68 * STRETCH_SCALE,
+];
 
 function onGround(list: readonly InkPoint[]): InkPoint[] {
-  return list.map(([px, py, w]): InkPoint => [STRETCH_GROUND[0] + px, STRETCH_GROUND[1] + py, w]);
+  return list.map(
+    ([px, py, w]): InkPoint => [
+      STRETCH_GROUND[0] + px * STRETCH_SCALE,
+      STRETCH_GROUND[1] + py * STRETCH_SCALE,
+      w * STRETCH_SCALE,
+    ],
+  );
 }
 
 /* a traced outline as flat strokes: each one keeps the width of the outline at every

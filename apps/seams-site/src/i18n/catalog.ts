@@ -219,17 +219,17 @@ export const messages = {
     en: 'The shop, the inbox, approvals and the bake plan',
     ja: 'ショップ、受信箱、承認、生産計画',
   },
-  bakeryNav: {
-    en: 'Production runs for bakeries, inside Pantry',
-    ja: 'Pantryの中で動くベーカリーの生産計画',
+  gantryNav: {
+    en: 'Overhead cobots, verified in simulation first',
+    ja: '天井レールの協働ロボット。まずシミュレーションで検証',
+  },
+  checkoutNav: {
+    en: 'Online checkout, QR orders and the counter register',
+    ja: 'オンライン決済、QR注文、店頭レジ',
   },
   bakeryDocs: {
     en: 'Production runs for bakeries. Docs are coming soon.',
     ja: 'ベーカリーの生産計画。ドキュメントは準備中です。',
-  },
-  walletNav: {
-    en: 'A standalone stablecoin wallet with passkeys and policy',
-    ja: 'パスキーとポリシーを備えたスタンドアロンのステーブルコインウォレット',
   },
   getStartedCopy: {
     en: 'Install the SDK, create a wallet, and sign with policy',

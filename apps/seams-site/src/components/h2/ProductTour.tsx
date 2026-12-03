@@ -10,12 +10,12 @@ import '@/styles/h2-tour.css';
    zoomed card of that region, or a related screen, over it. The tour moves on by itself and
    stops while the pointer or the focus is on it. */
 
-/* Full Portal screens at 1600 × 1000, captured at 1.5× from the local previews with sample data. */
+/* Full Portal screens captured with sample data from Demo Pâtisserie. */
 const SHOTS = {
-  'tour-inbox': [2400, 1500],
-  'tour-activity': [2400, 1500],
-  'tour-orders': [2400, 1500],
-  'tour-orders-drawer': [2400, 1500],
+  'tour-inbox': [1024, 640],
+  'tour-activity': [1024, 640],
+  'tour-orders': [1024, 579],
+  'tour-orders-drawer': [1024, 579],
   'tour-kitchen-timeline': [2400, 1500],
   'tour-kitchen-details': [2400, 1500],
   'tour-kitchen-plan': [2400, 1500],
@@ -65,11 +65,11 @@ const TAB_LAYOUTS: TabLayout[] = [
       {
         id: 'inbox',
         main: 'tour-inbox',
-        mark: { x: 39.5, y: 62.5, w: 58.5, h: 36 },
+        mark: { x: 47.5, y: 50.5, w: 50.5, h: 47.5 },
         overlap: {
           kind: 'crop',
           shot: 'tour-inbox',
-          crop: { x: 950, y: 935, w: 1410, h: 550 },
+          crop: { x: 485, y: 322, w: 520, h: 306 },
           place: 'left',
           width: 44,
         },
@@ -77,22 +77,22 @@ const TAB_LAYOUTS: TabLayout[] = [
       {
         id: 'activity',
         main: 'tour-activity',
-        mark: { x: 17.5, y: 41, w: 80.5, h: 13.5 },
+        mark: { x: 21.8, y: 55.2, w: 76.2, h: 13.0 },
         overlap: {
           kind: 'crop',
           shot: 'tour-activity',
-          crop: { x: 1280, y: 605, w: 1000, h: 210 },
+          crop: { x: 222, y: 350, w: 780, h: 90 },
           place: 'bottom',
         },
       },
       {
         id: 'orders',
         main: 'tour-orders',
-        mark: { x: 17.2, y: 36, w: 55, h: 10.2 },
+        mark: { x: 19.0, y: 43.0, w: 48.0, h: 34.5 },
         overlap: {
           kind: 'crop',
           shot: 'tour-orders-drawer',
-          crop: { x: 1745, y: 0, w: 655, h: 850 },
+          crop: { x: 696, y: 6, w: 322, h: 355 },
           place: 'right',
           width: 30,
         },
@@ -205,7 +205,7 @@ function useTour(paused: boolean, reduced: boolean, hold: boolean, initialStep: 
     setProgress(reduced || hold ? 0.6 : 0);
   }, [step, reduced, hold]);
 
-  /* A paused view still shows its layers: the pointer or a click must not stop the
+  /* A paused view still shows its layers: keyboard focus must not stop the
      tour before the gold mark and the card appear. */
   React.useEffect(() => {
     if (!paused || reduced || hold) return;
@@ -334,9 +334,8 @@ export function ProductTour({
   still?: boolean;
 }): React.JSX.Element {
   const reduced = useReducedMotion();
-  const [hovered, setHovered] = React.useState(false);
   const [focused, setFocused] = React.useState(false);
-  const { step, setStep, progress } = useTour(hovered || focused, reduced, hold, initialStep);
+  const { step, setStep, progress } = useTour(focused, reduced, hold, initialStep);
   const copy = useSiteCopy().tour;
   const tabs = React.useMemo(() => localizeTabs(copy), [copy]);
   const { t, f } = ORDER[step];
@@ -349,9 +348,10 @@ export function ProductTour({
     <section
       className={still ? 'h2-tour h2-tour--still' : 'h2-tour'}
       aria-label={copy.label}
-      onPointerEnter={() => setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
+      /* Keyboard focus stops the tour, so that a reader can stay on a feature. The
+         pointer does not: the section fills the screen, so the pointer is over it most
+         of the time, and a click on a tab keeps the focus there. */
+      onFocus={(event) => setFocused(event.target.matches(":focus-visible"))}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
       }}

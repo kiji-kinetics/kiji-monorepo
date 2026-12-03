@@ -14,6 +14,7 @@ import { PortalShot, type PortalShotName } from '@/components/h2/SceneHero';
 import { KitchenTile, ShopTile } from '@/components/h2/DuoTiles';
 import { useSiteRouter } from '@/app/router/useSiteRouter';
 import '@/styles/h2.css';
+import { siteProducts } from '@/shared/siteProducts';
 import { CONTACT_LINK_TARGET } from '@/components/contact/contactLink';
 
 /* Shared section library for the h2 marketing pages (/, /ecommerce, /company, /branding).
@@ -1008,11 +1009,7 @@ function getFooterGroups(t: Translate): { heading: string; links: H2FooterLink[]
   return [
     {
       heading: t('products'),
-      links: [
-        { label: 'Kiji Pantry', to: '/ecommerce' },
-        { label: 'Kitchen', to: '/ecommerce#kitchen' },
-        { label: 'Seams Wallet', to: '/wallet' },
-      ],
+      links: siteProducts.map(({ title, to }) => ({ label: title, to })),
     },
     {
       heading: 'Kiji Pantry',

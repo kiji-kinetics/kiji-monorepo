@@ -56,49 +56,48 @@ function DuoTile({ cards }: { cards: readonly TileCard[] }): React.JSX.Element {
   );
 }
 
-/* the agent's menu waits for approval, and its permission prompt asks first */
+/* the live menu board edited by agents, and the costs & margins workbook */
 export function ShopTile(): React.JSX.Element {
   return (
     <DuoTile
       cards={[
         {
           src: '/satyr-portal/duo-menu.webp',
-          size: [1216, 652],
-          left: 30,
-          top: 122,
-          width: 296,
+          size: [576, 336],
+          left: 24,
+          top: 26,
+          width: 332,
         },
         {
           src: '/satyr-portal/duo-permission.webp',
-          size: [800, 1239],
-          left: 256,
-          top: 34,
-          width: 186,
+          size: [802, 344],
+          left: 98,
+          top: 178,
+          width: 348,
         },
       ]}
     />
   );
 }
 
-/* a late batch in the bakery, and a stock delivery that waits for approval */
+/* counter bake levels and ingredient stock to watch from the live shop */
 export function KitchenTile(): React.JSX.Element {
   return (
     <DuoTile
       cards={[
         {
           src: '/satyr-portal/duo-details.webp',
-          size: [720, 690],
-          left: 228,
-          top: 32,
-          width: 212,
-          fade: true,
+          size: [678, 184],
+          left: 24,
+          top: 38,
+          width: 422,
         },
         {
           src: '/satyr-portal/duo-stock.webp',
-          size: [1216, 672],
-          left: 30,
-          top: 164,
-          width: 300,
+          size: [328, 158],
+          left: 112,
+          top: 168,
+          width: 330,
         },
       ]}
     />
