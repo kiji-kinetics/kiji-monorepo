@@ -186,7 +186,7 @@ export const goatCatScene: InkScene = {
 
 /* the ground under the cat, and its scale relative to the traced drawing */
 const STRETCH_GROUND: Pt = [308, 489];
-const STRETCH_SCALE = 0.72;
+const STRETCH_SCALE = 0.54;
 const TAIL_ROOT: Pt = [
   STRETCH_GROUND[0] - 29 * STRETCH_SCALE,
   STRETCH_GROUND[1] - 68 * STRETCH_SCALE,
