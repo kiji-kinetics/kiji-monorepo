@@ -303,9 +303,9 @@ const en = {
     sub: 'Kitchen is the production workspace inside Pantry. It turns orders and preorders into production runs, and it shows one run in three views.',
     items: {
       workflow: {
-        title: 'Workflow canvas',
-        coverLabel: 'Workflow',
-        copy: 'Draw each recipe as steps: mix, rest, fill, bake, cool and pack. Each step names its equipment and its time.',
+        title: 'Recipe steps',
+        coverLabel: 'Recipes',
+        copy: 'See each recipe as steps: mix, rest, fill, bake, cool and pack. Each step names its equipment and its time.',
       },
       timeline: {
         title: 'Resource timeline',
@@ -721,9 +721,9 @@ const ja: SiteCopy = {
     sub: 'Kitchenは、Pantryの中の生産ワークスペースです。注文と予約から生産ランをつくり、ひとつのランを3つのビューで表示します。',
     items: {
       workflow: {
-        title: 'ワークフローキャンバス',
-        coverLabel: 'ワークフロー',
-        copy: '各レシピを工程として描きます：混ぜる、寝かせる、詰める、焼く、冷ます、包む。各工程に設備と時間を設定します。',
+        title: 'レシピの工程',
+        coverLabel: 'レシピ',
+        copy: '各レシピを工程として表示します：混ぜる、寝かせる、詰める、焼く、冷ます、包む。各工程に設備と時間を設定します。',
       },
       timeline: {
         title: 'リソースタイムライン',
