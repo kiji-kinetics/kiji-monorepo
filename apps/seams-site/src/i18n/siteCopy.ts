@@ -34,20 +34,20 @@ const en = {
     features: '{name} features',
     tabs: { satyr: 'Kiji Pantry', kitchen: 'Kitchen', devices: 'Devices' },
     items: {
+      today: {
+        title: 'What needs you today',
+        body: 'One list of the approvals, bakes, orders and problems that wait for a person, above the sales of the day.',
+        alt: 'The Today page in Pantry with nine things to do',
+      },
       inbox: {
         title: 'Replies wait for you',
-        body: 'An agent drafts each customer reply and shows its sources. Nothing is sent until you approve it.',
+        body: 'An agent drafts each customer reply and marks each claim to check. Nothing is sent until you approve it.',
         alt: 'The Inbox in Pantry with a reply that an agent drafted for a customer',
       },
-      activity: {
-        title: 'Every Case of the day',
-        body: 'See what each agent works on, and which Cases wait for a person.',
-        alt: 'The Activity timeline in Pantry with three Cases that wait for a person',
-      },
       orders: {
-        title: 'Orders that need you',
-        body: 'Agents check each order against your rules. When one fails, you see why, with an email ready to approve.',
-        alt: 'The Orders page in Pantry with two orders that need a person',
+        title: 'Orders as tickets',
+        body: 'Counter and QR orders arrive as tickets. A late ticket stands out, and one tap marks it ready.',
+        alt: 'The Order queue in Pantry with four tickets to make and two to hand over',
       },
       plan: {
         title: 'Orders become a bake plan',
@@ -67,12 +67,12 @@ const en = {
       fleet: {
         title: 'Every device in one list',
         body: 'See which machines are ready, busy or need a person, station by station.',
-        alt: 'The Devices page in Pantry with a fault, a restricted relay and an offline gateway',
+        alt: 'The Devices page in Pantry with a fault and a paused relay',
       },
       device: {
         title: 'A fault stops new work',
         body: 'A device that reports a fault gets no new task. Pause, restrict or check it from one panel.',
-        alt: 'The panel of one servo that reports fault E07',
+        alt: 'The panel of an oven that reports a door sensor fault',
       },
     },
   },
@@ -437,20 +437,20 @@ const ja: SiteCopy = {
     features: '{name}の機能',
     tabs: { satyr: 'Kiji Pantry', kitchen: 'Kitchen', devices: 'デバイス' },
     items: {
+      today: {
+        title: '今日、対応が必要なこと',
+        body: '人の対応を待つ承認、製造、注文、問題を一つのリストにまとめ、その下に今日の売上を表示します。',
+        alt: '9件のやることを表示したPantryの「今日」ページ',
+      },
       inbox: {
         title: '返信はあなたの承認待ち',
-        body: 'エージェントがお客様への返信を下書きし、根拠を示します。あなたが承認するまで送信しません。',
+        body: 'エージェントがお客様への返信を下書きし、確認が必要な箇所に印を付けます。あなたが承認するまで送信しません。',
         alt: 'エージェントがお客様への返信を下書きしたPantryの受信箱',
       },
-      activity: {
-        title: '一日のすべてのケース',
-        body: '各エージェントの作業と、人の対応を待つケースがわかります。',
-        alt: '人の対応を待つ3件のケースを表示したPantryのアクティビティ',
-      },
       orders: {
-        title: '対応が必要な注文',
-        body: 'エージェントが各注文をあなたのルールで確認します。問題があれば理由と、承認するだけのメールを表示します。',
-        alt: '人の対応が必要な2件の注文を表示したPantryの注文ページ',
+        title: '注文はチケットで届きます',
+        body: 'カウンターとQRの注文がチケットで届きます。遅れているチケットは目立ち、1回のタップで「できあがり」にできます。',
+        alt: '作る注文4件と渡す注文2件を表示したPantryの注文キュー',
       },
       plan: {
         title: '注文から生産計画へ',
@@ -470,12 +470,12 @@ const ja: SiteCopy = {
       fleet: {
         title: 'すべての機器を一つのリストに',
         body: 'ステーションごとに、準備ができた機器、作業中の機器、人の対応が必要な機器がわかります。',
-        alt: 'Pantryのデバイス画面。故障、制限中のリレー、オフラインのゲートウェイを表示',
+        alt: 'Pantryのデバイス画面。故障と一時停止中のリレーを表示',
       },
       device: {
         title: '故障した機器には新しい作業を送りません',
         body: '故障を報告した機器には新しいタスクを送りません。一つのパネルから一時停止、制限、確認ができます。',
-        alt: '故障E07を報告したサーボのパネル',
+        alt: 'ドアセンサーの故障を報告したオーブンのパネル',
       },
     },
   },
