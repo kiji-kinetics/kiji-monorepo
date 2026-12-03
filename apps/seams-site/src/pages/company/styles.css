@@ -62,7 +62,7 @@
 }
 
 .h2-cta__banner.company-banner--ink {
-  background: #faf8f3;
+  background: var(--h2-taupe, #faf6ec);
 }
 
 .company-banner--ink > :not(.h2-ink, .h2-swatch) {

@@ -82,7 +82,7 @@
 
 html[data-seams-theme='light'],
 .seams-theme-provider[data-seams-theme='light'] {
-  --site-canvas: #ffffff;
+  --site-canvas: #fffcf7;
 }
 
 html {

@@ -1,9 +1,9 @@
 /* Front-page product tour (ProductTour.tsx): tabs, a stage with overlapping Portal screens, features. */
 
 .h2-tour {
-  --h2-tour-gold: #d98f24;
-  --h2-tour-ground: #f4f2ef;
-  --h2-tour-dot: #cfc9c1;
+  --h2-tour-gold: var(--h2-apricot-line);
+  --h2-tour-ground: var(--h2-taupe);
+  --h2-tour-dot: #ddd5c3;
   --h2-tour-shadow: 0 1px 2px rgb(20 16 12 / 6%), 0 18px 48px -12px rgb(20 16 12 / 22%);
   position: relative;
   font-family: var(--h2-font);
