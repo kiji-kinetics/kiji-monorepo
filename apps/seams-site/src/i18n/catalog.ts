@@ -28,6 +28,8 @@ export const messages = {
     ja: 'Kijiは、モダンなベーカリーとカフェのためのOS「Kiji Pantry」をつくっています。Sous Chefエージェントがオンラインショップ、受信箱、生産計画を運営し、重要な変更はオーナーが承認します。すべての操作に記録が残ります。',
   },
   brand: { en: 'Brand', ja: 'ブランド' },
+  privacyPolicy: { en: 'Privacy policy', ja: 'プライバシーポリシー' },
+  termsOfService: { en: 'Terms of service', ja: '利用規約' },
   brandingPageTitle: { en: 'Brand | Kiji Kinetics', ja: 'ブランド | Kiji Kinetics' },
   brandingDescription: {
     en: 'The Kiji Kinetics mark is the katakana キ (ki). See the mark, the icon, the wordmark and the colours.',

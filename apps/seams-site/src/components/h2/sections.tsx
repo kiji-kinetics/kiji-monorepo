@@ -1005,6 +1005,11 @@ type H2FooterLink = {
   external?: boolean;
 };
 
+/* The legal pages of Kiji Pantry. The Google consent screen names the same two
+   addresses, and Google requires the home page to link the privacy policy. */
+const PANTRY_PRIVACY_URL = 'https://pantry.kiji.sh/docs/privacy';
+const PANTRY_TERMS_URL = 'https://pantry.kiji.sh/docs/terms';
+
 function getFooterGroups(t: Translate): { heading: string; links: H2FooterLink[] }[] {
   return [
     {
@@ -1051,6 +1056,8 @@ function getFooterGroups(t: Translate): { heading: string; links: H2FooterLink[]
         { label: t('blog'), to: '/company/#blog' },
         { label: t('brand'), to: '/branding/' },
         { label: t('contact'), to: CONTACT_LINK_TARGET },
+        { label: t('privacyPolicy'), to: PANTRY_PRIVACY_URL, external: true },
+        { label: t('termsOfService'), to: PANTRY_TERMS_URL, external: true },
       ],
     },
   ];
