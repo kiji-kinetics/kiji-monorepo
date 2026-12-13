@@ -1,6 +1,7 @@
 import React from 'react';
 import { useSiteCopy } from '@/i18n/browser';
 import { fill } from '@/i18n/siteCopy';
+import { useMediaQuery } from '@/shared/hooks/useMediaQuery';
 import { ECOSYSTEM_LOGO_MARKS } from './ecosystemLogoTiles';
 import { InkDrawing, motionProps } from './ink/InkScene';
 import type { InkMotion } from './ink/scenes';
@@ -19,18 +20,6 @@ import {
 const NARROW = '(max-width: 720px)';
 const LOGO_INK = '#0c0b0a';
 const GRAIN_GOLD = '#d98f24';
-
-function useNarrow(): boolean {
-  return React.useSyncExternalStore(
-    (change) => {
-      const query = window.matchMedia(NARROW);
-      query.addEventListener('change', change);
-      return () => query.removeEventListener('change', change);
-    },
-    () => window.matchMedia(NARROW).matches,
-    () => false,
-  );
-}
 
 function Swayed({
   motions,
@@ -106,7 +95,7 @@ function GoldMote({ mote }: { mote: Mote }): React.JSX.Element {
 
 export function EcosystemField(): React.JSX.Element {
   const copy = useSiteCopy();
-  const narrow = useNarrow();
+  const narrow = useMediaQuery(NARROW);
   const { scene, stalks, grains, motes }: WheatFieldLayout = narrow ? narrowField : wideField;
   const rootRef = React.useRef<HTMLDivElement>(null);
   const [resting, setResting] = React.useState(true);
