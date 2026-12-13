@@ -10,14 +10,11 @@ import {
   type SiteNavbarConfig,
 } from '@seams-internal/site-navbar';
 
-/* The Products menu shows the shared product list. The Documentation menu still
-   points at the docs site, which holds the Wallet docs; Pantry and Kitchen have
-   placeholder paths there. The site shows no pricing for now. */
-const docsLinks = {
-  satyr: '/docs/satyr/',
-  kitchen: '/docs/kitchen/',
-  wallet: '/docs/',
-} as const;
+/* The Products menu shows the shared product list. The Documentation menu
+   points at the docs site, which holds only the Wallet docs: Pantry and
+   Kitchen get a row there when their docs exist. The site shows no pricing
+   for now. */
+const WALLET_DOCS = '/docs/';
 
 const productIcons: Record<SiteProduct['id'], MenuRow['icon']> = {
   pantry: Store,
@@ -29,7 +26,6 @@ const productIcons: Record<SiteProduct['id'], MenuRow['icon']> = {
    "dashboard", because the Wallet site uses it for the Wallet console. */
 const PANTRY_APP_URL = 'https://pantry.kiji.sh/';
 
-const SATYR_KITCHEN = 'Kitchen';
 const SEAMS_WALLET = 'Seams Wallet';
 
 /* The 'documentation' pane id historically maps to the "Products" trigger and
@@ -63,23 +59,9 @@ function productsDropdownPane(t: Translate): DropdownPane {
     kicker: t('documentation'),
     rows: [
       {
-        title: t('satyrProduct'),
-        description: t('satyrDocs'),
-        to: docsLinks.satyr,
-        icon: Store,
-        field: 'azure-coral',
-      },
-      {
-        title: SATYR_KITCHEN,
-        description: t('bakeryDocs'),
-        to: docsLinks.kitchen,
-        icon: Bot,
-        field: 'apricot-beam',
-      },
-      {
         title: SEAMS_WALLET,
         description: t('getStartedCopy'),
-        to: docsLinks.wallet,
+        to: WALLET_DOCS,
         icon: Wallet,
         field: 'teal-peach',
       },
@@ -91,7 +73,7 @@ function productsDropdownPane(t: Translate): DropdownPane {
       field: 'slate-amber',
     },
     footerLinks: [
-      { label: t('readDocs'), to: docsLinks.wallet },
+      { label: t('readDocs'), to: WALLET_DOCS },
       { label: t('releases'), to: '/docs/releases' },
     ],
   };

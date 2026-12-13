@@ -201,17 +201,9 @@ export const messages = {
   accessPantry: { en: 'Access Pantry', ja: 'Pantryを開く' },
   openMenu: { en: 'Open menu', ja: 'メニューを開く' },
   closeMenu: { en: 'Close menu', ja: 'メニューを閉じる' },
-  satyrProduct: {
-    en: 'Kiji Pantry',
-    ja: 'Kiji Pantry',
-  },
   satyrNav: {
     en: 'Agents run the online shop, the inbox and the café',
     ja: 'エージェントがオンラインショップ、受信箱、カフェを運営',
-  },
-  satyrDocs: {
-    en: 'Connect your store and café, set limits, and run agents',
-    ja: 'ストアとカフェの接続、上限の設定、エージェントの運用',
   },
   satyrTour: {
     en: 'See Kiji Pantry run a café',
@@ -228,10 +220,6 @@ export const messages = {
   checkoutNav: {
     en: 'Online checkout, QR orders and the counter register',
     ja: 'オンライン決済、QR注文、店頭レジ',
-  },
-  bakeryDocs: {
-    en: 'Production runs for bakeries. Docs are coming soon.',
-    ja: 'ベーカリーの生産計画。ドキュメントは準備中です。',
   },
   getStartedCopy: {
     en: 'Install the SDK, create a wallet, and sign with policy',
