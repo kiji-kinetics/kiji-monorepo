@@ -4,6 +4,7 @@ import { InkTile } from '@/components/h2/sections';
 import type { TileSign } from '@/components/h2/ink/tileSignScenes';
 import { useSiteCopy } from '@/i18n/browser';
 import { fill, type SiteCopy } from '@/i18n/siteCopy';
+import { useMediaQuery } from '@/shared/hooks/useMediaQuery';
 import '@/styles/h2-tour.css';
 
 /* Front-page product tour: four tabs (Pantry, Menus and costs, Kitchen, Devices), each with two or three features. A
@@ -68,19 +69,6 @@ const TAB_LAYOUTS: TabLayout[] = [
 const ORDER = TAB_LAYOUTS.flatMap((tab, t) => tab.features.map((_, f) => ({ t, f })));
 const DWELL_MS = 6500;
 
-function useReducedMotion(): boolean {
-  const [reduced, setReduced] = React.useState(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
-  React.useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const change = () => setReduced(query.matches);
-    query.addEventListener('change', change);
-    return () => query.removeEventListener('change', change);
-  }, []);
-  return reduced;
-}
-
 /** Progress of the current feature, from 0 to 1. It stops while `paused`. */
 function useTour(paused: boolean, reduced: boolean, hold: boolean, initialStep: number) {
   const [step, setStep] = React.useState(() => initialStep % ORDER.length);
@@ -143,7 +131,7 @@ export function ProductTour({
   hold?: boolean;
   still?: boolean;
 }): React.JSX.Element {
-  const reduced = useReducedMotion();
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
   const [focused, setFocused] = React.useState(false);
   const { step, setStep, progress } = useTour(focused, reduced, hold, initialStep);
   const copy = useSiteCopy().tour;

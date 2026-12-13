@@ -1,7 +1,8 @@
 import React from 'react';
-import { Box, Images } from 'lucide-react';
+import { Box, Images, Play } from 'lucide-react';
 import { useSiteCopy } from '@/i18n/browser';
 import type { SiteCopy } from '@/i18n/siteCopy';
+import { useMediaQuery } from '@/shared/hooks/useMediaQuery';
 import type { CameraPresetKey, ReplayJumpRequest } from './GantryReplay3D';
 import '@/styles/h2-gantry.css';
 
@@ -25,6 +26,11 @@ type GantryViewLayout = {
 
 const GANTRY_SHOT_WIDTH = 1600;
 const GANTRY_SHOT_HEIGHT = 900;
+const REPLAY_POSTER = '/gantry/sim-oven-load.webp';
+
+/* A phone or a tablet. Safari on these devices ends a page that uses too much memory, and the
+   replay is the largest part of the front page. There the replay starts on a tap. */
+const TOUCH_DEVICE = '(max-width: 768px), (hover: none) and (pointer: coarse)';
 
 const GANTRY_VIEWS: readonly GantryViewLayout[] = [
   { id: 'storeRail', src: '/gantry/in-store-rail.webp', kind: 'concept' },
@@ -72,10 +78,11 @@ export function H2Gantry(): React.JSX.Element {
   const [shouldMount3D, setShouldMount3D] = React.useState<boolean>(false);
   const [jumpRequest, setJumpRequest] = React.useState<ReplayJumpRequest | null>(null);
   const baseId = React.useId();
+  const startsOnTap = useMediaQuery(TOUCH_DEVICE);
 
   // Defer downloading Three.js + GLB until the visitor scrolls near #gantry
   React.useEffect(() => {
-    if (shouldMount3D) return;
+    if (shouldMount3D || startsOnTap) return;
     const el = sectionRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
       setShouldMount3D(true);
@@ -92,7 +99,7 @@ export function H2Gantry(): React.JSX.Element {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [shouldMount3D]);
+  }, [shouldMount3D, startsOnTap]);
 
   const activeLayout = GANTRY_VIEWS[activeIndex];
   const activeCopy = copy.items[activeLayout.id];
@@ -129,6 +136,17 @@ export function H2Gantry(): React.JSX.Element {
   }, []);
 
   const showInteractive3D = mode === '3d';
+  const replayPoster = (className: string) => (
+    <img
+      className={className}
+      src={REPLAY_POSTER}
+      alt={copy.items.ovenLoad.alt}
+      width={GANTRY_SHOT_WIDTH}
+      height={GANTRY_SHOT_HEIGHT}
+      loading="lazy"
+      decoding="async"
+    />
+  );
   const captionKind = showInteractive3D ? copy.replay.interactiveKind : activeKind;
   const captionTitle = showInteractive3D ? copy.replay.interactiveTitle : activeCopy.title;
   const captionBody = showInteractive3D ? copy.replay.interactiveCaption : activeCopy.caption;
@@ -179,46 +197,39 @@ export function H2Gantry(): React.JSX.Element {
             role="tabpanel"
             aria-labelledby={`${baseId}-tab-${activeLayout.id}`}
           >
-            {showInteractive3D ? (
-              shouldMount3D ? (
-                <React.Suspense
-                  fallback={
-                    <div className="h2-gantry__viewport h2-gantry-3d__viewport">
-                      <img
-                        className="h2-gantry-3d__poster"
-                        src="/gantry/sim-oven-load.webp"
-                        alt={copy.items.ovenLoad.alt}
-                        width={GANTRY_SHOT_WIDTH}
-                        height={GANTRY_SHOT_HEIGHT}
-                        decoding="async"
-                      />
-                      <div className="h2-gantry-3d__loading" role="status">
-                        <span className="h2-gantry-3d__dot" aria-hidden />
-                        <span>{copy.replay.loading}</span>
-                      </div>
+            {showInteractive3D && shouldMount3D ? (
+              <React.Suspense
+                fallback={
+                  <div className="h2-gantry__viewport h2-gantry-3d__viewport">
+                    {replayPoster('h2-gantry-3d__poster')}
+                    <div className="h2-gantry-3d__loading" role="status">
+                      <span className="h2-gantry-3d__dot" aria-hidden />
+                      <span>{copy.replay.loading}</span>
                     </div>
-                  }
-                >
-                  <LazyGantryReplay3D
-                    posterSrc="/gantry/sim-oven-load.webp"
-                    posterAlt={copy.items.ovenLoad.alt}
-                    jumpRequest={jumpRequest}
-                    onChapterChange={handleChapterChange}
-                  />
-                </React.Suspense>
-              ) : (
-                <div className="h2-gantry__viewport">
-                  <img
-                    className="h2-gantry__img"
-                    src="/gantry/sim-oven-load.webp"
-                    alt={copy.items.ovenLoad.alt}
-                    width={GANTRY_SHOT_WIDTH}
-                    height={GANTRY_SHOT_HEIGHT}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              )
+                  </div>
+                }
+              >
+                <LazyGantryReplay3D
+                  posterSrc={REPLAY_POSTER}
+                  posterAlt={copy.items.ovenLoad.alt}
+                  jumpRequest={jumpRequest}
+                  onChapterChange={handleChapterChange}
+                />
+              </React.Suspense>
+            ) : showInteractive3D ? (
+              <div className="h2-gantry__viewport">
+                {replayPoster('h2-gantry__img')}
+                {startsOnTap ? (
+                  <button
+                    type="button"
+                    className="h2-gantry-3d__start"
+                    onClick={() => setShouldMount3D(true)}
+                  >
+                    <Play size={16} aria-hidden />
+                    <span>{copy.replay.start}</span>
+                  </button>
+                ) : null}
+              </div>
             ) : (
               <div className="h2-gantry__viewport">
                 <img
