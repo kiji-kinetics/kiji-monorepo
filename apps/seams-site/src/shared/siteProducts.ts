@@ -2,7 +2,7 @@ import type { GrainFieldName } from '@seams-internal/grain-field';
 import type { MessageKey } from '@/i18n/catalog';
 
 export type SiteProduct = {
-  id: 'pantry' | 'gantry' | 'checkout';
+  id: 'pantry' | 'gantry' | 'agents';
   title: string;
   description: MessageKey;
   to: string;
@@ -10,8 +10,9 @@ export type SiteProduct = {
 };
 
 /* The products that the Products menu, the footer and the hero's product links
-   show. Gantry has its band on the home page. Checkout has no page of its own
-   yet: its link opens the Pantry suite, which starts with the shop. */
+   show. Gantry has its band on the home page. The Sous Chef agents have no page
+   of their own: their link opens the band of the Pantry page that shows their
+   workflows. */
 export const siteProducts: readonly SiteProduct[] = [
   {
     id: 'pantry',
@@ -28,10 +29,10 @@ export const siteProducts: readonly SiteProduct[] = [
     field: 'apricot-beam',
   },
   {
-    id: 'checkout',
-    title: 'Kiji Checkout',
-    description: 'checkoutNav',
-    to: '/ecommerce#suite',
-    field: 'teal-peach',
+    id: 'agents',
+    title: 'Sous Chef Agents',
+    description: 'agentsNav',
+    to: '/ecommerce#workflows',
+    field: 'mauve-ember',
   },
 ];

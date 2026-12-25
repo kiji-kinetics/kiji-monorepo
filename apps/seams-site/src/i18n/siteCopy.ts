@@ -3,8 +3,7 @@ import type { Locale } from './locale';
 /* The copy of the home page, the Kiji Pantry page and the 404 page. English
    is the source; Japanese must fill the same shape, so a missing string fails
    the type check. Product and area names (Kiji Pantry, Kiji Gantry, Sous Chef,
-   Kitchen, Seams Wallet, Slack) and
-   Portal screenshots stay in English. A `rest` string follows a bold `lead`
+   Kitchen, Slack) and Portal screenshots stay in English. A `rest` string follows a bold `lead`
    with no space added, so English starts it with a space and Japanese does not. */
 
 /* A zero-width space: the only place where a Japanese headline may break.
@@ -15,16 +14,14 @@ const en = {
   common: {
     talkToUs: 'Talk to us',
     exploreSatyr: 'Explore Kiji Pantry',
-    exploreKitchen: 'Explore the Kitchen',
-    exploreWallet: 'Explore Seams Wallet',
     readDocs: 'Read the docs',
     products: 'Products',
     productViews: 'Product views',
   },
   homeHero: {
     title: 'Kiji Pantry:',
-    titleMuted: 'the operating system for modern bakeries & cafés.',
-    sub: 'Sous Chef agents run your shop, inbox and bake plan. Changes that matter wait for your approval.',
+    titleMuted: 'extra hands for your bakery.',
+    sub: 'Sous Chef agents take the orders, answer the mail and plan the bake. You approve what matters.',
   },
   tour: {
     label: 'Product tour',
@@ -91,18 +88,10 @@ const en = {
       },
     },
   },
-  duo: {
-    title: 'From the shop to the oven',
-    copy: 'Pantry runs the sales side of the business, and its Kitchen plans what you bake. Both work from the same orders.',
-    satyr:
-      'Agents run the online shop, menus, orders, payments and the inbox. Changes wait for your approval in Slack or in the Portal.',
-    kitchen:
-      'Orders and preorders become production runs. See each run as a workflow, a timeline of ovens and staff, and a 3D view of the bakery.',
-  },
   gantry: {
     kicker: 'Kiji Gantry',
     title: 'Overhead cobots, verified in simulation first',
-    sub: 'Kiji Gantry extends Kitchen to the oven and cooling rack. Every bake cycle is verified in MuJoCo physics before it reaches a real shop.',
+    sub: 'Kiji Gantry extends Kitchen to the oven and the cooling rack.',
     tablist: 'Kiji Gantry views',
     kinds: {
       concept: 'Architectural render',
@@ -164,8 +153,8 @@ const en = {
     },
   },
   ecosystem: {
-    title: 'Connects to the tools a café already uses',
-    sub: 'Slack, Gmail, Shopify, Square, Stripe and your files. Each connection has its own access, and you can disconnect it at any time.',
+    title: 'Connects to the tools you already use',
+    sub: 'Slack, Gmail, Shopify, Square, Stripe and your files. You can disconnect each one at any time.',
     fieldLabel: 'A field of wheat with a connected tool over some of the stalks: {tools}',
   },
   pillars: {
@@ -320,14 +309,10 @@ const en = {
       },
     },
   },
-  walletBand: {
-    title: 'Also from Kiji: Seams Wallet',
-    sub: 'A stablecoin wallet that opens with a passkey. Keys are split between the device and the server, so neither side can sign alone.',
-  },
   cta: {
     home: {
-      title: 'Put agents to work in your café',
-      sub: 'We connect the shop, Slack and your mailbox with you, and we set the first approval rules together.',
+      title: 'Put agents to work in your bakery',
+      sub: 'We set up the connections and the first approval rules with you.',
       secondary: 'Explore Kiji Pantry',
     },
     ecommerce: {
@@ -433,16 +418,14 @@ const ja: SiteCopy = {
   common: {
     talkToUs: 'ご相談はこちら',
     exploreSatyr: 'Kiji Pantryを見る',
-    exploreKitchen: 'Kitchenを見る',
-    exploreWallet: 'Seams Walletを見る',
     readDocs: 'ドキュメントを読む',
     products: '製品',
     productViews: '製品の画面',
   },
   homeHero: {
     title: 'Kiji Pantry：',
-    titleMuted: `モダンな${Z}ベーカリーと${Z}カフェの${Z}ための${Z}OS。`,
-    sub: 'Sous Chefエージェントが、ショップ、受信箱、生産計画を運営します。重要な変更は、あなたの承認を待ちます。',
+    titleMuted: `パンと${Z}お菓子の${Z}お店に、${Z}もうひとりの${Z}スタッフを。`,
+    sub: '注文の受付、お客様への返信、仕込みの計画は、Sous Chefエージェントが進めます。大事な変更は、あなたの承認を待ちます。',
   },
   tour: {
     label: '製品ツアー',
@@ -509,18 +492,10 @@ const ja: SiteCopy = {
       },
     },
   },
-  duo: {
-    title: `ショップから${Z}オーブンまで`,
-    copy: 'Pantryが販売を担い、その中のKitchenが焼くものを計画します。どちらも同じ注文をもとに動きます。',
-    satyr:
-      'エージェントがオンラインショップ、メニュー、注文、決済、受信箱を運営します。変更はSlackかポータルで、あなたの承認を待ちます。',
-    kitchen:
-      '注文と予約から生産ランをつくります。各ランを、ワークフロー、オーブンとスタッフのタイムライン、ベーカリーの3Dビューで確認できます。',
-  },
   gantry: {
     kicker: 'Kiji Gantry',
     title: `天井レールと${Z}協働ロボットを、${Z}まず${Z}シミュレーションで検証`,
-    sub: 'Kiji Gantryは、Kitchenの生産計画をオーブンと冷却ラックへつなぎます。すべての焼成サイクルを、実店舗への導入前にMuJoCoの物理シミュレーションで検証します。',
+    sub: 'Kiji Gantryは、Kitchenの生産計画をオーブンと冷却ラックへつなぎます。',
     tablist: 'Kiji Gantryのビュー',
     kinds: {
       concept: '店舗レイアウト案',
@@ -582,8 +557,8 @@ const ja: SiteCopy = {
     },
   },
   ecosystem: {
-    title: `カフェで${Z}使っている${Z}ツールと${Z}つながる`,
-    sub: 'Slack、Gmail、Shopify、Square、Stripe、そしてあなたのファイル。接続ごとに権限を分け、いつでも接続を解除できます。',
+    title: `いま${Z}お使いの${Z}ツールと${Z}つながる`,
+    sub: 'Slack、Gmail、Shopify、Square、Stripe、そしてあなたのファイル。接続はいつでも解除できます。',
     fieldLabel: '麦畑の一部の穂に、連携するツールのロゴ：{tools}',
   },
   pillars: {
@@ -738,14 +713,10 @@ const ja: SiteCopy = {
       },
     },
   },
-  walletBand: {
-    title: `Kijiの${Z}もうひとつの${Z}製品：${Z}Seams Wallet`,
-    sub: 'パスキーで開くステーブルコインウォレットです。鍵を端末とサーバーに分散するため、どちらか一方だけでは署名できません。',
-  },
   cta: {
     home: {
-      title: `あなたの${Z}カフェで、${Z}エージェントを${Z}働かせよう`,
-      sub: 'ショップ、Slack、メールボックスの接続をご一緒に行い、最初の承認ルールも一緒に設定します。',
+      title: `あなたの${Z}お店で、${Z}エージェントを${Z}働かせよう`,
+      sub: 'ツールの接続と最初の承認ルールを、ご一緒に設定します。',
       secondary: 'Kiji Pantryを見る',
     },
     ecommerce: {

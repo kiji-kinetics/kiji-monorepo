@@ -11,7 +11,6 @@ import { InkDrawing } from '@/components/h2/ink/InkScene';
 import { BrushSwatch, type SwatchColour, type SwatchLayers } from '@/components/h2/ink/BrushSwatch';
 import { tileSignScenes, type TileSign } from '@/components/h2/ink/tileSignScenes';
 import { PortalShot, type PortalShotName } from '@/components/h2/PortalShot';
-import { DuoTile } from '@/components/h2/DuoTiles';
 import { useSiteRouter } from '@/app/router/useSiteRouter';
 import '@/styles/h2.css';
 import { siteProducts } from '@/shared/siteProducts';
@@ -624,87 +623,6 @@ export function H2Production({ drawing }: { drawing?: React.ReactNode } = {}): R
         </div>
       </section>
     </>
-  );
-}
-
-/* ---------- Seams Wallet (the other product, one band) ---------- */
-
-export function H2WalletBand({ drawing }: { drawing?: React.ReactNode } = {}): React.JSX.Element {
-  const { linkProps } = useSiteRouter();
-  const walletProps = linkProps('/wallet');
-  const copy = useSiteCopy();
-
-  return (
-    <BannerSection
-      id="h2-wallet-title"
-      swatch="lavender"
-      layers={{
-        kind: 'single',
-        foreground: { paint: { finish: 'wet', stroke: 2 }, angle: -1, offset: 0 },
-      }}
-      mirrored={true}
-      field="teal-peach"
-      drawing={drawing}
-      title={copy.walletBand.title}
-      sub={copy.walletBand.sub}
-    >
-      <a className="h2-btn h2-btn--primary" href={walletProps.href} onClick={walletProps.onClick}>
-        {copy.common.exploreWallet}
-        <ArrowRightAnim size={12} />
-      </a>
-    </BannerSection>
-  );
-}
-
-/* ---------- two products: the shop and the kitchen ---------- */
-
-export function H2Duo(): React.JSX.Element {
-  const { linkProps } = useSiteRouter();
-  const satyrProps = linkProps('/ecommerce');
-  const bakeryProps = linkProps('/ecommerce#kitchen');
-  const copy = useSiteCopy();
-
-  return (
-    <section className="h2-section h2-section--snug h2-rule" aria-labelledby="h2-duo-title">
-      <div className="h2-shell">
-        <div className="h2-duo__head">
-          <h2 id="h2-duo-title" className="h2-display">
-            {copy.duo.title}
-          </h2>
-          <p className="h2-duo__copy">{copy.duo.copy}</p>
-        </div>
-        <div className="h2-duo__grid">
-          <a className="h2-duo__panel" href={satyrProps.href} onClick={satyrProps.onClick}>
-            <h3 className="h2-duo__title">
-              <InkTile sign="shop" />
-              Kiji Pantry
-            </h3>
-            <p className="h2-duo__panel-copy">{copy.duo.satyr}</p>
-            <div className="h2-duo__visual">
-              <DuoTile shot="screen-menus" />
-            </div>
-            <span className="h2-duo__cta">
-              {copy.common.exploreSatyr}
-              <ArrowRightAnim size={12} />
-            </span>
-          </a>
-          <a className="h2-duo__panel" href={bakeryProps.href} onClick={bakeryProps.onClick}>
-            <h3 className="h2-duo__title">
-              <InkTile sign="croissant" />
-              Kitchen
-            </h3>
-            <p className="h2-duo__panel-copy">{copy.duo.kitchen}</p>
-            <div className="h2-duo__visual">
-              <DuoTile shot="screen-kitchen" />
-            </div>
-            <span className="h2-duo__cta">
-              {copy.common.exploreKitchen}
-              <ArrowRightAnim size={12} />
-            </span>
-          </a>
-        </div>
-      </div>
-    </section>
   );
 }
 

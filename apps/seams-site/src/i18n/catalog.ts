@@ -3,12 +3,12 @@ import type { Locale } from './locale';
 export const messages = {
   companyName: { en: 'Company', ja: '会社名' },
   homePageTitle: {
-    en: 'Kiji Pantry: the operating system for modern bakeries & cafés',
-    ja: 'Kiji Pantry：モダンなベーカリーとカフェのためのOS',
+    en: 'Kiji Pantry: extra hands for your bakery',
+    ja: 'Kiji Pantry：パンとお菓子のお店に、もうひとりのスタッフを',
   },
   homeDescription: {
-    en: 'Kiji Pantry: the operating system for modern bakeries & cafés. Sous Chef agents run the online shop, the inbox and the bake plan. Changes that matter wait for your approval.',
-    ja: 'Kiji Pantry：モダンなベーカリーとカフェのためのOS。Sous Chefエージェントが、オンラインショップ、受信箱、生産計画を運営します。重要な変更はあなたの承認を待ちます。',
+    en: 'Kiji Pantry gives a small bakery or pâtisserie extra hands. Sous Chef agents take the orders, answer the mail and plan the bake. You approve what matters.',
+    ja: 'Kiji Pantryは、パンとお菓子のお店の、もうひとりのスタッフです。Sous Chefエージェントが、注文の受付、お客様への返信、仕込みの計画を進めます。大事な変更は、あなたの承認を待ちます。',
   },
   ecommercePageTitle: {
     en: 'Kiji Pantry | Sous Chef agents that run your café’s shop',
@@ -217,9 +217,9 @@ export const messages = {
     en: 'Overhead cobots, verified in simulation first',
     ja: '天井レールの協働ロボット。まずシミュレーションで検証',
   },
-  checkoutNav: {
-    en: 'Online checkout, QR orders and the counter register',
-    ja: 'オンライン決済、QR注文、店頭レジ',
+  agentsNav: {
+    en: 'They prepare the work, and you approve what matters',
+    ja: '作業はエージェントが準備。大事な変更はあなたが承認',
   },
   pantryDocsCopy: {
     en: 'Set up your shop, take orders, and work with Sous Chef',

@@ -11,7 +11,7 @@ import { EcosystemField } from '@/components/h2/EcosystemField';
 import { InkDrawing } from '@/components/h2/ink/InkScene';
 import { goatCatScene } from '@/components/h2/ink/catScenes';
 import { kidMagpieScene } from '@/components/h2/ink/magpieScenes';
-import { goatScene, keyScene, stalkScene, type InkScene } from '@/components/h2/ink/scenes';
+import { goatScene, type InkScene } from '@/components/h2/ink/scenes';
 import NavbarCompact from '@/components/Navbar/NavbarCompact';
 import { ProductTour } from '@/components/h2/ProductTour';
 import { useSiteRouter } from '@/app/router/useSiteRouter';
@@ -20,14 +20,7 @@ import { parseSitePage } from '@/i18n/locale';
 import { PAPER_LIGHT_COLORS } from '@/context/siteColors';
 import { ContactModalHost } from '@/components/contact/ContactModal';
 import { CONTACT_LINK_TARGET } from '@/components/contact/contactLink';
-import {
-  H2Cta,
-  H2Duo,
-  H2Ecosystem,
-  H2Footer,
-  H2Pillars,
-  H2WalletBand,
-} from '@/components/h2/sections';
+import { H2Cta, H2Ecosystem, H2Footer } from '@/components/h2/sections';
 import '@/i18n/styles.css';
 import {
   type Animal,
@@ -402,10 +395,7 @@ function StampArt(): React.JSX.Element {
 const GUIDE: readonly { at: string; says: string }[] = [
   { at: '.hc-hero', says: 'Hello. I am Sous Chef.' },
   { at: '.h2-tour-band', says: 'I draft the reply. You approve it.' },
-  { at: '#h2-duo-title', says: 'The shop and the oven use the same orders.' },
   { at: '#h2-eco-title', says: 'I work in the tools that you use now.' },
-  { at: '#h2-pillars-title', says: 'Pick a part. I show you its screen.' },
-  { at: '#h2-wallet-title', says: 'This one pays in stablecoins.' },
   { at: '#h2-cta-title', says: 'Ready? Talk to us.' },
 ];
 
@@ -560,10 +550,7 @@ function HomeCatPage({
       <NavbarCompact appearance="light" />
       <div className="h2-col">
         <HcHero hero={look.hero} />
-        <H2Duo />
         <H2Ecosystem drawing={<LoaderArt />} tools={<EcosystemField />} />
-        <H2Pillars drawing={<InkDrawing scene={stalkScene} className="h2-ink--banner" />} />
-        <H2WalletBand drawing={<InkDrawing scene={keyScene} className="h2-ink--banner" />} />
         <H2Cta audience="home" drawing={<StampArt />} />
         <H2Footer faq="home" />
       </div>

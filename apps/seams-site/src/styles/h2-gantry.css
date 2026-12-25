@@ -379,7 +379,8 @@
   border: 1px solid var(--h2-stone);
 }
 
-/* Match .h2-duo__grid breakout inside .h2-col while the column borders show */
+/* The frame breaks out of the shell inset to sit ~16px from the column borders
+   (only while the borders are visible) */
 @media (min-width: 1161px) {
   .h2-gantry__frame {
     margin: 0 -22px;

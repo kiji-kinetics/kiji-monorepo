@@ -3,27 +3,21 @@ import { EcosystemField } from '@/components/h2/EcosystemField';
 import { H2Gantry } from '@/components/h2/GantryShowcase';
 import { InkDrawing } from '@/components/h2/ink/InkScene';
 import { kidCatScene } from '@/components/h2/ink/catScenes';
-import { keyScene, stalkScene, whiskGoatScene, wireScene } from '@/components/h2/ink/scenes';
+import { whiskGoatScene, wireScene } from '@/components/h2/ink/scenes';
 import NavbarCompact from '@/components/Navbar/NavbarCompact';
 import { ProductTour } from '@/components/h2/ProductTour';
 import { startSiteAnchorScroll } from '@/app/router/siteRouting';
 import { useSiteRouter } from '@/app/router/useSiteRouter';
 import { useSiteCopy } from '@/i18n/browser';
-import {
-  H2Cta,
-  H2Duo,
-  H2Ecosystem,
-  H2Footer,
-  H2Pillars,
-  H2WalletBand,
-} from '@/components/h2/sections';
+import { H2Cta, H2Ecosystem, H2Footer } from '@/components/h2/sections';
 import '@/styles/h2.css';
 import { CONTACT_LINK_TARGET } from '@/components/contact/contactLink';
 
-/* Umbrella front page, led by Satyr: a simple headline on paper, where a kid flies a
-   croissant kite, then the product tour (Satyr and Satyr Kitchen, with
-   overlapping Portal screens), the shop-to-oven split, the suite, and one band
-   for Seams Wallet. Every tour screen is a real Portal screen. */
+/* Front page, led by Kiji Pantry: a simple headline on paper, where a kid flies a
+   croissant kite, then the product tour, Kiji Gantry, the integrations and the
+   closing banner. The tour is the one place that shows the product: the areas of
+   Pantry have their own bands on the Pantry page. Every tour screen is a real
+   Portal screen. */
 
 /* ---------- hero: headline + product tour ---------- */
 
@@ -82,14 +76,11 @@ export function HomePage(): React.JSX.Element {
       <NavbarCompact appearance="light" />
       <div className="h2-col">
         <HomeHeroCurrent />
-        <H2Duo />
         <H2Gantry />
         <H2Ecosystem
           drawing={<InkDrawing scene={wireScene} className="h2-ink--banner" />}
           tools={<EcosystemField />}
         />
-        <H2Pillars drawing={<InkDrawing scene={stalkScene} className="h2-ink--banner" />} />
-        <H2WalletBand drawing={<InkDrawing scene={keyScene} className="h2-ink--banner" />} />
         <H2Cta
           audience="home"
           drawing={<InkDrawing scene={whiskGoatScene} className="h2-ink--banner" />}

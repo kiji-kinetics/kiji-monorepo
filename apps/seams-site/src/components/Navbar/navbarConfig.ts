@@ -1,7 +1,7 @@
 import { translate, type Translate } from '@/i18n/catalog';
 import type { Locale } from '@/i18n/locale';
 import { siteProducts, type SiteProduct } from '@/shared/siteProducts';
-import { Bot, ShoppingBag, Store } from 'lucide-react';
+import { Bot, ChefHat, Store } from 'lucide-react';
 import {
   aboutMenu,
   CONTACT_LINK_TARGET,
@@ -19,7 +19,7 @@ import {
 const productIcons: Record<SiteProduct['id'], MenuRow['icon']> = {
   pantry: Store,
   gantry: Bot,
-  checkout: ShoppingBag,
+  agents: ChefHat,
 };
 
 /* The header button opens the Pantry app. The shared navbar names this slot
