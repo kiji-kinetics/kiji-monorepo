@@ -28,7 +28,9 @@ page. The deploy smoke checks these routes and the sitemap.
 
 A link that starts with `/docs/` opens the docs of Kiji Pantry and Kiji Gantry
 (`VITE_DOCS_ORIGIN`, `https://docs.kiji.sh`). Their source is `apps/docs` in the
-repository `pantry`. The docs have English pages only.
+repository `pantry`. The pages for a shop are in English and in Japanese, and a
+Japanese reader gets the page below `/ja` (`siteRouting.ts`). Release a new
+Japanese docs page before a link names it.
 
 The site links to the Seams Wallet site (`VITE_WALLET_SITE_ORIGIN`). The deploy
 writes redirects from `/wallet`, `/pricing`, `/dashboard` and `/platform` to the

@@ -34,18 +34,23 @@ function toSiteAbsolutePath(pathOrHash: string): string {
   return `${base}${normalized}`;
 }
 
-/* The docs of Kiji have English pages only, so a link has the same address in
-   each language. */
-function maybeDocsHref(target: string): string | null {
+/* The docs home and the pages for a shop, below /pantry and /gantry, have a
+   Japanese page below /ja. The pages for engineers are in English only. */
+const TRANSLATED_DOCS_PATH = /^\/(?:(?:pantry|gantry)(?:[/?#].*)?)?$/;
+
+function maybeDocsHref(target: string, locale: Locale): string | null {
   if (!target.startsWith(DOCS_PREFIX)) return null;
   const suffix = target.slice(DOCS_PREFIX.length);
-  return `${getDocsOrigin()}${suffix.startsWith('/') ? suffix : `/${suffix}`}`;
+  const path = suffix.startsWith('/') ? suffix : `/${suffix}`;
+  const localPath =
+    locale === 'ja' && TRANSLATED_DOCS_PATH.test(path) ? stripTrailingSlash(`/ja${path}`) : path;
+  return `${getDocsOrigin()}${localPath}`;
 }
 
 export function resolveHref(target: string, locale: Locale): string {
   if (isHttpUrl(target)) return target;
 
-  const docsHref = maybeDocsHref(target);
+  const docsHref = maybeDocsHref(target, locale);
   if (docsHref) return docsHref;
 
   // a fragment such as #suite stays on the current page
