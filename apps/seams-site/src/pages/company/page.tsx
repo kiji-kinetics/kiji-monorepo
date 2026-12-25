@@ -83,7 +83,7 @@ function getLinks(t: Translate): readonly CompanyLink[] {
     {
       title: t('documentation'),
       copy: t('referenceCopy'),
-      to: '/docs/concepts/',
+      to: '/docs/',
       external: false,
     },
     {

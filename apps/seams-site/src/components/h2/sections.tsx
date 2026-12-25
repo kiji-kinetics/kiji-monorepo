@@ -1026,20 +1026,20 @@ function getFooterGroups(t: Translate): { heading: string; links: H2FooterLink[]
       ],
     },
     {
-      heading: 'Seams Wallet',
+      heading: 'Kiji Gantry',
       links: [
-        { label: t('custodyModel'), to: '/docs/concepts/custody/' },
-        { label: t('passkeys'), to: '/docs/concepts/auth-methods/passkeys' },
-        { label: t('walletsSignatures'), to: '/docs/concepts/threshold-signing/' },
-        { label: t('permissionsPolicy'), to: '/docs/concepts/policy/mandates' },
+        { label: t('devices'), to: '/docs/gantry/devices' },
+        { label: t('sensorsAlerts'), to: '/docs/gantry/sensors' },
+        { label: t('simulator'), to: '/docs/gantry/simulator' },
+        { label: t('robotsSafety'), to: '/docs/gantry/robots' },
       ],
     },
     {
       heading: t('developers'),
       links: [
-        { label: t('documentation'), to: '/docs/concepts/' },
+        { label: t('documentation'), to: '/docs/' },
         { label: t('architecture'), to: '/docs/concepts/architecture' },
-        { label: t('guides'), to: '/docs/guides/' },
+        { label: t('reference'), to: '/docs/reference' },
       ],
     },
     {

@@ -24,8 +24,12 @@ The build emits one HTML file for each language, with its title, description,
 canonical link and alternate links. The sitemap lists both languages for each
 page. The deploy smoke checks these routes and the sitemap.
 
-## Links to the Wallet
+## Links to the docs and the Wallet
 
-The site links to the Seams Wallet site (`VITE_WALLET_SITE_ORIGIN`) and its docs
-(`VITE_DOCS_ORIGIN`). The deploy writes redirects from `/wallet`, `/pricing`,
-`/dashboard` and `/platform` to the Wallet site.
+A link that starts with `/docs/` opens the docs of Kiji Pantry and Kiji Gantry
+(`VITE_DOCS_ORIGIN`, `https://docs.kiji.sh`). Their source is `apps/docs` in the
+repository `pantry`. The docs have English pages only.
+
+The site links to the Seams Wallet site (`VITE_WALLET_SITE_ORIGIN`). The deploy
+writes redirects from `/wallet`, `/pricing`, `/dashboard` and `/platform` to the
+Wallet site.

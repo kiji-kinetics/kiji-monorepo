@@ -424,7 +424,6 @@ const en = {
     requested: 'Requested',
     home: 'Go to home',
     popular: 'Popular pages',
-    pricing: 'Pricing',
   },
 };
 
@@ -843,7 +842,6 @@ const ja: SiteCopy = {
     requested: 'リクエストされたパス',
     home: 'ホームへ',
     popular: 'よく見られるページ',
-    pricing: '料金',
   },
 };
 

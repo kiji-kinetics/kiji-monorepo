@@ -3,7 +3,7 @@ import { pagePath, type Locale } from '@/i18n/locale';
 const DOCS_PREFIX = '/docs';
 const DOCS_ORIGIN = new URL(
   '/',
-  String(import.meta.env.VITE_DOCS_ORIGIN || '').trim() || 'https://docs.localhost:4003',
+  String(import.meta.env.VITE_DOCS_ORIGIN || '').trim() || 'http://docs.localhost:3005',
 ).href;
 
 function stripTrailingSlash(path: string): string {
@@ -34,20 +34,18 @@ function toSiteAbsolutePath(pathOrHash: string): string {
   return `${base}${normalized}`;
 }
 
-export function maybeDocsHref(target: string, locale: Locale): string | null {
+/* The docs of Kiji have English pages only, so a link has the same address in
+   each language. */
+function maybeDocsHref(target: string): string | null {
   if (!target.startsWith(DOCS_PREFIX)) return null;
-  const docsOrigin = getDocsOrigin();
-  const suffix = target === DOCS_PREFIX ? '/' : target.slice(DOCS_PREFIX.length);
-  if (locale === 'ja' && normalizePathname(target) === DOCS_PREFIX) {
-    return `${docsOrigin}/ja/${suffix.replace(/^\//, '')}`;
-  }
-  return `${docsOrigin}${suffix.startsWith('/') ? suffix : `/${suffix}`}`;
+  const suffix = target.slice(DOCS_PREFIX.length);
+  return `${getDocsOrigin()}${suffix.startsWith('/') ? suffix : `/${suffix}`}`;
 }
 
 export function resolveHref(target: string, locale: Locale): string {
   if (isHttpUrl(target)) return target;
 
-  const docsHref = maybeDocsHref(target, locale);
+  const docsHref = maybeDocsHref(target);
   if (docsHref) return docsHref;
 
   // a fragment such as #suite stays on the current page
