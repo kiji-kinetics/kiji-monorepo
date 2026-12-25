@@ -12,9 +12,9 @@ import {
 
 /* The Products menu shows the shared product list. The Documentation menu
    points at the docs site of Kiji (`docsOrigin` in targets.json), which has one
-   part for Pantry and one for Gantry. A docs link opens the English page in both
-   languages, because the docs have no Japanese pages yet. The site shows no
-   pricing for now. */
+   part for Pantry and one for Gantry. These parts are in English and in
+   Japanese, and a link opens the page in the language of the reader
+   (`siteRouting.ts`). The site shows no pricing for now. */
 
 const productIcons: Record<SiteProduct['id'], MenuRow['icon']> = {
   pantry: Store,

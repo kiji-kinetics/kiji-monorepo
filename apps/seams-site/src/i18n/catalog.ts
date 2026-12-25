@@ -143,7 +143,7 @@ export const messages = {
   talkTeam: { en: 'Talk to the team', ja: 'チームに相談' },
   referenceCopy: {
     en: 'How Kiji Pantry and Kiji Gantry work',
-    ja: 'Kiji PantryとKiji Gantryの使い方と仕組み（英語）',
+    ja: 'Kiji PantryとKiji Gantryの使い方と仕組み',
   },
   openSource: { en: 'Our open-source repositories', ja: 'オープンソースのリポジトリ' },
   news: { en: 'News and releases', ja: 'ニュースとリリース' },
@@ -223,16 +223,16 @@ export const messages = {
   },
   pantryDocsCopy: {
     en: 'Set up your shop, take orders, and work with Sous Chef',
-    ja: 'お店の設定、注文の受付、Sous Chefの使い方（英語）',
+    ja: 'お店の設定、注文の受付、Sous Chefの使い方',
   },
   gantryDocsCopy: {
     en: 'Devices, sensors, the simulator, and robot safety',
-    ja: 'デバイス、センサー、シミュレーター、ロボットの安全（英語）',
+    ja: 'デバイス、センサー、シミュレーター、ロボットの安全',
   },
   howPantryWorks: { en: 'How Pantry works', ja: 'Pantryの仕組み' },
   howPantryWorksCopy: {
     en: 'Rights, approvals, and a record of each change',
-    ja: '権限、承認、すべての変更の記録（英語）',
+    ja: '権限、承認、すべての変更の記録',
   },
   talkUs: { en: 'Talk to us', ja: 'ご相談はこちら' },
   language: { en: 'Language', ja: '言語' },
