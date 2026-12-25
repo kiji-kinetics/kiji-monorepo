@@ -27,7 +27,7 @@ const validSite = {
   branch: 'dev',
   origin: 'https://staging.kiji.sh',
   walletSiteOrigin: 'https://staging.seams.sh',
-  docsOrigin: 'https://docs.seams.sh',
+  docsOrigin: 'https://docs.kiji.sh',
   pagesProjectEnv: 'CF_PAGES_PROJECT_VITE',
 };
 

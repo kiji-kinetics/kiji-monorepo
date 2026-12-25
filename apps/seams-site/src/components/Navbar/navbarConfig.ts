@@ -1,7 +1,7 @@
 import { translate, type Translate } from '@/i18n/catalog';
 import type { Locale } from '@/i18n/locale';
 import { siteProducts, type SiteProduct } from '@/shared/siteProducts';
-import { Bot, ShoppingBag, Store, Wallet } from 'lucide-react';
+import { Bot, ShoppingBag, Store } from 'lucide-react';
 import {
   aboutMenu,
   CONTACT_LINK_TARGET,
@@ -11,10 +11,10 @@ import {
 } from '@seams-internal/site-navbar';
 
 /* The Products menu shows the shared product list. The Documentation menu
-   points at the docs site, which holds only the Wallet docs: Pantry and
-   Kitchen get a row there when their docs exist. The site shows no pricing
-   for now. */
-const WALLET_DOCS = '/docs/';
+   points at the docs site of Kiji (`docsOrigin` in targets.json), which has one
+   part for Pantry and one for Gantry. A docs link opens the English page in both
+   languages, because the docs have no Japanese pages yet. The site shows no
+   pricing for now. */
 
 const productIcons: Record<SiteProduct['id'], MenuRow['icon']> = {
   pantry: Store,
@@ -25,8 +25,6 @@ const productIcons: Record<SiteProduct['id'], MenuRow['icon']> = {
 /* The header button opens the Pantry app. The shared navbar names this slot
    "dashboard", because the Wallet site uses it for the Wallet console. */
 const PANTRY_APP_URL = 'https://pantry.kiji.sh/';
-
-const SEAMS_WALLET = 'Seams Wallet';
 
 /* The 'documentation' pane id historically maps to the "Products" trigger and
    vice versa; ids are kept stable so aria wiring and pane ordering don't churn. */
@@ -59,22 +57,29 @@ function productsDropdownPane(t: Translate): DropdownPane {
     kicker: t('documentation'),
     rows: [
       {
-        title: SEAMS_WALLET,
-        description: t('getStartedCopy'),
-        to: WALLET_DOCS,
-        icon: Wallet,
-        field: 'teal-peach',
+        title: 'Kiji Pantry',
+        description: t('pantryDocsCopy'),
+        to: '/docs/pantry',
+        icon: productIcons.pantry,
+        field: 'azure-coral',
+      },
+      {
+        title: 'Kiji Gantry',
+        description: t('gantryDocsCopy'),
+        to: '/docs/gantry',
+        icon: productIcons.gantry,
+        field: 'apricot-beam',
       },
     ],
     highlight: {
-      title: t('architecture'),
-      description: t('architectureCopy'),
-      to: '/docs/concepts/architecture',
+      title: t('howPantryWorks'),
+      description: t('howPantryWorksCopy'),
+      to: '/docs/pantry/how-it-works',
       field: 'slate-amber',
     },
     footerLinks: [
-      { label: t('readDocs'), to: WALLET_DOCS },
-      { label: t('releases'), to: '/docs/releases' },
+      { label: t('readDocs'), to: '/docs/' },
+      { label: t('architecture'), to: '/docs/concepts/architecture' },
     ],
   };
 }

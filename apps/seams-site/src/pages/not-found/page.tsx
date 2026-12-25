@@ -1,35 +1,23 @@
 import React from 'react';
-import { GrainField, type GrainFieldName } from '@seams-internal/grain-field';
+import { GrainField } from '@seams-internal/grain-field';
 import NavbarCompact from '@/components/Navbar/NavbarCompact';
 import { InkDrawing } from '@/components/h2/ink/InkScene';
 import { flourGoatScene } from '@/components/h2/ink/scenes';
 import { ArrowRightAnim } from '@/components/ArrowRightAnim';
 import { useSiteRouter } from '@/app/router/useSiteRouter';
 import { useSiteCopy } from '@/i18n/browser';
-import type { SiteCopy } from '@/i18n/siteCopy';
 import { H2Footer } from '@/components/h2/sections';
+import { siteProducts } from '@/shared/siteProducts';
 import '@/styles/h2.css';
 import './styles.css';
 
-/* Unknown routes: the wallet hero's layout, copy on the left and a panel on the
-   right where a baby goat has tipped over a flour sack, with the same product forks under the actions. */
-
-function getDestinations(
-  copy: SiteCopy,
-): readonly { label: string; to: string; field: GrainFieldName }[] {
-  return [
-    { label: 'Wallet', to: '/wallet', field: 'teal-peach' },
-    { label: 'Harness', to: '/ecommerce', field: 'mauve-ember' },
-    { label: copy.notFound.pricing, to: '/pricing', field: 'sky-sand' },
-    { label: 'API', to: '/docs/concepts/', field: 'azure-coral' },
-  ];
-}
+/* Unknown routes: copy on the left, and a panel on the right where a baby goat
+   has tipped over a flour sack. The products of the site are under the actions. */
 
 export function NotFoundPage(): React.JSX.Element {
   const { linkProps } = useSiteRouter();
   const copy = useSiteCopy();
   const text = copy.notFound;
-  const destinations = getDestinations(copy);
   const homeProps = linkProps('/');
   const docsProps = linkProps('/docs/');
   const pathname = typeof window === 'undefined' ? '' : window.location.pathname;
@@ -70,19 +58,19 @@ export function NotFoundPage(): React.JSX.Element {
                 </a>
               </div>
               <nav className="not-found__forks" aria-label={text.popular}>
-                {destinations.map((destination) => {
-                  const destinationProps = linkProps(destination.to);
+                {siteProducts.map((product) => {
+                  const productProps = linkProps(product.to);
                   return (
                     <a
-                      key={destination.label}
+                      key={product.id}
                       className="h2-fork"
-                      href={destinationProps.href}
-                      onClick={destinationProps.onClick}
+                      href={productProps.href}
+                      onClick={productProps.onClick}
                     >
                       <span className="h2-fork__chip" aria-hidden>
-                        <GrainField field={destination.field} />
+                        <GrainField field={product.field} />
                       </span>
-                      {destination.label}
+                      {product.title}
                     </a>
                   );
                 })}
