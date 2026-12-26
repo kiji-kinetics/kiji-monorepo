@@ -376,11 +376,6 @@ body:has(.h2-page) {
   padding: 86px 0;
 }
 
-/* variant for sections whose content should hug the surrounding rules */
-.h2-section--snug {
-  padding: 64px 0 14px;
-}
-
 /* variant for short pages that stack many sections */
 .h2-section--compact {
   padding: 56px 0;
@@ -1489,110 +1484,6 @@ body:has(.h2-page) {
   flex: none;
 }
 
-/* ---------- two products, one account layer (duo panels) ---------- */
-
-.h2-duo__head {
-  max-width: 576px;
-  margin: 0 auto 36px;
-  text-align: center;
-}
-
-.h2-duo__head h2 {
-  font-size: clamp(27px, 3vw, 39.5px);
-}
-
-.h2-duo__copy {
-  margin: 16px auto 0;
-  max-width: 488px;
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: var(--h2-smoke);
-}
-
-.h2-duo__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-}
-
-/* panels break out of the shell inset to sit ~16px from the column borders
-   (only while the borders are visible) */
-@media (min-width: 1161px) {
-  .h2-duo__grid {
-    margin: 0 -22px;
-  }
-}
-
-.h2-duo__panel {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-  min-height: 400px;
-  padding: 32px 32px 28px;
-  border-radius: var(--h2-radius-card);
-  background: var(--h2-taupe);
-  transition: background 150ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .h2-duo__panel:hover {
-    background: var(--h2-stone);
-  }
-}
-
-.h2-duo__title {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  margin: 0;
-  font-size: 21.5px;
-  font-weight: 500;
-  color: var(--h2-ink);
-}
-
-.h2-duo__panel-copy {
-  margin: 0;
-  max-width: 46ch;
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--h2-smoke);
-}
-
-/* visuals center in the space between the copy and the CTA, so a panel that
-   grows taller than its twin doesn't strand its visual at the bottom edge */
-.h2-duo__visual {
-  flex: 1;
-  display: grid;
-  place-items: center;
-  min-height: 224px;
-  padding: 16px 0 14px;
-}
-
-/* margin-top pins the CTA to the panel foot even when a panel has no visual;
-   panels with a flex:1 visual are unaffected (grow absorbs the free space) */
-.h2-duo__cta {
-  margin-top: auto;
-  display: inline-flex;
-  align-items: center;
-  font-size: var(--h2-text-base);
-  font-weight: 600;
-  color: var(--h2-graphite);
-  transition: color 150ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .h2-duo__panel:hover .h2-duo__cta {
-    color: var(--h2-ink);
-  }
-}
-
-@media (max-width: 900px) {
-  /* minmax: the split-key visual must not widen the panel past the screen */
-  .h2-duo__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* ---------- hero (headline left, live product right) ---------- */
 
 /* The hero IS the demo band: the working auth card sits in the first viewport
@@ -2111,48 +2002,6 @@ body:has(.h2-page) {
   .h2-hero--scene .h2-hero__demo {
     min-height: 0;
     padding: 44px 16px 50px;
-  }
-}
-
-.h2-duo__panel-copy {
-  margin: 0;
-  max-width: 46ch;
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--h2-smoke);
-}
-
-/* visuals center in the space between the copy and the CTA, so a panel that
-   grows taller than its twin doesn't strand its visual at the bottom edge */
-.h2-duo__visual {
-  flex: 1;
-  display: grid;
-  place-items: center;
-  min-height: 224px;
-  padding: 16px 0 14px;
-}
-
-/* margin-top pins the CTA to the panel foot even when a panel has no visual;
-   panels with a flex:1 visual are unaffected (grow absorbs the free space) */
-.h2-duo__cta {
-  margin-top: auto;
-  display: inline-flex;
-  align-items: center;
-  font-size: var(--h2-text-base);
-  font-weight: 600;
-  color: var(--h2-graphite);
-  transition: color 150ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .h2-duo__panel:hover .h2-duo__cta {
-    color: var(--h2-ink);
-  }
-}
-
-@media (max-width: 900px) {
-  .h2-duo__grid {
-    grid-template-columns: 1fr;
   }
 }
 

@@ -32,6 +32,6 @@ repository `pantry`. The pages for a shop are in English and in Japanese, and a
 Japanese reader gets the page below `/ja` (`siteRouting.ts`). Release a new
 Japanese docs page before a link names it.
 
-The site links to the Seams Wallet site (`VITE_WALLET_SITE_ORIGIN`). The deploy
-writes redirects from `/wallet`, `/pricing`, `/dashboard` and `/platform` to the
-Wallet site.
+No page links to the Seams Wallet site. The old paths still open it
+(`VITE_WALLET_SITE_ORIGIN`): the deploy writes redirects from `/wallet`,
+`/pricing`, `/dashboard` and `/platform` to the Wallet site.
