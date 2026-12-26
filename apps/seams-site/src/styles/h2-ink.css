@@ -15,9 +15,18 @@
   transform-origin: 0 0;
 }
 
+/* Each canvas is its own compositor layer. A part that moves sits in wrappers
+   (.h2-ink__move) that are as large as the whole stage. Without its own layer,
+   a small canvas is painted into each of its wrappers, and the browser then
+   keeps one stage-size picture for each wrapper. The hero has 99 wrappers:
+   at the pixel ratio of a phone that is more than 1.5 GB, and Safari on an
+   iPhone ends the page ("A problem repeatedly occurred"). With this line a
+   wrapper holds no picture, and the page keeps one small picture for each
+   part. Do not remove it. */
 .h2-ink__part {
   position: absolute;
   display: block;
+  will-change: transform;
 }
 
 .h2-ink__move {
