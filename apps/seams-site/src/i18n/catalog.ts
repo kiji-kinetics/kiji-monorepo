@@ -11,8 +11,8 @@ export const messages = {
     ja: 'Kiji Pantryは、パンとお菓子のお店の、もうひとりのスタッフです。Sous Chefエージェントが、注文の受付、お客様への返信、仕込みの計画を進めます。大事な変更は、あなたの承認を待ちます。',
   },
   ecommercePageTitle: {
-    en: 'Kiji Pantry | Sous Chef agents that run your café’s shop',
-    ja: 'Kiji Pantry | カフェのショップを運営するSous Chefエージェント',
+    en: 'Kiji Pantry | Sous Chef agents that run your bakery’s shop',
+    ja: 'Kiji Pantry | パンとお菓子のお店を運営するSous Chefエージェント',
   },
   ecommerceDescription: {
     en: 'Kiji Pantry connects the online shop, menus, payments, the inbox and the kitchen plan. Sous Chef agents work in Slack and in the Portal, and every action leaves a receipt.',

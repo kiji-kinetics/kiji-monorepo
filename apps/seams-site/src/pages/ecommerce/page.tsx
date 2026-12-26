@@ -21,7 +21,7 @@ import type { SiteCopy } from '@/i18n/siteCopy';
 import '@/styles/h2.css';
 import { CONTACT_LINK_TARGET } from '@/components/contact/contactLink';
 
-/* Satyr product page (ICP: café and pâtisserie owners), set like the wallet
+/* Satyr product page (ICP: bakery and pâtisserie owners), set like the wallet
    site: a split hero on a moving field, then banner-headed bands for the
    suite, the workflows, Satyr Kitchen and the approvals, each with its own ink
    drawing. Each band has an anchor
