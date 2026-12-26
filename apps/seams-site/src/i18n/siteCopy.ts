@@ -158,7 +158,7 @@ const en = {
     fieldLabel: 'A field of wheat with a connected tool over some of the stalks: {tools}',
   },
   pillars: {
-    title: 'One operating system for the whole business',
+    title: 'The whole shop in one place',
     sub: 'The online shop, the inbox and the kitchen work from the same orders.',
     tablist: 'Pantry areas',
     items: {
@@ -199,7 +199,7 @@ const en = {
     sub: 'Agents prepare the work. People approve the changes that matter, and every action leaves a receipt.',
     slack: {
       label: 'Approval card in a Slack thread',
-      title: 'Approval card · #cafe-ops',
+      title: 'Approval card · #shop-ops',
       change: 'Publish the autumn menu',
       changeNote: 'prepared by the shop agent · 14 items',
       needed: 'Approval needed',
@@ -246,7 +246,7 @@ const en = {
     },
   },
   cases: {
-    title: 'Turn café work into agent workflows',
+    title: 'Turn bakery work into agent workflows',
     sub: 'Agents watch the shop and the inbox, prepare the work, and act inside the limits that you set.',
     items: {
       shop: {
@@ -368,7 +368,7 @@ const en = {
     },
   },
   ecommerceHero: {
-    title: 'Agents that run your café’s shop, inside your rules',
+    title: 'Agents that run your bakery’s shop, inside your rules',
     sub: 'Kiji Pantry connects the online shop, menus, payments, the inbox and the kitchen plan. Sous Chef agents work with your team in Slack and in the Portal. Each change that matters waits for your approval, and every action leaves a receipt.',
     secondary: 'See inside Pantry',
     scenes: 'Product scenes',
@@ -562,7 +562,7 @@ const ja: SiteCopy = {
     fieldLabel: '麦畑の一部の穂に、連携するツールのロゴ：{tools}',
   },
   pillars: {
-    title: `ビジネス全体を、${Z}ひとつの${Z}OSで`,
+    title: `お店の${Z}すべてを、${Z}ひとつの${Z}場所で`,
     sub: 'オンラインショップ、受信箱、キッチンが、同じ注文をもとに動きます。',
     tablist: 'Pantryの領域',
     items: {
@@ -603,7 +603,7 @@ const ja: SiteCopy = {
     sub: 'エージェントが作業を準備し、重要な変更は人が承認します。すべての操作に記録が残ります。',
     slack: {
       label: 'Slackスレッドの承認カード',
-      title: '承認カード · #cafe-ops',
+      title: '承認カード · #shop-ops',
       change: '秋のメニューを公開',
       changeNote: 'ショップのエージェントが準備 · 14品目',
       needed: '承認が必要',
@@ -650,7 +650,7 @@ const ja: SiteCopy = {
     },
   },
   cases: {
-    title: `カフェの仕事を、${Z}エージェントの${Z}ワークフローに`,
+    title: `お店の仕事を、${Z}エージェントの${Z}ワークフローに`,
     sub: 'エージェントがショップと受信箱を見守り、作業を準備し、あなたが設定した上限の中で動きます。',
     items: {
       shop: {
@@ -772,7 +772,7 @@ const ja: SiteCopy = {
     },
   },
   ecommerceHero: {
-    title: `あなたの${Z}ルールの中で、${Z}カフェの${Z}ショップを${Z}運営する${Z}エージェント`,
+    title: `あなたの${Z}ルールの中で、${Z}パンと${Z}お菓子の${Z}お店を${Z}運営する${Z}エージェント`,
     sub: 'Kiji Pantryは、オンラインショップ、メニュー、決済、受信箱、キッチンの計画をつなぎます。Sous ChefエージェントはSlackとポータルであなたのチームと一緒に働きます。重要な変更はあなたの承認を待ち、すべての操作に記録が残ります。',
     secondary: 'Pantryの中を見る',
     scenes: '製品のシーン',

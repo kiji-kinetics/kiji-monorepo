@@ -11,11 +11,11 @@ import '@/styles/h2.css';
    site's: the headline on white at the left, and product scenes on a moving
    gradient at the right. Chips under the card and the pager on the bottom
    rule page through the scenes. The Portal scenes are real screens; the Slack
-   scene is an HTML mock of the café's channel. */
+   scene is an HTML mock of the bakery's channel. */
 
 /* ---------- product scenes ---------- */
 
-/* Satyr in the café's Slack: an approval card in the thread, then the
+/* Satyr in the bakery's Slack: an approval card in the thread, then the
    on-demand brief. */
 export function IntegrationsWindow(): React.JSX.Element {
   const text = useSiteCopy().slackWindow;
@@ -27,7 +27,7 @@ export function IntegrationsWindow(): React.JSX.Element {
           <Hash aria-hidden /> general
         </div>
         <div className="h2-window__navitem is-active">
-          <Hash aria-hidden /> cafe-ops
+          <Hash aria-hidden /> shop-ops
         </div>
         <div className="h2-window__navitem">
           <Hash aria-hidden /> orders
@@ -37,7 +37,7 @@ export function IntegrationsWindow(): React.JSX.Element {
         </div>
       </div>
       <div className="h2-window__main">
-        <p className="h2-window__title"># cafe-ops</p>
+        <p className="h2-window__title"># shop-ops</p>
         <div className="h2-chat">
           <div className="h2-chat__bubble">
             <small>Kiji Pantry · APP · 09:14</small>
