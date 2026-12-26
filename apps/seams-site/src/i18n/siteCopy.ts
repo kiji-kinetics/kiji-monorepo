@@ -332,7 +332,7 @@ const en = {
     items: {
       whatIsSatyr: {
         q: 'What is Kiji Pantry?',
-        a: 'Kiji Pantry is the operating system for modern bakeries and cafés. Sous Chef agents run the online shop, menus, orders, payments, the inbox and the bake plan, and they work with your team in Slack and in the Portal.',
+        a: 'Kiji Pantry gives a small bakery or pâtisserie extra hands. Sous Chef agents run the online shop, menus, orders, payments, the inbox and the bake plan, and they work with your team in Slack and in the Portal.',
         more: 'Explore Kiji Pantry',
       },
       agents: {
@@ -736,7 +736,7 @@ const ja: SiteCopy = {
     items: {
       whatIsSatyr: {
         q: 'Kiji Pantryとは？',
-        a: 'Kiji Pantryは、モダンなベーカリーとカフェのためのOSです。Sous Chefエージェントがオンラインショップ、メニュー、注文、決済、受信箱、生産計画を運営し、Slackとポータルであなたのチームと一緒に働きます。',
+        a: 'Kiji Pantryは、パンとお菓子のお店の、もうひとりのスタッフです。Sous Chefエージェントがオンラインショップ、メニュー、注文、決済、受信箱、仕込みの計画を運営し、Slackとポータルであなたのチームと一緒に働きます。',
         more: 'Kiji Pantryを見る',
       },
       agents: {

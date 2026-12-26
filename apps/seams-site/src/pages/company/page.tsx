@@ -51,11 +51,11 @@ function getProducts(t: Translate): readonly Product[] {
       field: 'apricot-beam',
     },
     {
-      title: 'Seams Wallet',
-      copy: t('walletCopy'),
-      to: '/wallet',
-      cta: t('exploreWallet'),
-      field: 'teal-peach',
+      title: 'Kiji Gantry',
+      copy: t('gantryCopy'),
+      to: '/#gantry',
+      cta: t('exploreGantry'),
+      field: 'sky-sand',
     },
   ];
 }

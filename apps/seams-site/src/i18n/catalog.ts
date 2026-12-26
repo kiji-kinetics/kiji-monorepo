@@ -20,12 +20,12 @@ export const messages = {
   },
   companyPageTitle: { en: 'Company | Kiji', ja: '企業情報 | Kiji' },
   companyTitle: {
-    en: 'We build agents that run cafés and pâtisseries.',
-    ja: 'カフェと\u200bパティスリーを\u200b運営する\u200bエージェントを\u200bつくる。',
+    en: 'We build agents that run bakeries and pâtisseries.',
+    ja: 'ベーカリーと\u200bパティスリーを\u200b運営する\u200bエージェントを\u200bつくる。',
   },
   companyDescription: {
-    en: 'Kiji makes Kiji Pantry, the operating system for modern bakeries and cafés, in which Sous Chef agents run the online shop, the inbox and the bake plan. The owner approves each change that matters, and every action leaves a receipt.',
-    ja: 'Kijiは、モダンなベーカリーとカフェのためのOS「Kiji Pantry」をつくっています。Sous Chefエージェントがオンラインショップ、受信箱、生産計画を運営し、重要な変更はオーナーが承認します。すべての操作に記録が残ります。',
+    en: 'Kiji makes Kiji Pantry, which gives a small bakery or pâtisserie extra hands: Sous Chef agents run the online shop, the inbox and the bake plan. The owner approves each change that matters, and every action leaves a receipt.',
+    ja: 'Kijiは、パンとお菓子のお店にもうひとりのスタッフを届ける「Kiji Pantry」をつくっています。Sous Chefエージェントがオンラインショップ、受信箱、仕込みの計画を運営し、重要な変更はオーナーが承認します。すべての操作に記録が残ります。',
   },
   brand: { en: 'Brand', ja: 'ブランド' },
   privacyPolicy: { en: 'Privacy policy', ja: 'プライバシーポリシー' },
@@ -107,13 +107,13 @@ export const messages = {
     en: 'Explore the Kitchen',
     ja: 'Kitchenを見る',
   },
-  walletCopy: {
-    en: 'A stablecoin wallet that opens with a passkey. Keys are split between the device and the server, so neither side can sign alone.',
-    ja: 'パスキーで開くステーブルコインウォレットです。鍵を端末とサーバーに分散するため、どちらか一方だけでは署名できません。',
+  gantryCopy: {
+    en: 'Overhead cobots load the oven and unload to the cooling rack. Each cycle is verified in simulation first.',
+    ja: '天井レールの協働ロボットが、オーブンへの投入と冷却ラックへの搬出を行います。各サイクルは、まずシミュレーションで検証します。',
   },
-  exploreWallet: {
-    en: 'Explore Seams Wallet',
-    ja: 'Seams Walletを見る',
+  exploreGantry: {
+    en: 'Explore Kiji Gantry',
+    ja: 'Kiji Gantryを見る',
   },
   ownerDecides: {
     en: 'The owner decides',
@@ -202,16 +202,16 @@ export const messages = {
   openMenu: { en: 'Open menu', ja: 'メニューを開く' },
   closeMenu: { en: 'Close menu', ja: 'メニューを閉じる' },
   satyrNav: {
-    en: 'Agents run the online shop, the inbox and the café',
-    ja: 'エージェントがオンラインショップ、受信箱、カフェを運営',
+    en: 'Agents run the online shop, the inbox and the bake plan',
+    ja: 'エージェントがオンラインショップ、受信箱、仕込みの計画を運営',
   },
   satyrTour: {
-    en: 'See Kiji Pantry run a café',
-    ja: 'Kiji Pantryがカフェを運営する様子を見る',
+    en: 'See Kiji Pantry run a bakery',
+    ja: 'Kiji Pantryがお店を運営する様子を見る',
   },
   satyrTourCopy: {
     en: 'The shop, the inbox, approvals and the bake plan',
-    ja: 'ショップ、受信箱、承認、生産計画',
+    ja: 'ショップ、受信箱、承認、仕込みの計画',
   },
   gantryNav: {
     en: 'Overhead cobots, verified in simulation first',
